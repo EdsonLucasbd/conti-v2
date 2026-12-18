@@ -9,8 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
+  contiRepositoryUrl,
   formatReleaseDate,
-  openMonetisRepositoryUrl,
   releaseErrorMessage,
   releaseSectionLabels,
 } from "../releases.presentation";
@@ -34,12 +34,12 @@ export function ChangelogPage() {
                 <span className="whitespace-nowrap">
                   <a
                     className="font-medium text-foreground underline-offset-4 hover:underline focus-visible:underline"
-                    href={openMonetisRepositoryUrl}
+                    href={contiRepositoryUrl}
                     rel="noopener noreferrer"
                     target="_blank"
                   >
                     <GithubIcon className="mr-1 inline-block size-[1.1em] align-[-0.2em]" />
-                    OpenMonetis
+                    Conti
                     <span className="sr-only"> (repositório no GitHub, abre em nova aba)</span>
                   </a>
                   .

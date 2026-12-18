@@ -1,4 +1,4 @@
-import type { TransactionInput } from "@openmonetis/validators/transactions";
+import type { TransactionInput } from "@conti/validators/transactions";
 import { useForm } from "@tanstack/react-form";
 import { useImperativeHandle, useMemo, useState } from "react";
 import { useIsMobile } from "@/hooks/useIsMobile";

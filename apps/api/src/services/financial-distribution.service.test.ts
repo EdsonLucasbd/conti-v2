@@ -3,7 +3,7 @@ import test from "node:test";
 import {
   FinancialDistributionOutputSchema,
   ListFinancialDistributionQuerySchema,
-} from "@openmonetis/validators/financial-distribution";
+} from "@conti/validators/financial-distribution";
 import { createFinancialDistributionRoute } from "../routes/financial-distribution";
 import { createFinancialDistributionService } from "./financial-distribution.service";
 

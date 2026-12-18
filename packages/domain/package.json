@@ -1,5 +1,5 @@
 {
-  "name": "@openmonetis/domain",
+  "name": "@conti/domain",
   "version": "0.24.0",
   "private": true,
   "type": "module",

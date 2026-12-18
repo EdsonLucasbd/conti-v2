@@ -1,9 +1,9 @@
-import { invoicePaymentCategoryName } from "@openmonetis/domain/categories";
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+import { invoicePaymentCategoryName } from "@conti/domain/categories";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import {
   ImportTransactionsInputSchema,
   type TransactionImportPreview,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import { useForm } from "@tanstack/react-form";
 
 import { useRef, useState } from "react";

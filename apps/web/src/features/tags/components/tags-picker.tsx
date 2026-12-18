@@ -1,4 +1,4 @@
-import type { TagOutput } from "@openmonetis/validators/tags";
+import type { TagOutput } from "@conti/validators/tags";
 import { ChevronDown, Plus, Tag, X } from "lucide-react";
 import { useId, useState } from "react";
 import {

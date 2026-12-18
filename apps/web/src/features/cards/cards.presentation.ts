@@ -1,12 +1,12 @@
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
 import {
   dateOnlyToSafeInstant,
   differenceInCalendarDaysFromTodayInBrazil,
   formatDateInBrazil,
   getCurrentDateInBrazil,
   getCurrentPeriodInBrazil,
-} from "@openmonetis/shared/date-time";
-import type { CardOutput } from "@openmonetis/validators/cards";
+} from "@conti/shared/date-time";
+import type { CardOutput } from "@conti/validators/cards";
 import { getLogoLabel } from "@/lib/logo-catalog";
 
 export { formatCurrency, parseCurrencyInput } from "@/lib/money-presentation";

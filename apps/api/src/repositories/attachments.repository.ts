@@ -7,7 +7,7 @@ import {
   people,
   transactionAttachments,
   transactions,
-} from "@openmonetis/db";
+} from "@conti/db";
 import { and, asc, desc, eq, like, lt, notExists, notLike, type SQL, sql } from "drizzle-orm";
 import type { AttachmentsRepository } from "../services/attachments.service";
 import { categoryLabelSql } from "./categories.repository";

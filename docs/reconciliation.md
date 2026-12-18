@@ -108,7 +108,7 @@ Linhas de transferência não são conciliadas nem ensinam categoria para import
 
 Diferente da transferência registrada à mão, a importada **não verifica o saldo** da conta de
 origem. O extrato descreve uma movimentação que o banco já fez: recusá-la por falta de saldo no
-OpenMonetis impediria registrar o que aconteceu, e a diferença costuma vir de lançamentos que ainda
+Conti impediria registrar o que aconteceu, e a diferença costuma vir de lançamentos que ainda
 não foram registrados. Por isso uma linha **De** outra conta pode deixar essa conta negativa até o
 usuário completar os lançamentos dela.
 

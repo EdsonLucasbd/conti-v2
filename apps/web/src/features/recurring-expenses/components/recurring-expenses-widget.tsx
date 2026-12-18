@@ -1,4 +1,4 @@
-import type { RecurringExpenseOutput } from "@openmonetis/validators/recurring-expenses";
+import type { RecurringExpenseOutput } from "@conti/validators/recurring-expenses";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import {

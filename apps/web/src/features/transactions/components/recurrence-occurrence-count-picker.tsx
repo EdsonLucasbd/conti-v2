@@ -3,7 +3,7 @@ import {
   minimumRecurrenceOccurrenceCount,
   type RecurrenceEndDateQuery,
   RecurrenceEndDateQuerySchema,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ListOrdered, LoaderCircle } from "lucide-react";
 import { useDeferredValue, useId, useState } from "react";

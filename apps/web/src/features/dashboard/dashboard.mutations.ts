@@ -1,4 +1,4 @@
-import type { DashboardWidgetPreferences } from "@openmonetis/domain/dashboard";
+import type { DashboardWidgetPreferences } from "@conti/domain/dashboard";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { resetDashboardWidgetPreferences, updateDashboardWidgetPreferences } from "./dashboard.api";
 import { isDefaultDashboardWidgetPreferences } from "./dashboard.presentation";

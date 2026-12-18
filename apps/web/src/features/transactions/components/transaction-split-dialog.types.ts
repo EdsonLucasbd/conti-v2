@@ -1,4 +1,4 @@
-import type { PersonOutput } from "@openmonetis/validators/people";
+import type { PersonOutput } from "@conti/validators/people";
 
 export type SplitFormShare = { personId: string; amount: string };
 

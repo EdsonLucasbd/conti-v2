@@ -1,3 +1,3 @@
-import type { RecurringTransactionsReportOutput } from "@openmonetis/validators/recurring-transactions";
+import type { RecurringTransactionsReportOutput } from "@conti/validators/recurring-transactions";
 
 export type ReportItem = RecurringTransactionsReportOutput["items"][number];

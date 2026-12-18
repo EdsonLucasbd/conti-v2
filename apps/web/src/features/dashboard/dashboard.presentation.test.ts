@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { DashboardWidgetPreferences } from "@openmonetis/domain/dashboard";
+import type { DashboardWidgetPreferences } from "@conti/domain/dashboard";
 import {
   computeDashboardSectionLayout,
   formatMetricChangePercent,

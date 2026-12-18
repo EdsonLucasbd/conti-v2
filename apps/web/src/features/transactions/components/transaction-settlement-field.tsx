@@ -1,4 +1,4 @@
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import { Circle, CircleCheck } from "lucide-react";
 import { useId } from "react";
 import { MobileDatePicker } from "@/components/forms/mobile-date-picker";

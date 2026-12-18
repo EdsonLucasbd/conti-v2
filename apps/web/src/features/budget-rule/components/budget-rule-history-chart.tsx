@@ -1,4 +1,4 @@
-import type { BudgetRuleHistoryPointOutput } from "@openmonetis/validators/budget-rule";
+import type { BudgetRuleHistoryPointOutput } from "@conti/validators/budget-rule";
 import { Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts";
 import { ChartLegendMarker } from "@/components/chart-legend-marker";
 import { usePrivacyMode } from "@/components/privacy-provider";

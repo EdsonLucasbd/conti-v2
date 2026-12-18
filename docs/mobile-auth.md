@@ -1,6 +1,6 @@
 # Autenticação mobile, `/api/v1/*` e `Idempotency-Key`
 
-Este documento descreve o protocolo HTTP usado por clientes móveis nativos do OpenMonetis (como o aplicativo Android) para conectar a uma instância self-hosted, autenticar sessões revogáveis e reenviar mutações com segurança em redes instáveis.
+Este documento descreve o protocolo HTTP usado por clientes móveis nativos do Conti (como o aplicativo Android) para conectar a uma instância self-hosted, autenticar sessões revogáveis e reenviar mutações com segurança em redes instáveis.
 
 ## Roteamento público
 
@@ -27,7 +27,7 @@ Permite autenticar o celular em contas que usam e-mail/senha, Google OAuth ou Pa
 1. **Geração (sessão web autenticada):** `POST /mobile-pairing` (ou `/api-proxy/mobile-pairing`) recebe `{ "deviceName": "Pixel 8" }` e retorna uma única vez um código `opmp_...` (256 bits de aleatoriedade, validade de **5 minutos**, limite de 5 códigos pendentes por usuário, persistido apenas como digest HMAC-SHA-256).
    - O cliente web gera localmente o QR Code com o payload:
      ```text
-     openmonetis://mobile/pair?v=1&server=https%3A%2F%2Ffinancas.exemplo.com&code=opmp_<codigo>
+     conti://mobile/pair?v=1&server=https%3A%2F%2Ffinancas.exemplo.com&code=opmp_<codigo>
      ```
 2. **Acompanhamento:** `GET /mobile-pairing/{id}` retorna o estado (`pending`, `consumed` ou `expired`) sem expor o segredo.
 3. **Troca pelo celular:** `POST /api/auth/mobile/pair/exchange` recebe `{ "code": "opmp_...", "deviceName"?: "..." }`, consome o código atomicamente (uso único), cria uma sessão Better Auth e retorna `{ sessionToken, expiresAt, user: { name, email, image } }` (sem `userId`).
@@ -41,7 +41,7 @@ uso, e acompanha o estado até o celular concluir a troca ou o código expirar. 
 aparecem na mesma tela, e cada um pode ser desconectado.
 
 Um celular não consegue escanear a própria tela. Por isso, em telas pequenas, a página também
-oferece o botão **Abrir no app neste celular**, que abre o mesmo link `openmonetis://mobile/pair`
+oferece o botão **Abrir no app neste celular**, que abre o mesmo link `conti://mobile/pair`
 do QR Code direto no aplicativo instalado. Em telas maiores o botão fica oculto e o QR Code é o
 caminho principal.
 

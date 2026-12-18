@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   AiProviderLoginOutputSchema,
   AiProviderLoginParamsSchema,
@@ -9,7 +8,8 @@ import {
   StartAiProviderLoginInputSchema,
   SubmitAiProviderLoginCodeInputSchema,
   UpdateAiProviderInputSchema,
-} from "@openmonetis/validators/ai-providers";
+} from "@conti/validators/ai-providers";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { AiProvidersService } from "../services/ai-providers.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

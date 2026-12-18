@@ -4,7 +4,7 @@ import type {
   AiDataSharingOutput,
   UpdateAiDataRetentionInput,
   UpdateAiDataSharingInput,
-} from "@openmonetis/validators/ai-data-sharing";
+} from "@conti/validators/ai-data-sharing";
 import { ApiClientError, requestApi } from "@/lib/api-client";
 
 export class AiDataSharingApiError extends ApiClientError {

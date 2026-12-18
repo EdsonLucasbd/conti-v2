@@ -1,10 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  calculatePersonFinancialSummary,
-  defaultAdminPersonAvatarUrl,
-} from "@openmonetis/domain/people";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import { calculatePersonFinancialSummary, defaultAdminPersonAvatarUrl } from "@conti/domain/people";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import type { PeopleRepository, PersonRecord } from "./people.service";
 import { createPeopleService } from "./people.service";
 

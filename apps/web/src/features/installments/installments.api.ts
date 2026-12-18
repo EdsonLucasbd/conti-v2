@@ -13,7 +13,7 @@ import type {
   SimulateInstallmentPurchaseInput,
   UndoInstallmentAnticipationInput,
   UndoInstallmentAnticipationOutput,
-} from "@openmonetis/validators/installments";
+} from "@conti/validators/installments";
 import { requestApiWithResponseMessage as request } from "@/lib/api-client";
 
 export function getInstallments(query: ListInstallmentsQuery) {

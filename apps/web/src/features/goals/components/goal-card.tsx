@@ -1,4 +1,4 @@
-import type { GoalOutput, UpdateGoalInput } from "@openmonetis/validators/goals";
+import type { GoalOutput, UpdateGoalInput } from "@conti/validators/goals";
 import {
   Archive,
   Check,

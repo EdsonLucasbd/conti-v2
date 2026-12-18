@@ -1,4 +1,4 @@
-import type { AiChatMessageOutput } from "@openmonetis/validators/ai-chats";
+import type { AiChatMessageOutput } from "@conti/validators/ai-chats";
 import {
   Check,
   CircleAlert,

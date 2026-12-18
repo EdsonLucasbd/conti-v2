@@ -1,5 +1,5 @@
-import { getAmountPaidWithLateCharge, getDaysPaidLate } from "@openmonetis/domain/settlements";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import { getAmountPaidWithLateCharge, getDaysPaidLate } from "@conti/domain/settlements";
+import type { CategoryOutput } from "@conti/validators/categories";
 import { useId } from "react";
 import { CurrencyInput } from "@/components/ui/currency-input";
 import { Label } from "@/components/ui/label";

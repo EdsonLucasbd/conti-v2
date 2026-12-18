@@ -1,5 +1,5 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CardOutput } from "@openmonetis/validators/cards";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CardOutput } from "@conti/validators/cards";
 
 import { Image } from "@unpic/react";
 import type { ReactNode } from "react";

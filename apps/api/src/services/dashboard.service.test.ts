@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getAttentionDueThroughDate } from "@openmonetis/domain/attention";
-import { calculateBudgetOverview, calculateBudgetSpending } from "@openmonetis/domain/budgets";
+import { getAttentionDueThroughDate } from "@conti/domain/attention";
+import { calculateBudgetOverview, calculateBudgetSpending } from "@conti/domain/budgets";
 import {
   createDefaultDashboardWidgetPreferences,
   dashboardWidgetIds,
   normalizeDashboardWidgetPreferences,
-} from "@openmonetis/domain/dashboard";
-import { createDefaultUserPreferences } from "@openmonetis/domain/preferences";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/dashboard";
+import { createDefaultUserPreferences } from "@conti/domain/preferences";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import {
   createDashboardService,
   type DashboardRecurringRuleRecord,

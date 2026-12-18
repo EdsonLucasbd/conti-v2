@@ -1,4 +1,4 @@
-# Testes do OpenMonetis
+# Testes do Conti
 
 Os testes usam `node:test`, `node:assert/strict` e `tsx`. A suíte web usa Chromium via Playwright; os testes sem banco não iniciam navegador. As suítes sem banco, PostgreSQL, S3Mock e Chromium são executadas pela CI. Os testes de provedores reais são optativos e separados. Lint, tipos e build são verificações
 complementares, sem substituir os testes de comportamento.
@@ -10,7 +10,7 @@ Pumita Rodriguez:
 
 | E-mail                    | Senha               |
 | ------------------------- | ------------------- |
-| `teste@openmonetis.local` | `openmonetis-teste` |
+| `teste@conti.local` | `conti-teste` |
 
 ```bash
 pnpm db:test-user
@@ -139,9 +139,9 @@ A suíte de storage usa o gateway AWS SDK da aplicação contra o [S3Mock da Ado
 A imagem é fixada por versão e digest e a porta é publicada somente no loopback:
 
 ```bash
-docker compose -p openmonetis-tests -f compose.test.yml up -d
+docker compose -p conti-tests -f compose.test.yml up -d
 pnpm test:storage:integration
-docker compose -p openmonetis-tests -f compose.test.yml down
+docker compose -p conti-tests -f compose.test.yml down
 ```
 
 Aguarde o serviço responder com HTTP 200 em `http://127.0.0.1:19000/` antes de executar a suíte.
@@ -166,7 +166,7 @@ Esse comando usa as credenciais `S3_*` do ambiente/`.env`, ou as substituições
 `TEST_REAL_WEB_ORIGIN` substitui a origem de `WEB_URL` na verificação de CORS.
 
 A suíte envia somente um PDF sintético pequeno para duas chaves exclusivas sob
-`openmonetis-infrastructure-tests/<uuid>/`. Verifica upload por URL assinada, inspeção, cópia
+`conti-infrastructure-tests/<uuid>/`. Verifica upload por URL assinada, inspeção, cópia
 condicional, conteúdo do download, cabeçalhos privados e bloqueio de URLs sem assinatura,
 adulteradas e expiradas. Também verifica o preflight de upload para a origem configurada e
 a ausência de permissão CORS para uma origem aleatória. Remove os próprios objetos ao terminar;

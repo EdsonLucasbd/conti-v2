@@ -8,7 +8,7 @@ import type {
   CreateAccountInput,
   ReplaceAccountInput,
   UpdateAccountInput,
-} from "@openmonetis/validators/accounts";
+} from "@conti/validators/accounts";
 import { ApiClientError, requestApi } from "@/lib/api-client";
 
 export class AccountsApiError extends ApiClientError {

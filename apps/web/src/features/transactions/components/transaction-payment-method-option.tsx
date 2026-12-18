@@ -1,4 +1,4 @@
-import type { TransactionInput } from "@openmonetis/validators/transactions";
+import type { TransactionInput } from "@conti/validators/transactions";
 
 import { Banknote, Barcode, CreditCard, Landmark, QrCode, Ticket } from "lucide-react";
 

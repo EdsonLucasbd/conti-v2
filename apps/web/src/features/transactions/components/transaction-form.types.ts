@@ -1,8 +1,8 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CardOutput } from "@openmonetis/validators/cards";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
-import type { PersonOutput } from "@openmonetis/validators/people";
-import type { TransactionInput, TransactionOutput } from "@openmonetis/validators/transactions";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CardOutput } from "@conti/validators/cards";
+import type { CategoryOutput } from "@conti/validators/categories";
+import type { PersonOutput } from "@conti/validators/people";
+import type { TransactionInput, TransactionOutput } from "@conti/validators/transactions";
 
 import type { ReactNode, Ref } from "react";
 

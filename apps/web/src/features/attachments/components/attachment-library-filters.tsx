@@ -1,4 +1,4 @@
-import type { PaginatedAttachmentsOutput } from "@openmonetis/validators/attachments";
+import type { PaginatedAttachmentsOutput } from "@conti/validators/attachments";
 import { FileImage, FileText, Paperclip, UserRound, X } from "lucide-react";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";
 import { MobileSelectContent as SelectContent } from "@/components/forms/mobile-select-content";

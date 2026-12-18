@@ -1,13 +1,13 @@
-import type { CategoryTrendRecurringRule } from "@openmonetis/domain/category-trends";
+import type { CategoryTrendRecurringRule } from "@conti/domain/category-trends";
 import {
   type CommitmentDebtAgreement,
   type CommitmentSingleEntry,
   calculateCommitments,
   countCommitmentMonths,
-} from "@openmonetis/domain/commitments";
-import type { InstallmentReportRow } from "@openmonetis/domain/installments";
-import { getPeriodEndDate } from "@openmonetis/domain/transactions";
-import type { CommitmentsOutput, ListCommitmentsQuery } from "@openmonetis/validators/commitments";
+} from "@conti/domain/commitments";
+import type { InstallmentReportRow } from "@conti/domain/installments";
+import { getPeriodEndDate } from "@conti/domain/transactions";
+import type { CommitmentsOutput, ListCommitmentsQuery } from "@conti/validators/commitments";
 
 export type CommitmentsRepository = {
   listInstallmentRowsForUser(userId: string): Promise<InstallmentReportRow[]>;

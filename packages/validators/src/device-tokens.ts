@@ -1,5 +1,5 @@
+import { deviceTokenNameMaximumLength } from "@conti/domain/device-tokens";
 import { z } from "@hono/zod-openapi";
-import { deviceTokenNameMaximumLength } from "@openmonetis/domain/device-tokens";
 
 export const CreateDeviceTokenInputSchema = z
   .object({ name: z.string().trim().min(1).max(deviceTokenNameMaximumLength) })

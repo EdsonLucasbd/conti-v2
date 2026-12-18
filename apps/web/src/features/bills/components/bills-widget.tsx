@@ -1,4 +1,4 @@
-import type { DashboardBill } from "@openmonetis/validators/bills";
+import type { DashboardBill } from "@conti/validators/bills";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, ReceiptText, RefreshCw, Users } from "lucide-react";

@@ -3,7 +3,7 @@ import type {
   NoteOutput,
   NotesPageOutput,
   ReplaceNoteInput,
-} from "@openmonetis/validators/notes";
+} from "@conti/validators/notes";
 import { type InfiniteData, useMutation, useQueryClient } from "@tanstack/react-query";
 import { uploadNoteAttachment } from "@/features/attachments/attachments.api";
 import { attachmentKeys } from "@/features/attachments/attachments.queries";

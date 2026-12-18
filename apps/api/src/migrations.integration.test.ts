@@ -11,7 +11,7 @@ test("upgrading the previous release preserves financial data and incrementally 
   skip: process.env.MIGRATIONS_INTEGRATION_TEST !== "1",
 }, async (t) => {
   const source = new URL("../../../packages/db/drizzle", import.meta.url).pathname;
-  const temporary = mkdtempSync(join(tmpdir(), "openmonetis-migrations-"));
+  const temporary = mkdtempSync(join(tmpdir(), "conti-migrations-"));
   const journal = JSON.parse(readFileSync(join(source, "meta/_journal.json"), "utf8"));
   function history(last: number) {
     const directory = join(temporary, String(last));
@@ -27,7 +27,7 @@ test("upgrading the previous release preserves financial data and incrementally 
   try {
     await withIntegrationDatabase(
       async () => {
-        const { db, pool } = await import("@openmonetis/db");
+        const { db, pool } = await import("@conti/db");
         const ids = Object.fromEntries(
           [
             "user",

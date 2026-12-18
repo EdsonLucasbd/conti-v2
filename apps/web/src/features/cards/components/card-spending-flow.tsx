@@ -1,4 +1,4 @@
-import type { CardOutput } from "@openmonetis/validators/cards";
+import type { CardOutput } from "@conti/validators/cards";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDownRight, ArrowUpRight, ChartNoAxesCombined, Minus } from "lucide-react";
 import { useState } from "react";

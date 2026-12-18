@@ -1,5 +1,5 @@
-import type { DashboardCategoryBreakdownOutput } from "@openmonetis/validators/dashboard";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import type { DashboardCategoryBreakdownOutput } from "@conti/validators/dashboard";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ListFilter, RefreshCw, Tags } from "lucide-react";

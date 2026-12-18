@@ -1,4 +1,4 @@
-import type { BudgetBucket } from "@openmonetis/domain/budget-rule";
+import type { BudgetBucket } from "@conti/domain/budget-rule";
 import type {
   BudgetRuleReportOutput,
   BudgetRuleSettingsOutput,
@@ -6,7 +6,7 @@ import type {
   ClassifyBudgetRuleItemOutput,
   GetBudgetRuleReportQuery,
   UpdateBudgetRuleSettingsInput,
-} from "@openmonetis/validators/budget-rule";
+} from "@conti/validators/budget-rule";
 import { requestApi } from "@/lib/api-client";
 
 export function getBudgetRuleReport(query: Partial<GetBudgetRuleReportQuery>) {

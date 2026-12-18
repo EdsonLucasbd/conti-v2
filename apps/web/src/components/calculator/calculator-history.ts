@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { CalculatorHistoryResult } from "./calculator-state";
 
 /** Scratch calculations kept only in this browser; never financial data of record. */
-export const calculatorHistoryStorageKey = "openmonetis:calculator-history:v1";
+export const calculatorHistoryStorageKey = "conti:calculator-history:v1";
 export const calculatorHistoryLimit = 20;
 
 const calculatorHistoryEntrySchema = z.object({

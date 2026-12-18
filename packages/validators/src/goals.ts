@@ -1,11 +1,11 @@
-import { z } from "@hono/zod-openapi";
 import {
   goalContributionKinds,
   goalContributionMovements,
   goalPaceStatuses,
   goalStatuses,
   goalTrackingTypes,
-} from "@openmonetis/domain/goals";
+} from "@conti/domain/goals";
+import { z } from "@hono/zod-openapi";
 
 const amountSchema = z.number().finite().multipleOf(0.01).nonnegative().max(9_999_999_999.99);
 const targetAmountSchema = amountSchema.positive();

@@ -1,5 +1,5 @@
-import type { AiChatFailureCode } from "@openmonetis/domain/ai-chats";
-import { formatDateInBrazil, getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+import type { AiChatFailureCode } from "@conti/domain/ai-chats";
+import { formatDateInBrazil, getCurrentDateInBrazil } from "@conti/shared/date-time";
 import { CalendarClock, ChartPie, type LucideIcon, PiggyBank, Scissors } from "lucide-react";
 import { AiChatsApiError } from "./ai-chats.api";
 

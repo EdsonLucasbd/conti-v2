@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { invoicePaymentCategoryName } from "@openmonetis/domain/categories";
+import { invoicePaymentCategoryName } from "@conti/domain/categories";
 import {
   canSettleBySwipe,
   describeBulkTransactionAction,

@@ -2,7 +2,7 @@ import type {
   CategoryOutput,
   CreateCategoryInput,
   ReplaceCategoryInput,
-} from "@openmonetis/validators/categories";
+} from "@conti/validators/categories";
 import { MobileFormContent as DialogContent } from "@/components/forms/mobile-form-content";
 import { MobileFormDialog as Dialog } from "@/components/forms/mobile-form-dialog";
 import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";

@@ -5,7 +5,7 @@ import type {
   DueDateRulesPreview,
   SaveDueDateRulesInput,
   SetDueDateExceptionInput,
-} from "@openmonetis/validators/due-date-rules";
+} from "@conti/validators/due-date-rules";
 import { ApiClientError, requestApi } from "@/lib/api-client";
 export class DueDateRulesApiError extends ApiClientError {}
 function request<T>(path = "", init?: RequestInit) {

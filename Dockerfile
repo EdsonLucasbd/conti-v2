@@ -29,38 +29,38 @@ COPY packages/domain/package.json packages/domain/package.json
 COPY packages/shared/package.json packages/shared/package.json
 COPY packages/validators/package.json packages/validators/package.json
 
-RUN --mount=type=cache,id=openmonetis-pnpm,target=/pnpm/store,sharing=locked \
+RUN --mount=type=cache,id=conti-pnpm,target=/pnpm/store,sharing=locked \
     pnpm install --lockfile-only --no-frozen-lockfile \
     && pnpm install --frozen-lockfile
 
 COPY . .
 
-RUN --mount=type=cache,id=openmonetis-pnpm,target=/pnpm/store,sharing=locked \
+RUN --mount=type=cache,id=conti-pnpm,target=/pnpm/store,sharing=locked \
     pnpm install --offline --frozen-lockfile
 
 FROM workspace AS api-deployment
 
-RUN --mount=type=cache,id=openmonetis-pnpm,target=/pnpm/store,sharing=locked \
-    pnpm --filter @openmonetis/api build \
-    && pnpm --filter @openmonetis/api deploy --prod /opt/openmonetis/api
+RUN --mount=type=cache,id=conti-pnpm,target=/pnpm/store,sharing=locked \
+    pnpm --filter @conti/api build \
+    && pnpm --filter @conti/api deploy --prod /opt/conti/api
 
 FROM workspace AS ai-deployment
 
-RUN --mount=type=cache,id=openmonetis-pnpm,target=/pnpm/store,sharing=locked \
-    pnpm --filter @openmonetis/ai build \
-    && pnpm --filter @openmonetis/ai deploy --prod /opt/openmonetis/ai
+RUN --mount=type=cache,id=conti-pnpm,target=/pnpm/store,sharing=locked \
+    pnpm --filter @conti/ai build \
+    && pnpm --filter @conti/ai deploy --prod /opt/conti/ai
 
 FROM workspace AS web-deployment
 
-RUN --mount=type=cache,id=openmonetis-pnpm,target=/pnpm/store,sharing=locked \
-    pnpm --filter @openmonetis/web build \
-    && pnpm --filter @openmonetis/web deploy --prod /opt/openmonetis/web
+RUN --mount=type=cache,id=conti-pnpm,target=/pnpm/store,sharing=locked \
+    pnpm --filter @conti/web build \
+    && pnpm --filter @conti/web deploy --prod /opt/conti/web
 
 FROM workspace AS migrator-deployment
 
-RUN --mount=type=cache,id=openmonetis-pnpm,target=/pnpm/store,sharing=locked \
-    pnpm --filter @openmonetis/db build \
-    && pnpm --filter @openmonetis/db deploy /opt/openmonetis/migrator
+RUN --mount=type=cache,id=conti-pnpm,target=/pnpm/store,sharing=locked \
+    pnpm --filter @conti/db build \
+    && pnpm --filter @conti/db deploy /opt/conti/migrator
 
 FROM node:${NODE_VERSION}-bookworm-slim AS api
 
@@ -69,7 +69,7 @@ ENV API_PORT=7001
 
 WORKDIR /app
 
-COPY --from=api-deployment --chown=node:node /opt/openmonetis/api ./
+COPY --from=api-deployment --chown=node:node /opt/conti/api ./
 COPY --chown=node:node CHANGELOG.md /CHANGELOG.md
 # Bank logos and the app icon embedded in the report emails, from the web's public folder.
 COPY --chown=node:node apps/web/public/logos ./email-assets/logos
@@ -93,7 +93,7 @@ ENV PORT=7002
 
 WORKDIR /app
 
-COPY --from=web-deployment --chown=node:node /opt/openmonetis/web ./
+COPY --from=web-deployment --chown=node:node /opt/conti/web ./
 
 USER node
 
@@ -153,7 +153,7 @@ RUN --mount=type=bind,from=antigravity,target=/tmp/antigravity \
 
 WORKDIR /app
 
-COPY --from=ai-deployment --chown=node:node /opt/openmonetis/ai ./
+COPY --from=ai-deployment --chown=node:node /opt/conti/ai ./
 
 USER node
 
@@ -172,7 +172,7 @@ ENV NODE_ENV=production
 
 WORKDIR /app
 
-COPY --from=migrator-deployment --chown=node:node /opt/openmonetis/migrator ./
+COPY --from=migrator-deployment --chown=node:node /opt/conti/migrator ./
 
 USER node
 

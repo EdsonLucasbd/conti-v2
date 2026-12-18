@@ -1,4 +1,4 @@
-import type { GetBudgetRuleReportQuery } from "@openmonetis/validators/budget-rule";
+import type { GetBudgetRuleReportQuery } from "@conti/validators/budget-rule";
 import { queryOptions } from "@tanstack/react-query";
 import { getBudgetRuleReport } from "./budget-rule.api";
 

@@ -1,10 +1,10 @@
-import { z } from "@hono/zod-openapi";
 import {
   maximumTransactionTags,
   normalizeTagName,
   tagColors,
   tagStatuses,
-} from "@openmonetis/domain/tags";
+} from "@conti/domain/tags";
+import { z } from "@hono/zod-openapi";
 
 export const TagIdsSchema = z
   .array(z.uuid())

@@ -1,11 +1,15 @@
 # Changelog
 
-Todas as mudanças notáveis do OpenMonetis serão documentadas neste arquivo.
+Todas as mudanças notáveis do Conti serão documentadas neste arquivo.
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa
 [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
+
+### Alterado
+
+- Identidade visual, pacotes e referências do repositório atualizados para Conti.
 
 ## [0.24.0] - 2026-12-16
 
@@ -53,7 +57,7 @@ Resultado do mês, que deixa de contar transferências.
 - Regra 50/30/20: layout da página, seletor de pilares, lista de lançamentos e gráfico ajustados
   para telas menores.
 - Visão geral: o topo ganhou a cor do tema, com barra de navegação transparente ao abrir e, no modo
-  claro, cabeçalho mais escuro e contorno suave nos cartões do tema OpenMonetis.
+  claro, cabeçalho mais escuro e contorno suave nos cartões do tema Conti.
 - Visão geral: ao trocar de mês, os números dos indicadores rolam até o novo valor, sem piscar o
   carregamento.
 - Notificações e Precisa de atenção: mesmas regras de prazo, gravidade, ordem e valor acima do
@@ -196,7 +200,7 @@ recebe um refinamento visual para destacar itens urgentes de forma mais sutil.
 ### Adicionado
 
 - Releases: suporte a versões beta `X.Y.Z-beta.N` com canal isolado no Docker, GitHub Pre-release,
-  instaladores (`OPENMONETIS_CHANNEL=beta`) e aviso de atualizações na tela Novidades.
+  instaladores (`CONTI_CHANNEL=beta`) e aviso de atualizações na tela Novidades.
 - API: campo `isPrerelease` em `GET /releases` e suporte a versões `-beta.N` no contrato `SemanticVersion`.
 
 ### Alterado
@@ -235,7 +239,7 @@ em vez de duplicá-los.
   duplicadas (#4, @Welington98).
 - Importação de lançamentos: cada linha pode ter a própria forma de pagamento e virar
   transferência com outra conta (#4, @Welington98).
-- Menu do usuário: novo item Apoiar o projeto, que abre o GitHub Sponsors do OpenMonetis.
+- Menu do usuário: novo item Apoiar o projeto, que abre o GitHub Sponsors do Conti.
 - API: rotas `/debts` e campo `lateCharge` nas baixas e no pagamento de contas. Migrations
   `0040_late_charges` e `0041_debts`.
 - API: transferências recorrentes em `POST /transactions` e frequência `biweekly`. Migration
@@ -310,12 +314,12 @@ Distribuição financeira recebem ajustes visuais.
   antes de trocar.
 - Celular: o aplicativo instalado volta a abrir sozinho, como um aplicativo, e não como atalho do
   navegador. O manifesto voltou a ser o arquivo estático da 0.19.0, com os atalhos no ícone, agora
-  com a cor laranja do OpenMonetis, e o link é enviado com as credenciais de login. Quem instalou o
+  com a cor laranja do Conti, e o link é enviado com as credenciais de login. Quem instalou o
   aplicativo pela 0.20.0 precisa remover o atalho e instalar de novo.
 - Celular: a barra de status passa a usar a cor principal do tema escolhido no Chrome, no
   navegador e no aplicativo instalado. O Firefox para Android e o aplicativo instalado no iPhone
   não seguem o tema: no aplicativo instalado pelo Firefox, a barra fica na cor laranja do
-  OpenMonetis.
+  Conti.
 
 ## [0.20.0] - 2026-11-22
 
@@ -328,7 +332,7 @@ pessoa conta a parte de cada um nas compras divididas.
 ### Adicionado
 
 - Desenvolvimento: `pnpm db:test-user` cria ou recria o usuário de teste local, Pumita Rodriguez
-  (`teste@openmonetis.local`, senha `openmonetis-teste`) com seis meses de dados demonstrativos até o
+  (`teste@conti.local`, senha `conti-teste`) com seis meses de dados demonstrativos até o
   mês atual e um avatar do catálogo do app. O comando só roda fora de produção e contra o banco
   local; ver `docs/testing.md`.
   Nos dados demonstrativos (`pnpm db:seed`), Marina Oliveira e Eduardo Lima deixam de aparecer com
@@ -344,7 +348,7 @@ pessoa conta a parte de cada um nas compras divididas.
 
 ### Alterado
 
-- Tema padrão (OpenMonetis claro): cards, janelas, painéis laterais e folhas passam a ser brancos
+- Tema padrão (Conti claro): cards, janelas, painéis laterais e folhas passam a ser brancos
   sobre o fundo areia, e os campos de formulário, seletores, botões de contorno, a aba ativa, o
   botão dos interruptores, a barra de navegação por mês e os submenus do cabeçalho acompanham o
   branco; a barra do cabeçalho continua translúcida sobre o fundo areia. As bordas de cards e
@@ -441,10 +445,10 @@ cards de indicadores com o mesmo visual em todo o app.
   recarregar no meio de um formulário.
 - Aplicativo instalado: puxar a tela para baixo no topo atualiza os dados exibidos, e no iPhone
   arrastar a partir da borda esquerda volta para a tela anterior.
-- Aplicativo instalado no iPhone: tela de abertura com o símbolo do OpenMonetis no tema claro e
+- Aplicativo instalado no iPhone: tela de abertura com o símbolo do Conti no tema claro e
   no escuro, no lugar da tela branca.
 - Aplicativo instalado: o número de notificações não lidas aparece no ícone.
-- Celular: o menu ganha **Instalar o app**, com o ícone do OpenMonetis, que instala com um toque
+- Celular: o menu ganha **Instalar o app**, com o ícone do Conti, que instala com um toque
   no Android e mostra o passo a passo no iPhone; a opção some quando o app já está instalado.
 - Celular: transições entre telas como num aplicativo. A tela de detalhe entra pela lateral, voltar
   a faz sair e as abas da barra inferior trocam com um esmaecimento curto; topo e barra inferior
@@ -465,9 +469,9 @@ cards de indicadores com o mesmo visual em todo o app.
   pode ser colada com Ctrl+V em qualquer campo para virar anexo. A seção "Etiquetas, anotações e
   anexos" abre sozinha para mostrar o arquivo adicionado.
 - Ajustes > Preferências: temas inspirados em temas de terminal, escolhidos à parte para o modo
-  claro e para o escuro. No claro: OpenMonetis, Absolutely (fundo creme e laranja no estilo do
+  claro e para o escuro. No claro: Conti, Absolutely (fundo creme e laranja no estilo do
   Claude), Catppuccin Latte, Everforest Light, Flexoki Light, GitHub (Light, Light High Contrast,
-  Light Colorblind e Light Legacy), Rosé Pine Dawn e Tokyo Night Day; no escuro: OpenMonetis,
+  Light Colorblind e Light Legacy), Rosé Pine Dawn e Tokyo Night Day; no escuro: Conti,
   Absolutely (grafite quente e laranja no estilo do Claude), Catppuccin Mocha, Everforest Dark,
   Flexoki Dark, GitHub (Dark, Dark Dimmed, Dark High Contrast, Dark Colorblind e Dark Legacy),
   Gotham, Gruvbox Dark, Jellybeans, Monokai Classic, Moonfly, Nord, Posterpole (padrão e Gray),
@@ -481,7 +485,7 @@ cards de indicadores com o mesmo visual em todo o app.
   verdes e despesas vermelhas, exceto nos temas GitHub Colorblind, que usam azul e laranja como o
   próprio GitHub faz para daltonismo; os textos mantêm contraste mínimo de 4,5:1 e as séries dos
   gráficos 3:1, verificados em todos os temas a cada execução dos testes, e fora do tema
-  OpenMonetis o símbolo do logo fica monocromático. O guia `docs/themes.md` descreve como adicionar
+  Conti o símbolo do logo fica monocromático. O guia `docs/themes.md` descreve como adicionar
   um tema e as regras de contraste.
 - Aparência ao alcance: o botão de tema do cabeçalho virou um menu com Sistema, Claro e Escuro,
   mostra o tema em uso e leva a Preferências para trocá-lo; a busca (Ctrl K ou ⌘K) encontra modos
@@ -559,11 +563,11 @@ cards de indicadores com o mesmo visual em todo o app.
 ### Notas de atualização
 
 - Banco: a migration `0035_user_palettes.sql` adiciona as colunas de texto `light_palette` e
-  `dark_palette` a `user_preferences`, com padrão `openmonetis`; preferências existentes continuam
+  `dark_palette` a `user_preferences`, com padrão `conti`; preferências existentes continuam
   com a aparência atual. A lista de temas válidos fica no domínio, então novos temas não exigem
   migration, e um tema retirado que ainda esteja salvo volta ao padrão na leitura.
 - API: `UserPreferencesOutput` e `UpdateUserPreferencesInput` ganham `lightPalette` (11 valores,
-  de `openmonetis` a `tokyoNight`) e `darkPalette` (24 valores, incluindo `absolutely`,
+  de `conti` a `tokyoNight`) e `darkPalette` (24 valores, incluindo `absolutely`,
   `monokai`, `nord`, `terminal`, `vesper`, `tokyoNightStorm` e as variantes `github*`); a lista
   completa está no contrato OpenAPI. Clientes com validação estrita da resposta devem aceitar os dois campos.
 - Banco: a migration `0034_note_attachments.sql` cria a tabela `note_attachments`, que liga cada
@@ -877,7 +881,7 @@ widgets em colunas fixas, sem esticar um widget sozinho na última linha.
   com status. O e-mail tem como `Reply-To` o e-mail do dono da conta. Só envia para pessoas ativas,
   com e-mail e com despesas no mês, com limite de 10 envios a cada 10 minutos. Novas rotas
   `GET` e `POST /person-reports/{personId}/deliveries` e variáveis opcionais `RESEND_API_KEY` e
-  `EMAIL_FROM`. O e-mail segue as cores do app e tem formato de extrato: logo do OpenMonetis,
+  `EMAIL_FROM`. O e-mail segue as cores do app e tem formato de extrato: logo do Conti,
   dados do extrato, saldo com o cálculo dos repasses e os lançamentos de cada cartão ou forma de
   pagamento com o logo correspondente, embutidos no próprio e-mail.
 - Envio automático do extrato por pessoa, desligado por padrão: semanal, quinzenal, mensal ou em
@@ -944,7 +948,7 @@ totais da pessoa e a exportação de tendências e atualiza dependências com vu
   das condições com o conector **e**/**ou** entre elas, e **Adicionar condição** passa para o fim
   da lista.
 - Cada assistente de IA conectado em Ajustes mostra o e-mail da conta usada no Claude e no
-  Codex, lido ao vivo da CLI do provedor e sem ser guardado pelo OpenMonetis; o Antigravity
+  Codex, lido ao vivo da CLI do provedor e sem ser guardado pelo Conti; o Antigravity
   continua exibindo apenas o status, pois a CLI não informa a conta.
 - Tela inicial do chat com IA sem barra de rolagem horizontal: as sugestões viram cartões com
   ícone em grade de duas colunas, o período consultado ganha destaque e o título fica mais
@@ -1011,7 +1015,7 @@ totais da pessoa e a exportação de tendências e atualiza dependências com vu
   Versões estáveis do Claude Code, do Codex e do Antigravity vêm das origens oficiais, com pelo
   menos 3 dias de publicação, assinatura do npm conferida com chave fixada, SHA-512 verificado,
   teste das opções usadas e, se você quiser, um teste curto com a sua conta antes de ativar.
-  As versões ficam somente leitura no volume `OMv2_ai_tools`; dá para voltar para a anterior ou
+  As versões ficam somente leitura no volume `Conti_ai_tools`; dá para voltar para a anterior ou
   para a da imagem, nenhuma versão em uso é apagada e cada mudança fica no histórico, aberto pelo
   botão **Histórico de mudanças** em uma janela com todas as mudanças e o motivo das que falharam.
 - Privacidade do assistente de IA: prévia **Ver dados enviados** com o objeto exato que vai ao
@@ -1025,7 +1029,7 @@ totais da pessoa e a exportação de tendências e atualiza dependências com vu
 - Diagnóstico com IA em **Relatórios › Diagnóstico com IA**: pontuação de saúde financeira,
   indicadores (poupança, reserva, tendência das despesas, concentração por categoria e alertas),
   texto explicativo, gráficos escolhidos pela IA e atalhos para orçamentos, categorias, faturas,
-  contas a pagar, recorrentes e metas. Os números são calculados pelo OpenMonetis; a IA só escreve a
+  contas a pagar, recorrentes e metas. Os números são calculados pelo Conti; a IA só escreve a
   análise e nenhuma sugestão altera dados sozinha. Durante a geração, a página mostra as etapas, o
   tempo decorrido e o botão **Parar análise**, que encerra a CLI na hora; diagnósticos do
   histórico podem ser apagados.
@@ -1049,7 +1053,7 @@ totais da pessoa e a exportação de tendências e atualiza dependências com vu
   fornecedor, sem chave de API. Cada assistente mostra o logo e permite escolher o modelo padrão
   entre os liberados pela assinatura; o modelo também pode ser trocado a cada diagnóstico, e o
   relatório e o histórico exibem o assistente e o modelo usados.
-- Serviço opcional `openmonetis-ai` (imagem `ghcr.io/felipegcoutinho/openmonetis-ai`, profile
+- Serviço opcional `conti-ai` (imagem `ghcr.io/edsonlucasbd/conti-ai`, profile
   `ai` do Compose), que hospeda as CLIs oficiais com versão fixa e guarda os logins em um volume
   próprio, em uma pasta por pessoa.
 - Respostas do assistente de IA sempre sem ferramentas: o Codex roda sem terminal, leitura de
@@ -1146,7 +1150,7 @@ da `0.13.0`.
 ### Notas de atualização
 
 - Publicação: a `0.13.0` não teve imagens nem GitHub Release publicadas; use a `0.13.1`. Configure
-  `OPENMONETIS_VERSION=0.13.1`, faça checkout da tag `v0.13.1` e atualize API, web e migrator juntos
+  `CONTI_VERSION=0.13.1`, faça checkout da tag `v0.13.1` e atualize API, web e migrator juntos
   com `docker compose pull` e `docker compose up -d`.
 - Banco: ao atualizar a partir da `0.12.0` ou anterior, faça backup do PostgreSQL e siga também as
   notas da `0.13.0` abaixo. As migrations `0018`–`0020` continuam necessárias; acompanhe
@@ -1229,8 +1233,8 @@ de recorrência por quantidade, além de nova tipografia e instaladores com vers
 ### Alterado
 
 - Instaladores fixam a versão: `install.sh` e `install.ps1` clonam a tag da versão publicada mais
-  recente, em vez da branch padrão, e gravam a mesma versão em `OPENMONETIS_VERSION`, mantendo
-  `compose.yml`, `.env.example` e imagens alinhados. `OPENMONETIS_VERSION` definido antes da
+  recente, em vez da branch padrão, e gravam a mesma versão em `CONTI_VERSION`, mantendo
+  `compose.yml`, `.env.example` e imagens alinhados. `CONTI_VERSION` definido antes da
   execução escolhe outra versão publicada. O `.env.example` passa a trazer a versão da release em
   vez de `latest`, e `pnpm release:check` recusa a divergência.
 
@@ -1358,7 +1362,7 @@ de recorrência por quantidade, além de nova tipografia e instaladores com vers
   no resumo da conta, e `recurringHolidays` (opcional) no calendário das regras de vencimento.
   Clientes com validação estrita das respostas devem aceitar os campos adicionais.
 - Instalação: novas instalações passam a usar a versão publicada mais recente, não mais `latest`.
-  Instalações existentes com `OPENMONETIS_VERSION=latest` continuam funcionando, mas recomenda-se
+  Instalações existentes com `CONTI_VERSION=latest` continuam funcionando, mas recomenda-se
   fixar a versão: faça checkout da tag `vX.Y.Z` desejada e defina a mesma versão no `.env`.
 
 ## [0.12.0] - 2026-10-28
@@ -1420,7 +1424,7 @@ relatório de etiquetas, unifica o seletor de faixa de período e renova o tema 
   Clientes com validação estrita da resposta devem aceitar esse novo campo numérico, que não
   compõe `income`, `expenses` nem `balance`.
 - Atualização: não há migrations, variáveis de ambiente ou mudanças no Compose. Configure
-  `OPENMONETIS_VERSION=0.12.0` e atualize API, web e migrator juntos com `docker compose pull` e
+  `CONTI_VERSION=0.12.0` e atualize API, web e migrator juntos com `docker compose pull` e
   `docker compose up -d`.
 
 ## [0.11.1] - 2026-10-21
@@ -1437,7 +1441,7 @@ compilação atualizem somente parte das imagens da versão.
 ### Notas de atualização
 
 - Publicação: esta versão substitui a publicação parcial da `0.11.0`. Configure
-  `OPENMONETIS_VERSION=0.11.1` e atualize API, web e migrator juntos com `docker compose pull` e
+  `CONTI_VERSION=0.11.1` e atualize API, web e migrator juntos com `docker compose pull` e
   `docker compose up -d`.
 - Banco: ao atualizar a partir da `0.10.2` ou anterior, faça backup do PostgreSQL, do storage e da
   configuração e siga também as notas da `0.11.0` abaixo. As migrations acumuladas `0011`–`0017`
@@ -1558,7 +1562,7 @@ de lançamentos, com novas validações de integração e navegador.
 - API: `GET /transactions/installments/preview?amount=3` fornece opções de 2 a 60 parcelas, com valores mínimo e máximo calculados no domínio. A rota exige sessão; atualize API e web para manter a prévia no formulário. As baixas aceitam `settledAmount`, `settledDate` e `accountId`, preservando `amount`; o filtro `payables=true` inclui todos os meios elegíveis com vencimento.
 - Banco e API: a migration `0012` adiciona `parent_id`, unicidade por grupo e proteção da hierarquia de categorias. Categorias existentes continuam como principais. Os contratos adicionam `parentId` e `parentName`; filtros de categoria principal incluem suas filhas e os relatórios expõem subcategorias e valores diretos do grupo. Categorias com filhas ou referências financeiras não podem ser excluídas.
 - Ambiente: `DISABLE_SIGNUP` é opcional e assume `false`. Para fechar novos cadastros, configure `true` no `.env` e execute `docker compose up -d --no-deps --force-recreate api`. Crie a primeira conta em acesso restrito antes de fechar o cadastro; contas existentes continuam entrando por senha, Google e passkey. Valores diferentes de `true`/`false` impedem a inicialização.
-- Compose: o serviço `api` recebe `DISABLE_SIGNUP`; atualize o arquivo Compose junto com a aplicação. Não é necessário recompilar a web. Os instaladores continuam usando a branch padrão e `latest`: A seleção de versões nos instaladores permanece pendente; versões fixas exigem alinhar manualmente checkout e `OPENMONETIS_VERSION`.
+- Compose: o serviço `api` recebe `DISABLE_SIGNUP`; atualize o arquivo Compose junto com a aplicação. Não é necessário recompilar a web. Os instaladores continuam usando a branch padrão e `latest`: A seleção de versões nos instaladores permanece pendente; versões fixas exigem alinhar manualmente checkout e `CONTI_VERSION`.
 - API: `GET /auth-config` é público e retorna apenas `signupEnabled` e `googleEnabled`, sem credenciais e sem cache; o OpenAPI declara `security: []` nessa operação. `GET /releases` adiciona `upgradeNotes` por versão; versões sem notas retornam uma lista vazia. Clientes devem tratar as notas como um campo adicional.
 - Banco: faça backup do PostgreSQL, do storage e da configuração antes de atualizar esta versão com as migrations acumuladas `0011`–`0017`. A `0014` adiciona dados de baixa e auditoria sem inventar datas antigas; a `0015` substitui os calendários por recorrência pelas regras gerais e remove `recurrence_schedule`, sem converter as configurações anteriores; a `0017` amplia o alvo das regras existentes de boleto para contas a pagar. Acompanhe `docker compose logs migrator` antes de validar a API. Reverter somente as imagens não desfaz as migrations; uma restauração exige o backup e a versão compatível com ele.
 - A migration `0016` adiciona a exceção por fatura e snapshots dos motivos de ajuste; exceções em recorrências podem herdar a série ou valer somente para a ocorrência. O contrato inclui `dueDateAdjustment` e `dueDateExceptionEditable`, e `PATCH /due-date-rules/exception` permite alternar o ajuste por item com validação de ownership e proteção de pagamentos.
@@ -1956,7 +1960,7 @@ fonte de credenciais e documentação direta para cada variável de ambiente.
 
 ### Alterado
 
-- O Docker Compose usa diretamente as imagens oficiais do OpenMonetis e compartilha as mesmas
+- O Docker Compose usa diretamente as imagens oficiais do Conti e compartilha as mesmas
   credenciais PostgreSQL entre processos locais e containers, com uma única URL opcional para banco
   externo.
 
@@ -1966,7 +1970,7 @@ fonte de credenciais e documentação direta para cada variável de ambiente.
 
 ## [0.1.0] - 2026-09-05
 
-Primeira versão pública do OpenMonetis V2: um gerenciador de finanças pessoais self-hosted,
+Primeira versão pública do Conti V2: um gerenciador de finanças pessoais self-hosted,
 API-first, com cliente web em PT-BR, domínio financeiro isolado e implantação por Docker Compose.
 
 ### Adicionado
@@ -2015,37 +2019,37 @@ API-first, com cliente web em PT-BR, domínio financeiro isolado e implantação
 - Backup e restauração definidos como operações de infraestrutura, cobrindo PostgreSQL, objetos do
   storage e segredos da implantação.
 
-[Unreleased]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.24.0...HEAD
-[0.24.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.23.0...v0.24.0
-[0.23.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.22.0...v0.23.0
-[0.22.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.21.0...v0.22.0
-[0.21.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.20.1...v0.21.0
-[0.20.1]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.20.0...v0.20.1
-[0.20.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.19.0...v0.20.0
-[0.19.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.18.0...v0.19.0
-[0.18.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.17.1...v0.18.0
-[0.17.1]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.17.0...v0.17.1
-[0.17.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.16.0...v0.17.0
-[0.16.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.15.0...v0.16.0
-[0.15.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.14.0...v0.15.0
-[0.14.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.13.1...v0.14.0
-[0.13.1]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.13.0...v0.13.1
-[0.13.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.12.0...v0.13.0
-[0.12.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.11.1...v0.12.0
-[0.11.1]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.11.0...v0.11.1
-[0.11.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.10.2...v0.11.0
-[0.10.2]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.10.1...v0.10.2
-[0.10.1]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.10.0...v0.10.1
-[0.10.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.9.0...v0.10.0
-[0.9.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.8.1...v0.9.0
-[0.8.1]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.8.0...v0.8.1
-[0.8.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.3.2...v0.4.0
-[0.3.2]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.3.1...v0.3.2
-[0.3.1]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.3.0...v0.3.1
-[0.3.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/felipegcoutinho/openmonetis-v2/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/felipegcoutinho/openmonetis-v2/releases/tag/v0.1.0
+[Unreleased]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.24.0...HEAD
+[0.24.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.23.0...v0.24.0
+[0.23.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.22.0...v0.23.0
+[0.22.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.21.0...v0.22.0
+[0.21.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.20.1...v0.21.0
+[0.20.1]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.20.0...v0.20.1
+[0.20.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.19.0...v0.20.0
+[0.19.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.18.0...v0.19.0
+[0.18.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.17.1...v0.18.0
+[0.17.1]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.17.0...v0.17.1
+[0.17.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.16.0...v0.17.0
+[0.16.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.15.0...v0.16.0
+[0.15.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.14.0...v0.15.0
+[0.14.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.13.1...v0.14.0
+[0.13.1]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.13.0...v0.13.1
+[0.13.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.12.0...v0.13.0
+[0.12.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.11.1...v0.12.0
+[0.11.1]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.11.0...v0.11.1
+[0.11.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.10.2...v0.11.0
+[0.10.2]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.10.1...v0.10.2
+[0.10.1]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.10.0...v0.10.1
+[0.10.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.9.0...v0.10.0
+[0.9.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.8.1...v0.9.0
+[0.8.1]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.8.0...v0.8.1
+[0.8.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.3.2...v0.4.0
+[0.3.2]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.3.1...v0.3.2
+[0.3.1]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/EdsonLucasbd/conti-v2/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/EdsonLucasbd/conti-v2/releases/tag/v0.1.0

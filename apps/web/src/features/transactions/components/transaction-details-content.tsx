@@ -1,5 +1,5 @@
-import { getAmountPaidWithLateCharge } from "@openmonetis/domain/settlements";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import { getAmountPaidWithLateCharge } from "@conti/domain/settlements";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import {
   CalendarDays,
   Clock3,

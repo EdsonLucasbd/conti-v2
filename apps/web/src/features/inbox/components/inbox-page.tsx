@@ -1,6 +1,6 @@
-import type { InboxClearableStatus, InboxItemStatus } from "@openmonetis/domain/inbox";
-import type { InboxItemSummaryOutput, InboxMatchesOutput } from "@openmonetis/validators/inbox";
-import type { InboxRuleSuggestionOutput } from "@openmonetis/validators/inbox-rules";
+import type { InboxClearableStatus, InboxItemStatus } from "@conti/domain/inbox";
+import type { InboxItemSummaryOutput, InboxMatchesOutput } from "@conti/validators/inbox";
+import type { InboxRuleSuggestionOutput } from "@conti/validators/inbox-rules";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,

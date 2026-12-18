@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ListCategoryTrendsQuerySchema } from "@openmonetis/validators/category-trends";
+import { ListCategoryTrendsQuerySchema } from "@conti/validators/category-trends";
 import { createCategoryTrendsService } from "./category-trends.service";
 
 for (const scope of [undefined, "admin", "all", "80000000-0000-4000-8000-000000000008"] as const) {

@@ -5,7 +5,7 @@ import type {
   CreateCardInput,
   ReplaceCardInput,
   UpdateCardInput,
-} from "@openmonetis/validators/cards";
+} from "@conti/validators/cards";
 import { requestApi as request } from "@/lib/api-client";
 
 export function getCards(period: string) {

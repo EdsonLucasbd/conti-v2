@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
-import { maximumAttachmentSize } from "@openmonetis/domain/attachments";
+import { maximumAttachmentSize } from "@conti/domain/attachments";
 import type { AttachmentStorage } from "../utils/storage";
 import { type AttachmentsRepository, createAttachmentsService } from "./attachments.service";
 

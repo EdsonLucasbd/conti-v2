@@ -2,8 +2,8 @@ import {
   dateOnlyToSafeInstant,
   formatDateInBrazil,
   periodToSafeInstant,
-} from "@openmonetis/shared/date-time";
-import type { GoalContributionOutput, GoalOutput } from "@openmonetis/validators/goals";
+} from "@conti/shared/date-time";
+import type { GoalContributionOutput, GoalOutput } from "@conti/validators/goals";
 import { ApiClientError } from "@/lib/api-client";
 
 export const goalStatusLabels: Record<GoalOutput["status"], string> = {

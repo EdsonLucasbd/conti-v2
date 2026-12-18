@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaultBusinessCalendar } from "@openmonetis/domain/business-calendars";
-import type { DashboardBill, DashboardBillsOutput } from "@openmonetis/validators/bills";
-import type { DashboardInvoicesOutput } from "@openmonetis/validators/invoices";
+import { defaultBusinessCalendar } from "@conti/domain/business-calendars";
+import type { DashboardBill, DashboardBillsOutput } from "@conti/validators/bills";
+import type { DashboardInvoicesOutput } from "@conti/validators/invoices";
 import { type CalendarSources, createCalendarService } from "./calendar.service";
 
 const userId = "00000000-0000-4000-8000-000000000001";

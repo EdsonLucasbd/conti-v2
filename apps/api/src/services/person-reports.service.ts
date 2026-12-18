@@ -19,8 +19,8 @@ import {
   resolvePersonReportSchedulePeriod,
   shouldAttemptScheduledDelivery,
   summarizePersonReportCommitment,
-} from "@openmonetis/domain/person-reports";
-import { getCurrentDateInBrazil, getCurrentHourInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/person-reports";
+import { getCurrentDateInBrazil, getCurrentHourInBrazil } from "@conti/shared/date-time";
 import type {
   CreatePersonReportDeliveryInput,
   PersonReportDeliveriesOutput,
@@ -29,13 +29,13 @@ import type {
   PersonReportOutput,
   PersonReportScheduleStateOutput,
   UpdatePersonReportScheduleInput,
-} from "@openmonetis/validators/person-reports";
-import type { PersonSettlementOutput } from "@openmonetis/validators/person-settlements";
+} from "@conti/validators/person-reports";
+import type { PersonSettlementOutput } from "@conti/validators/person-settlements";
 import {
   type ListTransactionsQuery,
   ListTransactionsQuerySchema,
   type TransactionOutput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import { type EmailAssetReader, isEmailImagePath } from "../utils/email-assets";
 import { ApiError, badRequest, notFound } from "../utils/errors";
 import {
@@ -357,7 +357,7 @@ export function createPersonReportsService(dependencies: PersonReportsDependenci
       ]);
       const email = buildPersonReportEmail({
         report,
-        senderName: owner?.name ?? "OpenMonetis",
+        senderName: owner?.name ?? "Conti",
         message: input.message,
         issuedAt,
         partial: isPersonReportPeriodOpen(report.period, getCurrentDateInBrazil(issuedAt)),
@@ -537,7 +537,7 @@ export function createPersonReportsService(dependencies: PersonReportsDependenci
       const title = `Extrato de ${person.name} - ${formatReportPeriod(period)}`;
       const { html } = buildPersonReportEmail({
         report,
-        senderName: owner?.name ?? "OpenMonetis",
+        senderName: owner?.name ?? "Conti",
         issuedAt,
         partial: isPersonReportPeriodOpen(period, getCurrentDateInBrazil(issuedAt)),
         imageSources: new Map(

@@ -1,4 +1,4 @@
-import type { InboxSuggestedConfirmationsOutput } from "@openmonetis/validators/inbox";
+import type { InboxSuggestedConfirmationsOutput } from "@conti/validators/inbox";
 import { useQuery } from "@tanstack/react-query";
 import { CheckCheck, ChevronDown, Info, RefreshCw, Workflow } from "lucide-react";
 import { useId, useState } from "react";

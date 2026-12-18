@@ -1,4 +1,4 @@
-import { aiChatMessageMaximumLength } from "@openmonetis/domain/ai-chats";
+import { aiChatMessageMaximumLength } from "@conti/domain/ai-chats";
 import { useForm } from "@tanstack/react-form";
 import type { ReactNode } from "react";
 import {

@@ -1,4 +1,3 @@
-import { z } from "@hono/zod-openapi";
 import {
   debtAgreementDownPaymentNumber,
   debtEntryKinds,
@@ -6,7 +5,8 @@ import {
   debtStatuses,
   maximumDebtAgreementInstallments,
   minimumDebtAgreementInstallments,
-} from "@openmonetis/domain/debts";
+} from "@conti/domain/debts";
+import { z } from "@hono/zod-openapi";
 
 const moneySchema = z.number().finite().positive().multipleOf(0.01).max(999_999_999.99);
 const dateSchema = z.iso.date().regex(/^[1-9]\d{3}-/);

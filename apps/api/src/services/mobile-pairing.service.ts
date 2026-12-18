@@ -6,7 +6,7 @@ import {
   mobilePairingMaximumPendingCount,
   normalizeMobilePairingDeviceName,
   resolveMobilePairingStatus,
-} from "@openmonetis/domain/mobile-pairing";
+} from "@conti/domain/mobile-pairing";
 import type {
   CreatedMobilePairingCodeOutput,
   CreateMobilePairingCodeInput,
@@ -14,7 +14,7 @@ import type {
   ExchangeMobilePairingCodeOutput,
   MobilePairingStatusOutput,
   MobileSessionOutput,
-} from "@openmonetis/validators/mobile-pairing";
+} from "@conti/validators/mobile-pairing";
 import { conflict, notFound, unauthorized } from "../utils/errors";
 
 type MobilePairingCodeRecord = {
@@ -153,7 +153,7 @@ export function createMobilePairingService(
       const deviceName = input.deviceName
         ? normalizeMobilePairingDeviceName(input.deviceName)
         : consumed.deviceName;
-      const userAgent = metadata.userAgent?.trim() || `OpenMonetisAndroid (${deviceName})`;
+      const userAgent = metadata.userAgent?.trim() || `ContiAndroid (${deviceName})`;
       const createdSession = await sessionIssuer.createMobileSession(consumed.userId, {
         userAgent,
         ipAddress: metadata.ipAddress ?? null,

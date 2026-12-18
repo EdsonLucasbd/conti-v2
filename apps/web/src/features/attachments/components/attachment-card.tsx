@@ -1,4 +1,4 @@
-import type { AttachmentListItemOutput } from "@openmonetis/validators/attachments";
+import type { AttachmentListItemOutput } from "@conti/validators/attachments";
 import { Link } from "@tanstack/react-router";
 import { Eye, FileImage, FileText, MoreVertical, ReceiptText, Trash2 } from "lucide-react";
 import { MoneyValue } from "@/components/money-value";

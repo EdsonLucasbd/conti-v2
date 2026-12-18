@@ -1,17 +1,17 @@
 #!/usr/bin/env tsx
 
-import { backgroundJobCheckpoints, db, pool } from "@openmonetis/db";
+import { backgroundJobCheckpoints, db, pool } from "@conti/db";
 import {
   getCurrentDateInBrazil,
   getCurrentHourInBrazil,
   getCurrentPeriodInBrazil,
-} from "@openmonetis/shared/date-time";
+} from "@conti/shared/date-time";
 import { eq } from "drizzle-orm";
 import { externalExpensesRepository } from "../repositories/external-expenses.repository";
 import { synchronizeRecurringExternalExpenses } from "../services/external-expenses.service";
 
 const jobName = "recurring-external-expenses";
-const lockName = "openmonetis:recurring-external-expenses";
+const lockName = "conti:recurring-external-expenses";
 const scheduledHour = 3;
 const tickIntervalMs = 60_000;
 

@@ -1,8 +1,8 @@
 import { createHmac } from "node:crypto";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { passkey } from "@better-auth/passkey";
-import { db } from "@openmonetis/db";
-import * as schema from "@openmonetis/db/schema";
+import { db } from "@conti/db";
+import * as schema from "@conti/db/schema";
 import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware, freshSessionMiddleware } from "better-auth/api";
 import { bearer } from "better-auth/plugins";
@@ -27,7 +27,7 @@ const PASSKEY_SENSITIVE_MANAGEMENT_PATHS = new Set([
   "/passkey/update-passkey",
   "/passkey/delete-passkey",
 ]);
-const DEVELOPMENT_AUTH_SECRET = "openmonetis-local-development-secret-change-me";
+const DEVELOPMENT_AUTH_SECRET = "conti-local-development-secret-change-me";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim();
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
@@ -158,7 +158,7 @@ export function createAuth(options: { disableSignup?: boolean } = {}) {
       });
   }
   return betterAuth({
-    appName: "OpenMonetis",
+    appName: "Conti",
     baseURL,
     trustedOrigins,
     secret: authSecret,
@@ -211,7 +211,7 @@ export function createAuth(options: { disableSignup?: boolean } = {}) {
       bearer({ requireSignature: true }),
       passkey({
         rpID: passkeyOrigin.rpID,
-        rpName: "OpenMonetis",
+        rpName: "Conti",
         origin: passkeyOrigin.origin,
         authenticatorSelection: {
           residentKey: "required",

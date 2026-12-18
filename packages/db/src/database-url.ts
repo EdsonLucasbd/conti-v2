@@ -15,7 +15,7 @@ export function resolveDatabaseUrl(environment: DatabaseEnvironment = process.en
   const externalDatabaseUrl = environment.EXTERNAL_DATABASE_URL?.trim();
   if (externalDatabaseUrl) return externalDatabaseUrl;
 
-  const database = encodeConnectionValue(environment.POSTGRES_DB?.trim() || "openmonetis");
+  const database = encodeConnectionValue(environment.POSTGRES_DB?.trim() || "conti");
   const password = encodeConnectionValue(environment.POSTGRES_PASSWORD?.trim() || "postgres");
   const port = environment.DB_HOST_PORT?.trim() || "7000";
   const user = encodeConnectionValue(environment.POSTGRES_USER?.trim() || "postgres");

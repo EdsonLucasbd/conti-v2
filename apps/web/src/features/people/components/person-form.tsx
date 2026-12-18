@@ -1,9 +1,5 @@
-import type {
-  CreatePersonInput,
-  PersonOutput,
-  ReplacePersonInput,
-} from "@openmonetis/validators/people";
-import { CreatePersonInputSchema, ReplacePersonInputSchema } from "@openmonetis/validators/people";
+import type { CreatePersonInput, PersonOutput, ReplacePersonInput } from "@conti/validators/people";
+import { CreatePersonInputSchema, ReplacePersonInputSchema } from "@conti/validators/people";
 import { useForm } from "@tanstack/react-form";
 import { useId, useState } from "react";
 import { toast } from "sonner";

@@ -1,4 +1,4 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
+import type { AccountOutput } from "@conti/validators/accounts";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import { Archive, FileText, Pencil, Trash2 } from "lucide-react";

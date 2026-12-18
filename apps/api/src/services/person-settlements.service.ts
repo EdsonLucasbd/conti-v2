@@ -6,15 +6,15 @@ import {
   type PersonRecurringBalanceRule,
   projectPersonRecurringBalanceAllocations,
   summarizePersonBalances,
-} from "@openmonetis/domain/person-settlements";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/person-settlements";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import type {
   CreatePersonSettlementInput,
   PersonBalanceOutput,
   PersonSettlementOutput,
   PersonSettlementSnapshotOutput,
   PersonSettlementsSummaryOutput,
-} from "@openmonetis/validators/person-settlements";
+} from "@conti/validators/person-settlements";
 import { badRequest, notFound } from "../utils/errors";
 
 export type PersonSettlementRecord = {

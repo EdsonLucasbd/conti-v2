@@ -3,9 +3,9 @@ import {
   compareFinancialDistribution,
   type FinancialDistributionPendingDebtInstallment,
   getPreviousDistributionPeriod,
-} from "@openmonetis/domain/financial-distribution";
-import { getPeriodEndDate } from "@openmonetis/domain/transactions";
-import type { ListFinancialDistributionQuery } from "@openmonetis/validators/financial-distribution";
+} from "@conti/domain/financial-distribution";
+import { getPeriodEndDate } from "@conti/domain/transactions";
+import type { ListFinancialDistributionQuery } from "@conti/validators/financial-distribution";
 import type { CategoryTrendsRepository } from "./category-trends.service";
 
 export type FinancialDistributionRepository = CategoryTrendsRepository & {

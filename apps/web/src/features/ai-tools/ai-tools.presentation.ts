@@ -3,9 +3,9 @@ import type {
   AiToolEventStatus,
   AiToolFailureCode,
   AiToolInstallStep,
-} from "@openmonetis/domain/ai-tools";
-import { formatDateInBrazil } from "@openmonetis/shared/date-time";
-import type { AiToolOutput } from "@openmonetis/validators/ai-tools";
+} from "@conti/domain/ai-tools";
+import { formatDateInBrazil } from "@conti/shared/date-time";
+import type { AiToolOutput } from "@conti/validators/ai-tools";
 import { AiToolsApiError } from "./ai-tools.api";
 
 export const aiToolInstallStepLabels: Record<AiToolInstallStep, string> = {

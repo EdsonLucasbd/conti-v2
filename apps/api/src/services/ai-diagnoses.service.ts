@@ -1,4 +1,4 @@
-import type { AiDataScope } from "@openmonetis/domain/ai-data-sharing";
+import type { AiDataScope } from "@conti/domain/ai-data-sharing";
 import {
   type AiDiagnosisFailureCode,
   type AiDiagnosisStatus,
@@ -12,8 +12,8 @@ import {
   hasFinancialHealthData,
   isAiDiagnosisPendingExpired,
   selectAllowedAiDiagnosisActions,
-} from "@openmonetis/domain/ai-diagnoses";
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
+} from "@conti/domain/ai-diagnoses";
+import type { AiProvider } from "@conti/domain/ai-providers";
 import {
   type AiDiagnosesOutput,
   AiDiagnosisModelOutputSchema,
@@ -21,7 +21,7 @@ import {
   type AiDiagnosisResultOutput,
   type CreateAiDiagnosisInput,
   createAiDiagnosisModelOutputJsonSchema,
-} from "@openmonetis/validators/ai-diagnoses";
+} from "@conti/validators/ai-diagnoses";
 import { aiVoiceInstructions } from "../utils/ai-voices";
 import { badRequest, conflict, notFound } from "../utils/errors";
 import {
@@ -119,7 +119,7 @@ export type AiDiagnosisRunner = {
 
 function diagnosisInstructions(voice: AiDiagnosisVoice) {
   return [
-    "You are the financial health assistant of OpenMonetis, a personal finance manager.",
+    "You are the financial health assistant of Conti, a personal finance manager.",
     "Write an honest diagnosis of the user's finances in Brazilian Portuguese (pt-BR).",
     ...aiVoiceInstructions(voice),
     "The voice changes only the wording of the headline, summary, section bodies and action",

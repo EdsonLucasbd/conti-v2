@@ -1,4 +1,4 @@
-import { db, notificationStates } from "@openmonetis/db";
+import { db, notificationStates } from "@conti/db";
 import { and, eq, inArray } from "drizzle-orm";
 import type { NotificationsRepository } from "../services/notifications.service";
 

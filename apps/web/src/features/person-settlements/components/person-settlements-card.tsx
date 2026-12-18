@@ -1,5 +1,5 @@
-import type { PersonOutput } from "@openmonetis/validators/people";
-import type { PersonSettlementOutput } from "@openmonetis/validators/person-settlements";
+import type { PersonOutput } from "@conti/validators/people";
+import type { PersonSettlementOutput } from "@conti/validators/person-settlements";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDownLeft, HandCoins, ReceiptText, Trash2 } from "lucide-react";
 import { useState } from "react";

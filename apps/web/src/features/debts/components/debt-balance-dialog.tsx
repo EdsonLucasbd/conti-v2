@@ -1,5 +1,5 @@
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
-import { DebtBalanceUpdateInputSchema, type DebtOutput } from "@openmonetis/validators/debts";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
+import { DebtBalanceUpdateInputSchema, type DebtOutput } from "@conti/validators/debts";
 import { useForm } from "@tanstack/react-form";
 import { useId, useState } from "react";
 import { toast } from "sonner";

@@ -3,8 +3,8 @@ import {
   internalTransferCategoryName,
   invoicePaymentCategoryName,
   yieldCategoryName,
-} from "@openmonetis/domain/categories";
-import { canDeleteTransactionOrigin } from "@openmonetis/domain/transactions";
+} from "@conti/domain/categories";
+import { canDeleteTransactionOrigin } from "@conti/domain/transactions";
 import { Link } from "@tanstack/react-router";
 import { Circle, CircleCheck, CreditCard, Loader2, Minus, Scale } from "lucide-react";
 import { useState } from "react";

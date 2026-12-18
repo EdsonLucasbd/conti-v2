@@ -1,4 +1,4 @@
-import type { UpdateRecurringExpenseInput } from "@openmonetis/validators/recurring-expenses";
+import type { UpdateRecurringExpenseInput } from "@conti/validators/recurring-expenses";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { refreshFinancialQueries } from "@/lib/financial-query-invalidation";
 import { updateRecurringExpense } from "./recurring-expenses.api";

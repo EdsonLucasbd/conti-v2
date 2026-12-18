@@ -32,14 +32,11 @@ test("CSP allows the exact AWS S3 bucket origin for embedded attachments", () =>
     "test-nonce",
     true,
     undefined,
-    "openmonetis-attachments",
+    "conti-attachments",
     "sa-east-1",
   );
 
-  assert.match(
-    policy,
-    /frame-src https:\/\/openmonetis-attachments\.s3\.sa-east-1\.amazonaws\.com/,
-  );
+  assert.match(policy, /frame-src https:\/\/conti-attachments\.s3\.sa-east-1\.amazonaws\.com/);
 });
 
 test("CSP ignores an invalid attachment storage endpoint", () => {

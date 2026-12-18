@@ -1,4 +1,4 @@
-import { calculatePercentageShares, splitAmountEqually } from "@openmonetis/domain/transactions";
+import { calculatePercentageShares, splitAmountEqually } from "@conti/domain/transactions";
 import type { PercentageFormShare, SplitFormShare } from "./transaction-split-dialog.types";
 import { percentageFormatter } from "./transaction-split-dialog-options";
 

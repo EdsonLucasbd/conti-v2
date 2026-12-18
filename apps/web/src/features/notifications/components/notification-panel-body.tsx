@@ -1,7 +1,4 @@
-import type {
-  NotificationOutput,
-  NotificationsOutput,
-} from "@openmonetis/validators/notifications";
+import type { NotificationOutput, NotificationsOutput } from "@conti/validators/notifications";
 
 import type { UpdateNotificationVariables } from "../notifications.mutations";
 import { NotificationList } from "./notification-list";

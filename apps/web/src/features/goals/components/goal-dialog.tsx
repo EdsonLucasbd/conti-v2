@@ -1,11 +1,11 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
+import type { AccountOutput } from "@conti/validators/accounts";
 import {
   type CreateGoalInput,
   CreateGoalInputSchema,
   type GoalOutput,
   type UpdateGoalInput,
   UpdateGoalInputSchema,
-} from "@openmonetis/validators/goals";
+} from "@conti/validators/goals";
 import { useForm } from "@tanstack/react-form";
 import { Link } from "@tanstack/react-router";
 import { Landmark, PencilLine } from "lucide-react";

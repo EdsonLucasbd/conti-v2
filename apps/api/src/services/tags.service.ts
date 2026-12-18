@@ -5,8 +5,8 @@ import {
   type TagColor,
   type TaggedFinancialEntry,
   type TagStatus,
-} from "@openmonetis/domain/tags";
-import type { CreateTagInput, UpdateTagInput } from "@openmonetis/validators/tags";
+} from "@conti/domain/tags";
+import type { CreateTagInput, UpdateTagInput } from "@conti/validators/tags";
 import { conflict, notFound } from "../utils/errors";
 
 export type TagRecord = {

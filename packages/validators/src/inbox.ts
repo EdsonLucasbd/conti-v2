@@ -1,4 +1,3 @@
-import { z } from "@hono/zod-openapi";
 import {
   inboxBatchMaximumSize,
   inboxClearableStatuses,
@@ -12,9 +11,10 @@ import {
   inboxSourceAppNameMaximumLength,
   inboxSuggestedConfirmationSkipReasons,
   inboxSuggestedConfirmMaximumItems,
-} from "@openmonetis/domain/inbox";
-import { reconciliationStatuses } from "@openmonetis/domain/reconciliation";
-import { paymentMethods, transactionTypes } from "@openmonetis/domain/transactions";
+} from "@conti/domain/inbox";
+import { reconciliationStatuses } from "@conti/domain/reconciliation";
+import { paymentMethods, transactionTypes } from "@conti/domain/transactions";
+import { z } from "@hono/zod-openapi";
 
 const optionalTrimmedString = (maximumLength: number) =>
   z.string().trim().min(1).max(maximumLength).nullish();

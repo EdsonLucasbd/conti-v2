@@ -1,4 +1,4 @@
-import type { CardBrand } from "@openmonetis/domain/cards";
+import type { CardBrand } from "@conti/domain/cards";
 import { Image } from "@unpic/react";
 import { CreditCard } from "lucide-react";
 import { getCardBrandAsset } from "@/features/cards/card-brand-assets";

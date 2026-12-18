@@ -8,9 +8,9 @@ import {
   recurringTransactionRules,
   transactions,
   user,
-} from "@openmonetis/db";
-import { normalizeBusinessCalendar } from "@openmonetis/domain/business-calendars";
-import { isActiveRecurringOccurrence } from "@openmonetis/domain/recurring-transactions";
+} from "@conti/db";
+import { normalizeBusinessCalendar } from "@conti/domain/business-calendars";
+import { isActiveRecurringOccurrence } from "@conti/domain/recurring-transactions";
 import { and, desc, eq, isNotNull, ne, sql } from "drizzle-orm";
 import type { DueDateRulesRepository } from "../services/due-date-rules.service";
 

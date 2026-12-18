@@ -1,4 +1,4 @@
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { BadgeDollarSign, CalendarArrowDown, RotateCcw } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 import {

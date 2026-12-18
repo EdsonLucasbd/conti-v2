@@ -1,4 +1,4 @@
-import { listNationalHolidays } from "@openmonetis/domain/business-calendars";
+import { listNationalHolidays } from "@conti/domain/business-calendars";
 import {
   assertDueDateCalendarHasBusinessDays,
   assertDueDateExceptionEditable,
@@ -10,16 +10,16 @@ import {
   defaultDueDateRules,
   resolveDueDate,
   validateDueDateRuleConflicts,
-} from "@openmonetis/domain/due-date-rules";
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil, getPeriodEndDateString } from "@openmonetis/shared/date-time";
+} from "@conti/domain/due-date-rules";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
+import { getCurrentDateInBrazil, getPeriodEndDateString } from "@conti/shared/date-time";
 import type {
   DueDateRuleOptions,
   DueDateRulesOutput,
   DueDateRulesPreview,
   SaveDueDateRulesInput,
   SetDueDateExceptionInput,
-} from "@openmonetis/validators/due-date-rules";
+} from "@conti/validators/due-date-rules";
 import { badRequest, conflict, notFound } from "../utils/errors";
 export type DueDateRulesRepository = DueDateRulesReader & {
   setException(

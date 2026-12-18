@@ -1,4 +1,4 @@
-import type { InstallmentPurchaseSimulationOutput } from "@openmonetis/validators/installments";
+import type { InstallmentPurchaseSimulationOutput } from "@conti/validators/installments";
 import { Pencil, ShoppingBag, Trash2 } from "lucide-react";
 import { MoneyValue } from "@/components/money-value";
 import { ReportRowFact } from "@/components/report-row-fact";

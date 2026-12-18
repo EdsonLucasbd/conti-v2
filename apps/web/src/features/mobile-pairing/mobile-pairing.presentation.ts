@@ -1,8 +1,8 @@
 import {
   formatMobilePairingQrPayload,
   mobilePairingCodeLifetimeMinutes,
-} from "@openmonetis/domain/mobile-pairing";
-import { formatDateInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/mobile-pairing";
+import { formatDateInBrazil } from "@conti/shared/date-time";
 
 export function formatMobileSessionDate(value: string) {
   return formatDateInBrazil(new Date(value), {

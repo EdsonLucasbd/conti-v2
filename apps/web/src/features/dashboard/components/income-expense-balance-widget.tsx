@@ -1,4 +1,4 @@
-import type { DashboardMetricsOutput } from "@openmonetis/validators/dashboard";
+import type { DashboardMetricsOutput } from "@conti/validators/dashboard";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, LineChart, RefreshCw } from "lucide-react";

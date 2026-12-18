@@ -1,4 +1,4 @@
-import type { InstallmentPayoffSimulationOutput } from "@openmonetis/validators/installments";
+import type { InstallmentPayoffSimulationOutput } from "@conti/validators/installments";
 import { ArrowRight, CheckCheck, HandCoins, MousePointerClick, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { MoneyValue } from "@/components/money-value";

@@ -1,6 +1,6 @@
 # Pessoas, divisões e acertos
 
-Todo lançamento no OpenMonetis pertence a uma pessoa (`people`), podendo ser atribuído inteiramente a
+Todo lançamento no Conti pertence a uma pessoa (`people`), podendo ser atribuído inteiramente a
 uma pessoa ou dividido entre várias por valor ou percentual (`transaction_splits`). Para pessoas
 externas, o módulo de **acertos** (`person-settlements`) calcula quanto há a receber ou de crédito em
 cada mês. Para o envio do extrato mensal por PDF e e-mail, consulte

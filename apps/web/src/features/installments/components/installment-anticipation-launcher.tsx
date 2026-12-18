@@ -1,4 +1,4 @@
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarArrowDown, CircleAlert } from "lucide-react";
 import { MobileFormContent as DialogContent } from "@/components/forms/mobile-form-content";

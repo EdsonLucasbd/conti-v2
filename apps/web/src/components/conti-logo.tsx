@@ -1,20 +1,20 @@
 import { Image } from "@unpic/react";
 import { cn } from "@/lib/utils";
 
-type OpenMonetisLogoProps = {
+type ContiLogoProps = {
   className?: string;
   compactOnMobile?: boolean;
   onPrimary?: boolean;
 };
 
-export function OpenMonetisLogo({
+export function ContiLogo({
   className,
   compactOnMobile = false,
   onPrimary = false,
-}: OpenMonetisLogoProps) {
+}: ContiLogoProps) {
   return (
     <span
-      aria-label="OpenMonetis"
+      aria-label="Conti"
       className={cn("flex shrink-0 items-center gap-0", className)}
       role="img"
     >
@@ -27,7 +27,7 @@ export function OpenMonetisLogo({
         )}
         height={36}
         layout="fixed"
-        src="/images/openmonetis-mark.svg"
+        src="/images/conti-mark.svg"
         width={35}
       />
       <Image
@@ -39,8 +39,8 @@ export function OpenMonetisLogo({
         )}
         height={21}
         layout="fixed"
-        src="/images/openmonetis-wordmark.svg"
-        width={133}
+        src="/images/conti-wordmark.svg"
+        width={55}
       />
     </span>
   );

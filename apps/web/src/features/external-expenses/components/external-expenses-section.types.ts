@@ -1,3 +1,3 @@
-import type { ListExternalExpensesQuery } from "@openmonetis/validators/external-expenses";
+import type { ListExternalExpensesQuery } from "@conti/validators/external-expenses";
 
 export type ExternalExpenseSort = NonNullable<ListExternalExpensesQuery["sort"]>;

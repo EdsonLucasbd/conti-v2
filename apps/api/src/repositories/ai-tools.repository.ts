@@ -1,4 +1,4 @@
-import { aiToolEvents, db, user } from "@openmonetis/db";
+import { aiToolEvents, db, user } from "@conti/db";
 import { and, asc, desc, eq, isNotNull } from "drizzle-orm";
 import type { AiToolsRepository } from "../services/ai-tools.service";
 

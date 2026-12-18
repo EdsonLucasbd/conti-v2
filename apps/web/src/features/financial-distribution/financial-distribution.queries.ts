@@ -1,4 +1,4 @@
-import type { ListFinancialDistributionQuery } from "@openmonetis/validators/financial-distribution";
+import type { ListFinancialDistributionQuery } from "@conti/validators/financial-distribution";
 import { queryOptions } from "@tanstack/react-query";
 import { getFinancialDistribution } from "./financial-distribution.api";
 

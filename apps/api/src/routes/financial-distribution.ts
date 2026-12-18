@@ -1,9 +1,9 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   FinancialDistributionOutputSchema,
   ListFinancialDistributionQuerySchema,
-} from "@openmonetis/validators/financial-distribution";
+} from "@conti/validators/financial-distribution";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { FinancialDistributionService } from "../services/financial-distribution.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

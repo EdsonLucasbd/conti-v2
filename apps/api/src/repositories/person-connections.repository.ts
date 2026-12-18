@@ -5,7 +5,7 @@ import {
   personConnectionInvitations,
   personConnections,
   user,
-} from "@openmonetis/db";
+} from "@conti/db";
 import { and, eq, inArray, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type {

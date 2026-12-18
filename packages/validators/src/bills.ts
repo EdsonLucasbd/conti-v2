@@ -1,11 +1,11 @@
-import { z } from "@hono/zod-openapi";
-import { billStatuses } from "@openmonetis/domain/bills";
-import { debtPaymentMethods } from "@openmonetis/domain/debts";
+import { billStatuses } from "@conti/domain/bills";
+import { debtPaymentMethods } from "@conti/domain/debts";
 import {
   paymentMethods,
   recurrenceFrequencies,
   transactionConditions,
-} from "@openmonetis/domain/transactions";
+} from "@conti/domain/transactions";
+import { z } from "@hono/zod-openapi";
 import { DueDateAdjustmentDetailsSchema } from "./due-date-rules";
 import { LateChargeInputSchema } from "./transactions";
 

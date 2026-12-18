@@ -1,4 +1,4 @@
-import type { DarkPalette, LightPalette } from "@openmonetis/domain/preferences";
+import type { DarkPalette, LightPalette } from "@conti/domain/preferences";
 
 /**
  * The colour of the phone's status bar for each palette: its primary (`--primary`), as hex,
@@ -6,12 +6,12 @@ import type { DarkPalette, LightPalette } from "@openmonetis/domain/preferences"
  * The appearance script writes it into the page's `theme-color` tag; `palette-contrast.spec.ts`
  * checks every entry against the colour the browser resolves from the palette stylesheets.
  *
- * The web app manifest stays static with the OpenMonetis primary: a manifest that changed with
+ * The web app manifest stays static with the Conti primary: a manifest that changed with
  * the theme made Firefox for Android install a browser shortcut.
  */
 export const browserThemeColors = {
   light: {
-    openmonetis: "#fc941d",
+    conti: "#fc941d",
     absolutely: "#d97757",
     catppuccin: "#8839ef",
     everforest: "#8da101",
@@ -24,7 +24,7 @@ export const browserThemeColors = {
     tokyoNight: "#395dae",
   },
   dark: {
-    openmonetis: "#eb954e",
+    conti: "#eb954e",
     absolutely: "#d97757",
     catppuccin: "#cba6f7",
     everforest: "#a7c080",

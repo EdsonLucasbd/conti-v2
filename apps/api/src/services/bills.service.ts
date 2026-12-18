@@ -2,32 +2,32 @@ import {
   calculateOpenBillsTotal,
   getBillStatus,
   listRecurringBillOccurrences,
-} from "@openmonetis/domain/bills";
-import { invoicePaymentCategoryName } from "@openmonetis/domain/categories";
-import type { DebtPaymentMethod } from "@openmonetis/domain/debts";
+} from "@conti/domain/bills";
+import { invoicePaymentCategoryName } from "@conti/domain/categories";
+import type { DebtPaymentMethod } from "@conti/domain/debts";
 import {
   type DueDateRulesReader,
   emptyDueDateRulesReader,
   resolveDueDate,
-} from "@openmonetis/domain/due-date-rules";
+} from "@conti/domain/due-date-rules";
 import {
   getOccurrenceAmount,
   type SettlementAwareRule,
   SettlementError,
-} from "@openmonetis/domain/settlements";
+} from "@conti/domain/settlements";
 import {
   addMonthsToPeriod,
   type PaymentMethod,
   type RecurrenceFrequency,
   type TransactionCondition,
-} from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil, getPeriodEndDateString } from "@openmonetis/shared/date-time";
+} from "@conti/domain/transactions";
+import { getCurrentDateInBrazil, getPeriodEndDateString } from "@conti/shared/date-time";
 import type {
   CreateBillPaymentInput,
   DashboardBill,
   DashboardBillsOutput,
-} from "@openmonetis/validators/bills";
-import type { LateChargeInput } from "@openmonetis/validators/transactions";
+} from "@conti/validators/bills";
+import type { LateChargeInput } from "@conti/validators/transactions";
 import { badRequest, notFound } from "../utils/errors";
 
 type BillRelationRecord = {
@@ -43,7 +43,7 @@ type BillRelationRecord = {
   splits: BillPersonRecord[];
   dueDateRuleExcluded?: boolean;
   frozenDueDate?: string | null;
-  dueDateAdjustment?: import("@openmonetis/domain/due-date-rules").DueDateAdjustmentDetails | null;
+  dueDateAdjustment?: import("@conti/domain/due-date-rules").DueDateAdjustmentDetails | null;
 };
 
 type BillPersonRecord = {
@@ -84,7 +84,7 @@ type RecurringBillRecord = BillRelationRecord &
 type BillOccurrenceStateRecord = {
   dueDateRuleExcluded?: boolean | null;
   frozenDueDate?: string | null;
-  dueDateAdjustment?: import("@openmonetis/domain/due-date-rules").DueDateAdjustmentDetails | null;
+  dueDateAdjustment?: import("@conti/domain/due-date-rules").DueDateAdjustmentDetails | null;
   recurringSeriesId: string;
   purchaseDate: string;
   isSettled: boolean;

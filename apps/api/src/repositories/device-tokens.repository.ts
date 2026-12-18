@@ -1,4 +1,4 @@
-import { db, deviceTokens, inboxItems } from "@openmonetis/db";
+import { db, deviceTokens, inboxItems } from "@conti/db";
 import { and, count, desc, eq, gt, gte, isNotNull, isNull, lt, or, sql } from "drizzle-orm";
 import type { DeviceTokenRepository } from "../services/device-tokens.service";
 

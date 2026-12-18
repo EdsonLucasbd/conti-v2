@@ -2,7 +2,7 @@ import {
   formatDateInBrazil,
   getCurrentPeriodInBrazil,
   periodToSafeInstant,
-} from "@openmonetis/shared/date-time";
+} from "@conti/shared/date-time";
 import { useForm } from "@tanstack/react-form";
 import { useHydrated } from "@tanstack/react-router";
 import { CalendarRange, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";

@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   ActivateAiToolInputSchema,
   AiToolEventsOutputSchema,
@@ -9,7 +8,8 @@ import {
   AiToolParamsSchema,
   AiToolsOutputSchema,
   InstallAiToolInputSchema,
-} from "@openmonetis/validators/ai-tools";
+} from "@conti/validators/ai-tools";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { AiToolsService } from "../services/ai-tools.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

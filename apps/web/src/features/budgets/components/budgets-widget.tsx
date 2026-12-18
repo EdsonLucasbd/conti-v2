@@ -1,4 +1,4 @@
-import type { BudgetOutput, UpdateBudgetInput } from "@openmonetis/validators/budgets";
+import type { BudgetOutput, UpdateBudgetInput } from "@conti/validators/budgets";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Pencil, RefreshCw, Target } from "lucide-react";

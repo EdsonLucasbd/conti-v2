@@ -1,4 +1,4 @@
-import type { NotificationOutput } from "@openmonetis/validators/notifications";
+import type { NotificationOutput } from "@conti/validators/notifications";
 
 import {
   Archive,

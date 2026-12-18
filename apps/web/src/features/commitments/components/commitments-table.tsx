@@ -1,4 +1,4 @@
-import type { CommitmentsOutput } from "@openmonetis/validators/commitments";
+import type { CommitmentsOutput } from "@conti/validators/commitments";
 import { MoneyValue } from "@/components/money-value";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";

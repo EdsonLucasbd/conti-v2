@@ -4,7 +4,7 @@ import type {
   AiChatStreamEvent,
   RegenerateAiChatReplyInput,
   SendAiChatMessageInput,
-} from "@openmonetis/validators/ai-chats";
+} from "@conti/validators/ai-chats";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { toast } from "sonner";

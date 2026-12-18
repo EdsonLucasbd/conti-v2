@@ -1,4 +1,4 @@
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { Circle, CircleCheck, CreditCard } from "lucide-react";
 import { MoneyValue } from "@/components/money-value";
 import { Badge } from "@/components/ui/badge";

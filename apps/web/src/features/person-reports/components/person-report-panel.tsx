@@ -1,9 +1,9 @@
-import type { PersonOutput } from "@openmonetis/validators/people";
+import type { PersonOutput } from "@conti/validators/people";
 import type {
   PersonReportGroupOutput,
   PersonReportOutput,
   PersonReportScheduleStateOutput,
-} from "@openmonetis/validators/person-reports";
+} from "@conti/validators/person-reports";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "@unpic/react";
 import {

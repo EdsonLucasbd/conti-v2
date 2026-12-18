@@ -1,4 +1,4 @@
-import type { CreateGoalContributionInput, UpdateGoalInput } from "@openmonetis/validators/goals";
+import type { CreateGoalContributionInput, UpdateGoalInput } from "@conti/validators/goals";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { refreshFinancialQueries } from "@/lib/financial-query-invalidation";
 import {

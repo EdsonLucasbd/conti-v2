@@ -1,8 +1,4 @@
-import type {
-  CreatePersonInput,
-  PersonOutput,
-  ReplacePersonInput,
-} from "@openmonetis/validators/people";
+import type { CreatePersonInput, PersonOutput, ReplacePersonInput } from "@conti/validators/people";
 import { useQuery } from "@tanstack/react-query";
 import { Plus, Users } from "lucide-react";
 import { useState } from "react";

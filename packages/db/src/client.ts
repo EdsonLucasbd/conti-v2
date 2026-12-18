@@ -16,7 +16,7 @@ function positiveIntegerFromEnv(name: string, fallback: number) {
 
 export const pool = new Pool({
   connectionString: resolveDatabaseUrl(),
-  application_name: "openmonetis-api",
+  application_name: "conti-api",
   max: positiveIntegerFromEnv("DB_POOL_MAX", 10),
   connectionTimeoutMillis: positiveIntegerFromEnv("DB_CONNECTION_TIMEOUT_MS", 5_000),
   idleTimeoutMillis: positiveIntegerFromEnv("DB_IDLE_TIMEOUT_MS", 30_000),

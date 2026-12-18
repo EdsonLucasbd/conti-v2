@@ -3,14 +3,14 @@ import {
   type DashboardAttentionKind,
   type DashboardWidgetId,
   type DashboardWidgetPreferences,
-} from "@openmonetis/domain/dashboard";
+} from "@conti/domain/dashboard";
 import {
   formatDateInBrazil,
   getCurrentHourInBrazil,
   getCurrentPeriodInBrazil,
   periodToSafeInstant,
-} from "@openmonetis/shared/date-time";
-import type { DashboardAttentionItemOutput } from "@openmonetis/validators/dashboard";
+} from "@conti/shared/date-time";
+import type { DashboardAttentionItemOutput } from "@conti/validators/dashboard";
 
 const metricChangePercentFormatter = new Intl.NumberFormat("pt-BR", {
   maximumFractionDigits: 0,

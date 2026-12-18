@@ -1,6 +1,6 @@
+import { nationalHolidayIds } from "@conti/domain/business-calendars";
+import { dueDateAdjustments, dueDateRuleTargets } from "@conti/domain/due-date-rules";
 import { z } from "@hono/zod-openapi";
-import { nationalHolidayIds } from "@openmonetis/domain/business-calendars";
-import { dueDateAdjustments, dueDateRuleTargets } from "@openmonetis/domain/due-date-rules";
 import { BusinessCalendarSchema } from "./business-calendars";
 
 const ids = z

@@ -1,4 +1,4 @@
-import { AuthConfigOutputSchema } from "@openmonetis/validators/auth-config";
+import { AuthConfigOutputSchema } from "@conti/validators/auth-config";
 import { requestApi } from "@/lib/api-client";
 
 export async function getAuthConfig() {

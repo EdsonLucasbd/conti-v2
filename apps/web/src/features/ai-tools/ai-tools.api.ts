@@ -1,4 +1,4 @@
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
+import type { AiProvider } from "@conti/domain/ai-providers";
 import type {
   ActivateAiToolInput,
   AiToolEventsOutput,
@@ -6,7 +6,7 @@ import type {
   AiToolOutput,
   AiToolsOutput,
   InstallAiToolInput,
-} from "@openmonetis/validators/ai-tools";
+} from "@conti/validators/ai-tools";
 import { ApiClientError, requestApi } from "@/lib/api-client";
 
 export class AiToolsApiError extends ApiClientError {

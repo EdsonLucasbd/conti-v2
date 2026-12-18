@@ -39,7 +39,7 @@ contas nem observações. O e-mail usa `EMAIL_FROM` como remetente e o e-mail do
 [variáveis de ambiente](environment-variables.md#e-mail-resend).
 
 O e-mail usa as cores do tema claro do app e tem o formato de extrato: cabeçalho com o logo do
-OpenMonetis, dados do extrato (destinatário, remetente, competência e emissão), o saldo com o
+Conti, dados do extrato (destinatário, remetente, competência e emissão), o saldo com o
 cálculo dos repasses e os lançamentos de cada cartão ou forma de pagamento. O logo do app e os
 logos dos bancos vêm da pasta `logos/` do app e seguem como imagens embutidas (`cid:`), então
 aparecem mesmo com o app atrás de login ou em rede privada. Logos de URL externa nunca são buscados

@@ -1,7 +1,7 @@
 import type {
   FinancialDistributionOutput,
   ListFinancialDistributionQuery,
-} from "@openmonetis/validators/financial-distribution";
+} from "@conti/validators/financial-distribution";
 import { requestApi } from "@/lib/api-client";
 
 export function getFinancialDistribution(query: ListFinancialDistributionQuery) {

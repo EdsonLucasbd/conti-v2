@@ -1,4 +1,4 @@
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ListOrdered, RefreshCw } from "lucide-react";

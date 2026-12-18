@@ -3,7 +3,7 @@ import { constants } from "node:fs";
 import { access, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { type AiProvider, aiProviders } from "@openmonetis/domain/ai-providers";
+import { type AiProvider, aiProviders } from "@conti/domain/ai-providers";
 import {
   type AiToolEventStatus,
   type AiToolFailureCode,
@@ -12,7 +12,7 @@ import {
   aiToolUpdateBlocker,
   aiToolVersionsToRemove,
   isAiToolVersion,
-} from "@openmonetis/domain/ai-tools";
+} from "@conti/domain/ai-tools";
 import { z } from "zod";
 import type { ProviderAdapter } from "../providers/provider";
 import { createCliEnvironment } from "../utils/env";
@@ -133,7 +133,7 @@ export function createToolManager(options: {
 
   /** Runs a build's `--version` with a throwaway home, so no sign-in or setting is touched. */
   async function probe(command: string, args: string[]) {
-    const home = await mkdtemp(path.join(os.tmpdir(), "openmonetis-ai-tool-"));
+    const home = await mkdtemp(path.join(os.tmpdir(), "conti-ai-tool-"));
     try {
       return await runCommand(command, args, {
         cwd: home,
@@ -273,11 +273,11 @@ export function createToolManager(options: {
 
   /** A short diagnosis with the admin's own sign-in, to catch a changed output format. */
   async function canary(provider: AiProvider, binary: string, home: string) {
-    const workDirectory = await mkdtemp(path.join(os.tmpdir(), "openmonetis-ai-canary-"));
+    const workDirectory = await mkdtemp(path.join(os.tmpdir(), "conti-ai-canary-"));
     try {
       const result = await options.createAdapter(provider, binary).run(home, {
         instructions: 'Responda somente com o JSON {"ok": true}.',
-        prompt: "Teste de nova versão do OpenMonetis.",
+        prompt: "Teste de nova versão do Conti.",
         schema: canarySchema,
         model: null,
         workDirectory,

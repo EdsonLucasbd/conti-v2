@@ -1,5 +1,5 @@
-import { db, establishmentLogos, externalExpenses } from "@openmonetis/db";
-import { createEstablishmentNameKey } from "@openmonetis/domain/establishments";
+import { db, establishmentLogos, externalExpenses } from "@conti/db";
+import { createEstablishmentNameKey } from "@conti/domain/establishments";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import type { EstablishmentsRepository } from "../services/establishments.service";
 

@@ -1,7 +1,7 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CardOutput } from "@openmonetis/validators/cards";
-import type { InboxItemSummaryOutput } from "@openmonetis/validators/inbox";
-import type { InboxRuleSuggestionOutput } from "@openmonetis/validators/inbox-rules";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CardOutput } from "@conti/validators/cards";
+import type { InboxItemSummaryOutput } from "@conti/validators/inbox";
+import type { InboxRuleSuggestionOutput } from "@conti/validators/inbox-rules";
 
 import type { TransactionCreateDefaults } from "@/features/transactions/components/transaction-form.validation";
 

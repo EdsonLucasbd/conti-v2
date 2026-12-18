@@ -1,4 +1,4 @@
-import type { AuthConfigOutput } from "@openmonetis/validators/auth-config";
+import type { AuthConfigOutput } from "@conti/validators/auth-config";
 
 export function createAuthConfigService(configuration: Readonly<AuthConfigOutput>) {
   return {

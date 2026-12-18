@@ -3,7 +3,7 @@ import {
   isSemanticVersion,
   type ReleaseChannel,
   selectLatestPublishedRelease,
-} from "@openmonetis/domain/releases";
+} from "@conti/domain/releases";
 import type { PublishedRelease } from "../services/releases.service";
 
 export function parseLatestRedirectLocation(

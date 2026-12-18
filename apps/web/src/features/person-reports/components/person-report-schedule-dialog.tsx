@@ -8,13 +8,13 @@ import {
   type PersonReportSchedulePeriod,
   personReportScheduleFrequencies,
   personReportSchedulePeriods,
-} from "@openmonetis/domain/person-reports";
-import { getCurrentDateInBrazil, getCurrentHourInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/person-reports";
+import { getCurrentDateInBrazil, getCurrentHourInBrazil } from "@conti/shared/date-time";
 import {
   type PersonReportScheduleOutput,
   type PersonReportScheduleStateOutput,
   UpdatePersonReportScheduleInputSchema,
-} from "@openmonetis/validators/person-reports";
+} from "@conti/validators/person-reports";
 import { useForm } from "@tanstack/react-form";
 import { Info } from "lucide-react";
 import { useId, useState } from "react";

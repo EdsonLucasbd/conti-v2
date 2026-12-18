@@ -7,7 +7,7 @@ import {
 } from "@/features/installments/installments.presentation";
 
 export const Route = createFileRoute("/reports/installments")({
-  head: () => ({ meta: [{ title: "Despesas parceladas · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Despesas parceladas · Conti" }] }),
   component: InstallmentsRoute,
   validateSearch: validateInstallmentsSearch,
 });

@@ -5,9 +5,9 @@ import {
   darkPalettes,
   type LightPalette,
   lightPalettes,
-} from "@openmonetis/domain/preferences";
-import type { CreateNoteInput } from "@openmonetis/validators/notes";
-import type { TransactionInput, TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/domain/preferences";
+import type { CreateNoteInput } from "@conti/validators/notes";
+import type { TransactionInput, TransactionOutput } from "@conti/validators/transactions";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
@@ -392,7 +392,7 @@ export function CommandMenu({
           className="top-[8svh] translate-y-0 gap-0 overflow-hidden p-0 data-open:animate-none data-closed:animate-none sm:top-[14svh] sm:max-w-xl"
           showCloseButton={false}
         >
-          <DialogTitle className="sr-only">Buscar no OpenMonetis</DialogTitle>
+          <DialogTitle className="sr-only">Buscar no Conti</DialogTitle>
           <DialogDescription className="sr-only">
             Busque páginas, lançamentos, contas, cartões, categorias e pessoas, ou crie um
             lançamento.

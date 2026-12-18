@@ -16,10 +16,13 @@ do PostgreSQL com `openssl rand -hex 32` e os demais segredos com `openssl rand 
 
 | Variável | Descrição |
 | --- | --- |
-| `OPENMONETIS_PROJECT_NAME` | Nome do projeto Compose e prefixo dos recursos criados. |
-| `OPENMONETIS_VERSION` | Versão das imagens oficiais, alinhada à tag do checkout (`0.21.0` com `v0.21.0`, ou `0.22.0-beta.1` com `v0.22.0-beta.1`). Os instaladores gravam a versão instalada; para escolher uma versão publicada, defina a variável antes de executá-los (ou use `OPENMONETIS_CHANNEL=beta` para a pré-release mais recente). Evite tags flutuantes (`latest` e `beta`) no `.env`. |
+| `CONTI_PROJECT_NAME` | Nome do projeto Compose e prefixo dos recursos criados. |
+| `CONTI_DB_VOLUME` | Nome opcional de um volume PostgreSQL existente. |
+| `CONTI_AI_HOMES_VOLUME` | Nome opcional do volume existente de dados de usuários da IA. |
+| `CONTI_AI_TOOLS_VOLUME` | Nome opcional do volume existente das ferramentas de IA. |
+| `CONTI_VERSION` | Versão das imagens oficiais, alinhada à tag do checkout (`0.21.0` com `v0.21.0`, ou `0.22.0-beta.1` com `v0.22.0-beta.1`). Os instaladores gravam a versão instalada; para escolher uma versão publicada, defina a variável antes de executá-los (ou use `CONTI_CHANNEL=beta` para a pré-release mais recente). Evite tags flutuantes (`latest` e `beta`) no `.env`. |
 | `APP_PORT` | Porta do host que publica o cliente web. Ao alterá-la, ajuste também as URLs públicas. |
-| `COMPOSE_PROFILES` | Profiles opcionais do Compose ativados por padrão (por exemplo `ai`, para subir o serviço `openmonetis-ai` sem passar `--profile ai`). |
+| `COMPOSE_PROFILES` | Profiles opcionais do Compose ativados por padrão (por exemplo `ai`, para subir o serviço `conti-ai` sem passar `--profile ai`). |
 
 ## PostgreSQL
 
@@ -43,7 +46,7 @@ não a substitui nesse modo.
 
 ### Pool e limites de consultas
 
-Estas variáveis são lidas pelos processos que usam o client de `@openmonetis/db`, como a API e o
+Estas variáveis são lidas pelos processos que usam o client de `@conti/db`, como a API e o
 worker diário. Os limites são por processo, não por instalação.
 
 | Variável | Padrão | Descrição |
@@ -60,7 +63,7 @@ O migrator usa a configuração própria do Drizzle Kit, não esse pool.
 
 | Variável | Descrição |
 | --- | --- |
-| `OPENMONETIS_URL` | URL pública principal e entrada aceita pelos scripts de instalação. Em edição manual, mantenha as três URLs abaixo alinhadas com ela. |
+| `CONTI_URL` | URL pública principal e entrada aceita pelos scripts de instalação. Em edição manual, mantenha as três URLs abaixo alinhadas com ela. |
 | `BETTER_AUTH_URL` | URL pública usada pelos endpoints de autenticação. |
 | `WEB_URL` | Origem do cliente web, usada também por passkeys. |
 | `CORS_ORIGIN` | Origens permitidas pela API, separadas por vírgula quando houver mais de uma. |
@@ -68,7 +71,7 @@ O migrator usa a configuração própria do Drizzle Kit, não esse pool.
 
 Em produção, use a origem HTTPS final, sem caminho, por exemplo
 `https://financas.exemplo.com`. Como a autenticação passa pelo proxy web, normalmente
-`OPENMONETIS_URL`, `BETTER_AUTH_URL`, `WEB_URL` e `CORS_ORIGIN` têm o mesmo valor.
+`CONTI_URL`, `BETTER_AUTH_URL`, `WEB_URL` e `CORS_ORIGIN` têm o mesmo valor.
 
 ## Autenticação e integrações entre pessoas
 
@@ -131,7 +134,7 @@ a integração, deixe ambas vazias.
 | Variável | Descrição |
 | --- | --- |
 | `RESEND_API_KEY` | Chave da API do Resend usada para enviar o extrato das pessoas por e-mail. |
-| `EMAIL_FROM` | Remetente, como `OpenMonetis <extratos@seudominio.com>`, em um domínio verificado no Resend. |
+| `EMAIL_FROM` | Remetente, como `Conti <extratos@seudominio.com>`, em um domínio verificado no Resend. |
 | `EMAIL_ASSETS_DIR` | Pasta com `logos/` e `icon-192.png` embutidos no e-mail. A imagem Docker já define; em desenvolvimento usa `apps/web/public`. |
 
 `RESEND_API_KEY` e `EMAIL_FROM` são opcionais e andam juntas: com `RESEND_API_KEY` preenchida, a API
@@ -144,11 +147,11 @@ desativado com uma explicação. As respostas da pessoa vão para o e-mail do do
 | Variável | Serviço | Descrição |
 | --- | --- | --- |
 | `AI_ENABLED` | API | `true` habilita o assistente de IA (diagnóstico e chat). O padrão é `false`. Aceita apenas `true` ou `false`. |
-| `AI_SERVICE_URL` | API | Endereço interno do serviço `openmonetis-ai`. No Compose, `http://ai:7003`; localmente, `http://localhost:7003`. |
+| `AI_SERVICE_URL` | API | Endereço interno do serviço `conti-ai`. No Compose, `http://ai:7003`; localmente, `http://localhost:7003`. |
 | `AI_SERVICE_SECRET` | API e `ai` | Segredo compartilhado que autentica a API no serviço de IA. Obrigatório quando `AI_ENABLED=true`. |
 | `AI_HOME_SECRET` | API | Deriva o identificador opaco da pasta de login de cada pessoa. Alterá-lo desvincula todos os logins existentes. |
-| `AI_HOMES_DIR` | `ai` | Pasta dos logins das assinaturas. No container, `/data/homes` (volume `OMv2_ai_homes`); em desenvolvimento, `apps/ai/.ai-homes/`. |
-| `AI_TOOLS_DIR` | `ai` | Pasta das versões das CLIs instaladas por quem administra. No container, `/data/tools` (volume `OMv2_ai_tools`); em desenvolvimento, `apps/ai/.ai-tools/`. |
+| `AI_HOMES_DIR` | `ai` | Pasta dos logins das assinaturas. No container, `/data/homes` (volume `Conti_ai_homes`); em desenvolvimento, `apps/ai/.ai-homes/`. |
+| `AI_TOOLS_DIR` | `ai` | Pasta das versões das CLIs instaladas por quem administra. No container, `/data/tools` (volume `Conti_ai_tools`); em desenvolvimento, `apps/ai/.ai-tools/`. |
 | `AI_PORT` | `ai` | Porta interna do serviço. O padrão é `7003`. |
 | `CLAUDE_BIN`, `CODEX_BIN`, `ANTIGRAVITY_BIN` | `ai` | Caminho opcional das CLIs da imagem quando não estão no `PATH` (padrões `claude`, `codex` e `agy`). Versões instaladas em Ajustes têm prioridade. |
 
@@ -190,7 +193,7 @@ docker compose up -d --no-deps --force-recreate api
 | `API_PORT` | API | `7001` | Porta HTTP interna escutada pela API. |
 | `API_INTERNAL_URL` | Web | `http://localhost:7001`; no Compose, `http://api:7001` | Destino HTTP(S) do proxy same-origin, acessível pelo servidor web. |
 | `API_PROXY_MAX_BODY_BYTES` | Web | `8388608` (8 MiB) | Limite dos corpos de requisição no proxy. Deve ser um inteiro positivo seguro; valores inválidos usam o padrão. As rotas Companion mantêm limites fixos de 16 KiB por item e 256 KiB por lote. |
-| `RELEASE_REPOSITORY` | API | `felipegcoutinho/openmonetis-v2` | Repositório GitHub consultado para avisos de atualização, no formato `owner/repository`. Valor vazio ou inválido usa o padrão. |
+| `RELEASE_REPOSITORY` | API | `EdsonLucasbd/conti-v2` | Repositório GitHub consultado para avisos de atualização, no formato `owner/repository`. Valor vazio ou inválido usa o padrão. |
 
 ### Aplicação das variáveis opcionais
 

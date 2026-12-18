@@ -1,7 +1,7 @@
 import {
   InstallmentOptionsQuerySchema,
   type RecurrenceEndDateQuery,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import {
   getInstallmentOptions,

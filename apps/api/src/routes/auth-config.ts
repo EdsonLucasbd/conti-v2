@@ -1,6 +1,6 @@
+import { ok } from "@conti/shared/api";
+import { AuthConfigOutputSchema } from "@conti/validators/auth-config";
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
-import { AuthConfigOutputSchema } from "@openmonetis/validators/auth-config";
 import type { AuthConfigService } from "../services/auth-config.service";
 import { validationHook } from "../utils/openapi";
 

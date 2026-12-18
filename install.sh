@@ -2,16 +2,16 @@
 
 set -Eeuo pipefail
 
-repository_url="${OPENMONETIS_REPOSITORY_URL:-https://github.com/felipegcoutinho/openmonetis-v2.git}"
-install_directory="${OPENMONETIS_INSTALL_DIR:-${PWD}/openmonetis}"
-public_url="${OPENMONETIS_URL:-http://localhost:7002}"
-requested_version="${OPENMONETIS_VERSION:-}"
-release_channel="${OPENMONETIS_CHANNEL:-stable}"
+repository_url="${CONTI_REPOSITORY_URL:-https://github.com/EdsonLucasbd/conti-v2.git}"
+install_directory="${CONTI_INSTALL_DIR:-${PWD}/conti}"
+public_url="${CONTI_URL:-http://localhost:7002}"
+requested_version="${CONTI_VERSION:-}"
+release_channel="${CONTI_CHANNEL:-stable}"
 stable_version_pattern='^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$'
 semantic_version_pattern='^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)(-beta[.]([1-9][0-9]*))?$'
 
 fail() {
-  printf 'OpenMonetis installation failed: %s\n' "$1" >&2
+  printf 'Conti installation failed: %s\n' "$1" >&2
   exit 1
 }
 
@@ -23,11 +23,11 @@ docker compose version >/dev/null 2>&1 || fail "Docker Compose is required."
 docker info >/dev/null 2>&1 || fail "The Docker daemon is not running."
 
 if [[ -e "${install_directory}" ]]; then
-  fail "${install_directory} already exists. Choose another location with OPENMONETIS_INSTALL_DIR."
+  fail "${install_directory} already exists. Choose another location with CONTI_INSTALL_DIR."
 fi
 
 if [[ "${release_channel}" != "stable" && "${release_channel}" != "beta" ]]; then
-  fail "OPENMONETIS_CHANNEL must be 'stable' or 'beta'."
+  fail "CONTI_CHANNEL must be 'stable' or 'beta'."
 fi
 
 list_published_versions() {
@@ -60,7 +60,7 @@ select_latest_version() {
 if [[ -n "${requested_version}" ]]; then
   version="${requested_version#v}"
   [[ "${version}" =~ ${semantic_version_pattern} ]] ||
-    fail "OPENMONETIS_VERSION must be a published version such as 0.21.0 or 0.22.0-beta.1 (or use OPENMONETIS_CHANNEL=beta for the latest beta)."
+    fail "CONTI_VERSION must be a published version such as 0.21.0 or 0.22.0-beta.1 (or use CONTI_CHANNEL=beta for the latest beta)."
   published_versions="$(list_published_versions "${semantic_version_pattern}")" || fail "Could not list the published versions."
   printf '%s\n' "${published_versions}" | awk -v version="${version}" '$0 == version { found = 1 } END { exit !found }' ||
     fail "Version ${version} was not found in the published releases."
@@ -77,7 +77,7 @@ else
   fi
 fi
 
-printf 'Cloning OpenMonetis %s into %s...\n' "${version}" "${install_directory}"
+printf 'Cloning Conti %s into %s...\n' "${version}" "${install_directory}"
 git -c advice.detachedHead=false clone --depth 1 --branch "v${version}" "${repository_url}" "${install_directory}"
 
 environment_file="${install_directory}/.env"
@@ -111,20 +111,20 @@ set_environment_value() {
 }
 
 database_password="$(random_secret)"
-set_environment_value "OPENMONETIS_VERSION" "${version}"
+set_environment_value "CONTI_VERSION" "${version}"
 set_environment_value "POSTGRES_PASSWORD" "${database_password}"
 set_environment_value "BETTER_AUTH_SECRET" "$(random_secret)"
 set_environment_value "DEVICE_TOKEN_SECRET" "$(random_secret)"
 set_environment_value "PERSON_CONNECTION_SECRET" "$(random_secret)"
 set_environment_value "AI_SERVICE_SECRET" "$(random_secret)"
 set_environment_value "AI_HOME_SECRET" "$(random_secret)"
-set_environment_value "OPENMONETIS_URL" "${public_url}"
+set_environment_value "CONTI_URL" "${public_url}"
 set_environment_value "BETTER_AUTH_URL" "${public_url}"
 set_environment_value "WEB_URL" "${public_url}"
 set_environment_value "CORS_ORIGIN" "${public_url}"
 chmod 600 "${environment_file}"
 
-printf 'Pulling images and starting OpenMonetis...\n'
+printf 'Pulling images and starting Conti...\n'
 (
   cd "${install_directory}"
   docker compose pull
@@ -132,9 +132,9 @@ printf 'Pulling images and starting OpenMonetis...\n'
   docker compose ps
 )
 
-printf '\nOpenMonetis %s is ready at %s\n' "${version}" "${public_url}"
+printf '\nConti %s is ready at %s\n' "${version}" "${public_url}"
 printf 'Installation directory: %s\n' "${install_directory}"
 if [[ "${version}" == *-beta.* ]]; then
   printf 'Note: you installed a beta pre-release. Back up your database before upgrading or returning to a previous stable version.\n'
 fi
-printf 'To update, read the upgrade notes, back up your data, check out the new release tag and set the same OPENMONETIS_VERSION.\n'
+printf 'To update, read the upgrade notes, back up your data, check out the new release tag and set the same CONTI_VERSION.\n'

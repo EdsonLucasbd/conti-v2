@@ -1,6 +1,6 @@
-import { balanceAdjustmentCategoryName } from "@openmonetis/domain/categories";
-import { canDeleteTransactionOrigin } from "@openmonetis/domain/transactions";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import { balanceAdjustmentCategoryName } from "@conti/domain/categories";
+import { canDeleteTransactionOrigin } from "@conti/domain/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import {
   CalendarX2,
   CircleCheck,

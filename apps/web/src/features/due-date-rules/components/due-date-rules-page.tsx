@@ -1,8 +1,5 @@
-import { findDueDateRuleConflicts } from "@openmonetis/domain/due-date-rules";
-import type {
-  DueDateRuleOptions,
-  DueDateRulesOutput,
-} from "@openmonetis/validators/due-date-rules";
+import { findDueDateRuleConflicts } from "@conti/domain/due-date-rules";
+import type { DueDateRuleOptions, DueDateRulesOutput } from "@conti/validators/due-date-rules";
 import { useQuery } from "@tanstack/react-query";
 import { ListChecks, Plus } from "lucide-react";
 import { useState } from "react";

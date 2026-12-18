@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   EstablishmentLogoOutputSchema,
   EstablishmentLogoQuerySchema,
@@ -7,7 +6,8 @@ import {
   RemoveEstablishmentLogoQuerySchema,
   SearchEstablishmentLogosQuerySchema,
   SetEstablishmentLogoInputSchema,
-} from "@openmonetis/validators/establishments";
+} from "@conti/validators/establishments";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { EstablishmentsService } from "../services/establishments.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

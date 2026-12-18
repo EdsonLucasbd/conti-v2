@@ -1,7 +1,7 @@
 import {
   UpdateUserPreferencesInputSchema,
   type UserPreferencesOutput,
-} from "@openmonetis/validators/preferences";
+} from "@conti/validators/preferences";
 import { useForm } from "@tanstack/react-form";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";

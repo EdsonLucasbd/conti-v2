@@ -1,4 +1,4 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   type BudgetRuleFilters,
@@ -20,7 +20,7 @@ function validateBudgetRuleSearch(search: Record<string, unknown>): BudgetRuleSe
 }
 
 export const Route = createFileRoute("/budget-rule")({
-  head: () => ({ meta: [{ title: "Regra 50/30/20 · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Regra 50/30/20 · Conti" }] }),
   validateSearch: validateBudgetRuleSearch,
   component: BudgetRuleRoute,
 });

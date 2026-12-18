@@ -44,7 +44,7 @@ test("mobile pairing QR payload encodes the version, server origin and secret co
     code: `${mobilePairingCodePrefix}${"a".repeat(43)}`,
   });
   const parsed = new URL(payload);
-  assert.equal(parsed.protocol, "openmonetis:");
+  assert.equal(parsed.protocol, "conti:");
   assert.equal(parsed.hostname, "mobile");
   assert.equal(parsed.pathname, "/pair");
   assert.equal(parsed.searchParams.get("v"), "1");

@@ -1,5 +1,5 @@
-import { type AiDiagnosisChartKind, aiDiagnosisChartKinds } from "@openmonetis/domain/ai-diagnoses";
-import type { FinancialHealthOutput } from "@openmonetis/validators/ai-diagnoses";
+import { type AiDiagnosisChartKind, aiDiagnosisChartKinds } from "@conti/domain/ai-diagnoses";
+import type { FinancialHealthOutput } from "@conti/validators/ai-diagnoses";
 import { ChartNoAxesCombined } from "lucide-react";
 import {
   Bar,

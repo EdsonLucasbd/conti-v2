@@ -1,4 +1,4 @@
-import { formatDateInBrazil, periodToSafeInstant } from "@openmonetis/shared/date-time";
+import { formatDateInBrazil, periodToSafeInstant } from "@conti/shared/date-time";
 
 /**
  * "Novembro de 2026": the month spelled out, capitalized for headings and labels. `short` gives

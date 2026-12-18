@@ -1,4 +1,4 @@
-import type { PersonOutput } from "@openmonetis/validators/people";
+import type { PersonOutput } from "@conti/validators/people";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";
 import { MobileSelectContent as SelectContent } from "@/components/forms/mobile-select-content";
 

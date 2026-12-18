@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseGitHubReleasesPayload, parseLatestRedirectLocation } from "./releases-github";
 
-const slug = "felipegcoutinho/openmonetis-v2";
+const slug = "EdsonLucasbd/conti-v2";
 const releasesUrl = `https://github.com/${slug}/releases`;
 
 test("parseLatestRedirectLocation accepts only stable tags from the expected GitHub repo", () => {
@@ -16,7 +16,7 @@ test("parseLatestRedirectLocation accepts only stable tags from the expected Git
   );
   assert.equal(
     parseLatestRedirectLocation(
-      "https://evil.example/felipegcoutinho/openmonetis-v2/releases/tag/v0.22.0",
+      "https://evil.example/EdsonLucasbd/conti-v2/releases/tag/v0.22.0",
       releasesUrl,
       slug,
     ),

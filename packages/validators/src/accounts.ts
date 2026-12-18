@@ -1,5 +1,5 @@
+import { accountTypes } from "@conti/domain/accounts";
 import { z } from "@hono/zod-openapi";
-import { accountTypes } from "@openmonetis/domain/accounts";
 
 const AmountSchema = z.number().finite().multipleOf(0.01).min(-9999999999.99).max(9999999999.99);
 

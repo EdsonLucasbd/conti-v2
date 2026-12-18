@@ -1,4 +1,4 @@
-import type { InboxItemSummaryOutput } from "@openmonetis/validators/inbox";
+import type { InboxItemSummaryOutput } from "@conti/validators/inbox";
 
 import { ArchiveX, ClipboardPen, RotateCcw, Trash2, Unlink2 } from "lucide-react";
 

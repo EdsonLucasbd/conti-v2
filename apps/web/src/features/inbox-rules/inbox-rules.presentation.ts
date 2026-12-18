@@ -1,8 +1,5 @@
-import type { InboxRuleConditionField } from "@openmonetis/domain/inbox-rules";
-import type {
-  InboxRuleCondition,
-  InboxRuleSuggestionOutput,
-} from "@openmonetis/validators/inbox-rules";
+import type { InboxRuleConditionField } from "@conti/domain/inbox-rules";
+import type { InboxRuleCondition, InboxRuleSuggestionOutput } from "@conti/validators/inbox-rules";
 import { formatCurrency } from "../../lib/money-presentation";
 
 export const inboxRuleFieldLabels: Record<InboxRuleConditionField, string> = {

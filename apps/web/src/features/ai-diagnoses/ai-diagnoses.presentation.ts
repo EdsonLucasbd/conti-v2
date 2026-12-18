@@ -5,9 +5,9 @@ import type {
   AiDiagnosisStatus,
   AiDiagnosisVoice,
   FinancialHealthLevel,
-} from "@openmonetis/domain/ai-diagnoses";
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
-import { formatDateInBrazil, isCalendarPeriod } from "@openmonetis/shared/date-time";
+} from "@conti/domain/ai-diagnoses";
+import type { AiProvider } from "@conti/domain/ai-providers";
+import { formatDateInBrazil, isCalendarPeriod } from "@conti/shared/date-time";
 import { z } from "zod";
 import { aiProviderLabels } from "@/features/ai-providers/ai-providers.presentation";
 import { AiDiagnosesApiError } from "./ai-diagnoses.api";

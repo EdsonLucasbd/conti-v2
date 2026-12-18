@@ -11,8 +11,8 @@ import {
   people,
   transactionSplits,
   transactions,
-} from "@openmonetis/db";
-import { calculateInstallmentAllocationTotal } from "@openmonetis/domain/installments";
+} from "@conti/db";
+import { calculateInstallmentAllocationTotal } from "@conti/domain/installments";
 import { and, asc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { InstallmentsRepository } from "../services/installments.service";

@@ -1,4 +1,4 @@
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { Link } from "@tanstack/react-router";
 
 import { MoneyValue } from "@/components/money-value";

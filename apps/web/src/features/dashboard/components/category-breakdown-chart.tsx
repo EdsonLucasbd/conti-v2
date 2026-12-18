@@ -1,4 +1,4 @@
-import type { DashboardCategoryBreakdownOutput } from "@openmonetis/validators/dashboard";
+import type { DashboardCategoryBreakdownOutput } from "@conti/validators/dashboard";
 import { DashboardDistributionChart } from "./dashboard-distribution-chart";
 
 type CategoryBreakdownItem = DashboardCategoryBreakdownOutput["expenses"][number];

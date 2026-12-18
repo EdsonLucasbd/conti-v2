@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { createTestApiClient } from "./test-support/api-client";
 import { withIntegrationDatabase } from "./test-support/integration-database";
 
@@ -20,7 +20,7 @@ test("financial mutations preserve cents, occurrence history and ownership", {
       recurringTransactionOccurrences,
       recurringTransactionSplits,
       settlementEvents,
-    } = await import("@openmonetis/db");
+    } = await import("@conti/db");
     const { and, eq } = await import("drizzle-orm");
     async function snapshot() {
       const tables = await Promise.all([

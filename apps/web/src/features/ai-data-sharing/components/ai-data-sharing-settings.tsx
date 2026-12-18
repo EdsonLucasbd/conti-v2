@@ -3,9 +3,9 @@ import {
   aiDataScopes,
   isFullAiDataSharing,
   normalizeAiDataScopes,
-} from "@openmonetis/domain/ai-data-sharing";
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
-import type { AiDataSharingOutput } from "@openmonetis/validators/ai-data-sharing";
+} from "@conti/domain/ai-data-sharing";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
+import type { AiDataSharingOutput } from "@conti/validators/ai-data-sharing";
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
@@ -196,7 +196,7 @@ function PrivacyNotice({ isFull, scopes }: { isFull: boolean; scopes: AiDataScop
     return (
       <p className="flex items-start gap-2 rounded-lg bg-muted/50 p-3 text-muted-foreground text-xs leading-relaxed">
         <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-strong" />
-        Modo mais privado: nenhum nome, descrição ou anotação sai do OpenMonetis.
+        Modo mais privado: nenhum nome, descrição ou anotação sai do Conti.
       </p>
     );
   }

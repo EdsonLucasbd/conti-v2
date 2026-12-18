@@ -8,7 +8,7 @@ import type {
   StoppedBudgetRuleOutput,
   UpdateBudgetInput,
   UpdateBudgetRuleInput,
-} from "@openmonetis/validators/budgets";
+} from "@conti/validators/budgets";
 import { requestApiWithResponseMessage as request } from "@/lib/api-client";
 
 export function getBudgets(period: string) {

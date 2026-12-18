@@ -1,8 +1,8 @@
-# AGENTS.md — OpenMonetis (OpenMonetis V2)
+# AGENTS.md — Conti (Conti V2)
 
-Sistema financeiro API-first, baseado no OpenMonetis (`github.com/felipegcoutinho/openmonetis`). Neste momento só o cliente **web** é implementado; mobile não faz parte do escopo atual.
+Sistema financeiro API-first, baseado no Conti (`github.com/EdsonLucasbd/conti`). Neste momento só o cliente **web** é implementado; mobile não faz parte do escopo atual.
 
-O repo original é apenas referência de fluxo/produto, nunca autoridade de modelagem. Toda entidade/feature portada deve ser criticamente redesenhada (dados, contratos, nomes, UX) antes de existir no OpenMonetis.
+O repo original é apenas referência de fluxo/produto, nunca autoridade de modelagem. Toda entidade/feature portada deve ser criticamente redesenhada (dados, contratos, nomes, UX) antes de existir no Conti.
 
 ---
 
@@ -29,7 +29,7 @@ web routes/components
        `-> repositories -> Drizzle -> PostgreSQL
 ```
 
-- UI nunca importa `@openmonetis/db`, tabelas ou client de banco, nem implementa regra financeira.
+- UI nunca importa `@conti/db`, tabelas ou client de banco, nem implementa regra financeira.
 - Rotas nunca importam Drizzle. Services nunca leem `Request`/`Context`/headers/cookies.
 - Repositories nunca retornam o formato de resposta pública (DTO é do service).
 - Domain nunca importa Hono, React, Drizzle, Zod, env ou rede — é puro e testável isolado.
@@ -39,7 +39,7 @@ web routes/components
 Padronização é obrigatória e verificada por inspeção — nenhuma feature nova pode inventar um shape próprio.
 
 ```
-openmonetis/
+conti/
 ├─ apps/
 │  ├─ api          # Hono backend core
 │  ├─ ai           # serviço interno opcional das CLIs de IA (sem acesso ao banco)
@@ -192,7 +192,7 @@ escopo.
   SemVer estável (`X.Y.Z`) na `main` e pré-releases beta (`X.Y.Z-beta.N`) na branch `beta`. Durante
   o desenvolvimento, cada mudança notável é registrada em `Unreleased` e commitada com seus testes e
   documentação, sem incrementar a versão.
-- Todos os `package.json` do workspace, a entrada do changelog, `OPENMONETIS_VERSION` no
+- Todos os `package.json` do workspace, a entrada do changelog, `CONTI_VERSION` no
   `.env.example` e o badge do README (escapando `-` como `--` em betas) usam sempre a mesma versão.
   Validar com `pnpm release:check`.
 - `main` e `beta` apenas validam na CI. Imagens e GitHub Releases são publicadas exclusivamente por
@@ -211,35 +211,35 @@ escopo.
 ## 16. Playbooks locais do mantenedor
 
 - A mensagem exata e autônoma **"Execute os commits"** ativa a skill privada
-  `$openmonetis-commits`, que deve reler e executar integralmente `commits.md` da raiz do projeto.
+  `$conti-commits`, que deve reler e executar integralmente `commits.md` da raiz do projeto.
   O fluxo revisa, documenta em `Unreleased`, valida e cria commits locais da mudança atual, sem
   alterar a versão nem autorizar push, tag, release ou deploy.
 - As mensagens exatas e autônomas **"Execute o deploy"** (versão estável na `main`) e
-  **"Execute o deploy beta"** (pré-release na `beta`) ativam a skill privada `$openmonetis-deploy`,
+  **"Execute o deploy beta"** (pré-release na `beta`) ativam a skill privada `$conti-deploy`,
   que deve reler e executar integralmente `deploy.md` da raiz do projeto. Exigem features já
   commitadas; preparam e validam a versão, fazem push e acompanham a publicação.
 - A mensagem exata e autônoma **"Execute o cleanup"** ativa a skill privada
-  `$openmonetis-cleanup` em modo de diagnóstico, sem alterar ou excluir arquivos.
-- A mensagem exata e autônoma **"Execute o cleanup apply"** ativa `$openmonetis-cleanup` em modo de
+  `$conti-cleanup` em modo de diagnóstico, sem alterar ou excluir arquivos.
+- A mensagem exata e autônoma **"Execute o cleanup apply"** ativa `$conti-cleanup` em modo de
   aplicação conservadora. Esse gatilho não autoriza commit, push, tag, release ou deploy.
 - Os dois gatilhos de cleanup aceitam caminhos do repositório logo depois da frase (ex.:
   `Execute o cleanup apps/web`) para limitar o escopo da auditoria.
 - A mensagem exata e autônoma **"Execute os oracles"** ativa a skill privada
-  `$openmonetis-oracles` em modo de diagnóstico em sandbox isolado (usando
+  `$conti-oracles` em modo de diagnóstico em sandbox isolado (usando
   `@tanstack/oracles@latest` e suas skills atualizadas), sem alterar arquivos do repositório.
-- A mensagem exata e autônoma **"Execute os oracles fix"** ativa `$openmonetis-oracles` em modo de
+- A mensagem exata e autônoma **"Execute os oracles fix"** ativa `$conti-oracles` em modo de
   diagnóstico, correção confirmada e re-auditoria, sem instalar `@tanstack/oracles` no repositório
   nem autorizar commit, push, tag, release ou deploy. Ambos aceitam caminhos do repositório logo
   depois da frase para limitar o escopo.
 - A mensagem exata e autônoma **"Execute a promoção"** (na branch `beta`) ativa a skill privada
-  `$openmonetis-promote`, que deve reler e executar integralmente `promote.md` e `deploy.md` da raiz
+  `$conti-promote`, que deve reler e executar integralmente `promote.md` e `deploy.md` da raiz
   do projeto. Integra a `beta` na `main`, publica a versão estável pelo fluxo de deploy e realinha a
   `beta` com a `main` por fast-forward, sem resolver conflitos nem editar migrations.
 - Menções explicativas, condicionais ou entre aspas não acionam nenhum desses fluxos.
 - Se a skill ou seu playbook estiver ausente, vazio ou ilegível, interromper e informar o usuário;
   nunca reconstruir suas instruções por suposição.
 - `commits.md`, `deploy.md`, `cleanup.md`, `oracles.md`, `promote.md` e as cinco skills são privados do
-  mantenedor, ignorados pelo Git e não fazem parte da documentação pública do OpenMonetis.
+  mantenedor, ignorados pelo Git e não fazem parte da documentação pública do Conti.
 
 ## 17. Princípio Final
 

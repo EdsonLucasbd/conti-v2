@@ -8,7 +8,7 @@ import {
   financialAccounts,
   people,
   transactions,
-} from "@openmonetis/db";
+} from "@conti/db";
 import { and, asc, eq, gte, inArray, isNotNull, isNull, lte, max, sql } from "drizzle-orm";
 import type {
   DebtAgreementInstallmentRecord,

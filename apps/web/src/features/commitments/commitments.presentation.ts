@@ -1,20 +1,20 @@
 import {
   commitmentAttentionThreshold,
   commitmentCriticalThreshold,
-} from "@openmonetis/domain/commitments";
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
+} from "@conti/domain/commitments";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
 import {
   formatDateInBrazil,
   getCurrentPeriodInBrazil,
   periodToSafeInstant,
-} from "@openmonetis/shared/date-time";
+} from "@conti/shared/date-time";
 import {
   type CommitmentsOutput,
   commitmentPeriodSchema,
   defaultCommitmentMonths,
   type ListCommitmentsQuery,
   ListCommitmentsQuerySchema,
-} from "@openmonetis/validators/commitments";
+} from "@conti/validators/commitments";
 
 type CommitmentStatus = CommitmentsOutput["months"][number]["status"];
 

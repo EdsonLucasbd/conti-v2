@@ -4,8 +4,8 @@ import {
   type BudgetRuleReportOutput,
   BudgetRuleReportOutputSchema,
   type BudgetRuleSettingsOutput,
-} from "@openmonetis/validators/budget-rule";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/validators/budget-rule";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { createTestApiClient } from "./test-support/api-client";
 import { withIntegrationDatabase } from "./test-support/integration-database";
 

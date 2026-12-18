@@ -3,7 +3,7 @@ import type {
   ExportTransactionsQuery,
   TransactionActionScope,
   UpdateTransactionInput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { refreshFinancialQueries } from "@/lib/financial-query-invalidation";
 import {
@@ -109,7 +109,7 @@ export function useUpdateRecurringRuleMutation() {
       occurrenceDate,
     }: {
       id: string;
-      data: import("@openmonetis/validators/transactions").TransactionInput;
+      data: import("@conti/validators/transactions").TransactionInput;
       scope: TransactionActionScope;
       occurrenceDate: string;
     }) => updateRecurringRule(id, data, scope, occurrenceDate),

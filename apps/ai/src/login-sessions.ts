@@ -1,6 +1,6 @@
 import type { ChildProcessWithoutNullStreams } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import type { AiProviderLoginStatus } from "@openmonetis/domain/ai-providers";
+import type { AiProviderLoginStatus } from "@conti/domain/ai-providers";
 import type { ProviderAdapter } from "./providers/provider";
 import { startInteractiveCommand, stopProcess } from "./utils/process";
 

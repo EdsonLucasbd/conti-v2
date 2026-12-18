@@ -1,4 +1,4 @@
-import type { PersonBalanceOutput } from "@openmonetis/validators/person-settlements";
+import type { PersonBalanceOutput } from "@conti/validators/person-settlements";
 
 /** Amount shown next to the balance label: the person's credit, or what is still receivable. */
 export function getPersonBalanceAmount(balance: PersonBalanceOutput) {

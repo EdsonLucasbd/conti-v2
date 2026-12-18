@@ -7,7 +7,7 @@ import type {
   ReplaceNoteInput,
   SetNoteItemCompletionInput,
   SetTaskCompletionInput,
-} from "@openmonetis/validators/notes";
+} from "@conti/validators/notes";
 import { ApiClientError, requestApi } from "@/lib/api-client";
 
 export class NotesApiError extends ApiClientError {

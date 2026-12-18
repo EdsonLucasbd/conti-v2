@@ -1,7 +1,7 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
-import type { CardOutput, ReplaceCardInput } from "@openmonetis/validators/cards";
-import type { AdjustInvoiceInput } from "@openmonetis/validators/invoices";
-import type { PersonOutput } from "@openmonetis/validators/people";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
+import type { CardOutput, ReplaceCardInput } from "@conti/validators/cards";
+import type { AdjustInvoiceInput } from "@conti/validators/invoices";
+import type { PersonOutput } from "@conti/validators/people";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Image } from "@unpic/react";
 import {

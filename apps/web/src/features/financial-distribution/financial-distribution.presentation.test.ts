@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { FinancialDistributionOutputSchema } from "@openmonetis/validators/financial-distribution";
+import { FinancialDistributionOutputSchema } from "@conti/validators/financial-distribution";
 import {
   distributionFlowLabel,
   financialDistributionCsv,

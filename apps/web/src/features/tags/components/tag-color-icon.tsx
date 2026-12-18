@@ -1,4 +1,4 @@
-import type { TagOutput } from "@openmonetis/validators/tags";
+import type { TagOutput } from "@conti/validators/tags";
 import { Tag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { tagColorTokens } from "../tags.presentation";

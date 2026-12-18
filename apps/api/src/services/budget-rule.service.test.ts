@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaultBudgetRuleTargets } from "@openmonetis/domain/budget-rule";
-import { GetBudgetRuleReportQuerySchema } from "@openmonetis/validators/budget-rule";
+import { defaultBudgetRuleTargets } from "@conti/domain/budget-rule";
+import { GetBudgetRuleReportQuerySchema } from "@conti/validators/budget-rule";
 import { type BudgetRuleRepository, createBudgetRuleService } from "./budget-rule.service";
 
 function createRepositoryStub(overrides: Partial<BudgetRuleRepository> = {}): BudgetRuleRepository {

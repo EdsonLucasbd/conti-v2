@@ -28,7 +28,7 @@ importadas de extrato também não, porque registram o que o banco já fez (veja
 ## Permitir saldo negativo
 
 Contas com limite no banco, como o cheque especial, podem concluir uma transferência que deixa o
-saldo negativo. Para registrar essa movimentação no OpenMonetis, ative **Permitir saldo negativo**
+saldo negativo. Para registrar essa movimentação no Conti, ative **Permitir saldo negativo**
 na conta (`allowNegativeBalance` em `POST /accounts`, `PUT /accounts/{id}` e `PATCH /accounts/{id}`). A opção é desligada por
 padrão e vale para a conta de origem da transferência.
 

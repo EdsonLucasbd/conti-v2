@@ -5,7 +5,7 @@ import type {
   InboxRulesListOutput,
   ReplaceInboxRuleInput,
   SetInboxRuleActiveInput,
-} from "@openmonetis/validators/inbox-rules";
+} from "@conti/validators/inbox-rules";
 import { requestApi } from "@/lib/api-client";
 
 const request = <T>(path: string, init?: RequestInit) =>

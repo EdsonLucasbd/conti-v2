@@ -1,15 +1,15 @@
-import { z } from "@hono/zod-openapi";
 import {
   attachmentKinds,
   attachmentMimeTypes,
   maximumAttachmentSize,
-} from "@openmonetis/domain/attachments";
-import { transactionTypes } from "@openmonetis/domain/transactions";
+} from "@conti/domain/attachments";
+import { transactionTypes } from "@conti/domain/transactions";
+import { z } from "@hono/zod-openapi";
 
 export {
   attachmentMimeTypes,
   maximumAttachmentSize,
-} from "@openmonetis/domain/attachments";
+} from "@conti/domain/attachments";
 
 const periodSchema = z.string().regex(/^[1-9]\d{3}-(0[1-9]|1[0-2])$/);
 

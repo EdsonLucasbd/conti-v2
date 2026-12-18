@@ -1,22 +1,22 @@
 $ErrorActionPreference = "Stop"
 
-$repositoryUrl = if ($env:OPENMONETIS_REPOSITORY_URL) {
-    $env:OPENMONETIS_REPOSITORY_URL
+$repositoryUrl = if ($env:CONTI_REPOSITORY_URL) {
+    $env:CONTI_REPOSITORY_URL
 } else {
-    "https://github.com/felipegcoutinho/openmonetis-v2.git"
+    "https://github.com/EdsonLucasbd/conti-v2.git"
 }
-$installDirectory = if ($env:OPENMONETIS_INSTALL_DIR) {
-    [System.IO.Path]::GetFullPath($env:OPENMONETIS_INSTALL_DIR)
+$installDirectory = if ($env:CONTI_INSTALL_DIR) {
+    [System.IO.Path]::GetFullPath($env:CONTI_INSTALL_DIR)
 } else {
-    Join-Path (Get-Location) "openmonetis"
+    Join-Path (Get-Location) "conti"
 }
-$publicUrl = if ($env:OPENMONETIS_URL) {
-    $env:OPENMONETIS_URL
+$publicUrl = if ($env:CONTI_URL) {
+    $env:CONTI_URL
 } else {
     "http://localhost:7002"
 }
-$requestedVersion = $env:OPENMONETIS_VERSION
-$releaseChannel = if ($env:OPENMONETIS_CHANNEL) { $env:OPENMONETIS_CHANNEL } else { "stable" }
+$requestedVersion = $env:CONTI_VERSION
+$releaseChannel = if ($env:CONTI_CHANNEL) { $env:CONTI_CHANNEL } else { "stable" }
 $stableVersionPattern = '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$'
 $semanticVersionPattern = '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-beta\.([1-9]\d*))?$'
 
@@ -83,17 +83,17 @@ Assert-LastCommandSucceeded "Docker Compose validation"
 Assert-LastCommandSucceeded "Docker daemon validation"
 
 if (Test-Path $installDirectory) {
-    throw "$installDirectory already exists. Choose another location with OPENMONETIS_INSTALL_DIR."
+    throw "$installDirectory already exists. Choose another location with CONTI_INSTALL_DIR."
 }
 
 if ($releaseChannel -ne "stable" -and $releaseChannel -ne "beta") {
-    throw "OPENMONETIS_CHANNEL must be 'stable' or 'beta'."
+    throw "CONTI_CHANNEL must be 'stable' or 'beta'."
 }
 
 if ($requestedVersion) {
     $version = $requestedVersion -replace "^v", ""
     if ($version -notmatch $semanticVersionPattern) {
-        throw "OPENMONETIS_VERSION must be a published version such as 0.21.0 or 0.22.0-beta.1 (or use OPENMONETIS_CHANNEL=beta for the latest beta)."
+        throw "CONTI_VERSION must be a published version such as 0.21.0 or 0.22.0-beta.1 (or use CONTI_CHANNEL=beta for the latest beta)."
     }
 }
 
@@ -132,7 +132,7 @@ if ($requestedVersion) {
     }
 }
 
-Write-Host "Cloning OpenMonetis $version into $installDirectory..."
+Write-Host "Cloning Conti $version into $installDirectory..."
 & git -c advice.detachedHead=false clone --depth 1 --branch "v$version" $repositoryUrl $installDirectory
 Assert-LastCommandSucceeded "Repository clone"
 
@@ -140,19 +140,19 @@ $environmentFile = Join-Path $installDirectory ".env"
 Copy-Item (Join-Path $installDirectory ".env.example") $environmentFile
 
 $databasePassword = New-RandomSecret
-Set-EnvironmentValue $environmentFile "OPENMONETIS_VERSION" $version
+Set-EnvironmentValue $environmentFile "CONTI_VERSION" $version
 Set-EnvironmentValue $environmentFile "POSTGRES_PASSWORD" $databasePassword
 Set-EnvironmentValue $environmentFile "BETTER_AUTH_SECRET" (New-RandomSecret)
 Set-EnvironmentValue $environmentFile "DEVICE_TOKEN_SECRET" (New-RandomSecret)
 Set-EnvironmentValue $environmentFile "PERSON_CONNECTION_SECRET" (New-RandomSecret)
 Set-EnvironmentValue $environmentFile "AI_SERVICE_SECRET" (New-RandomSecret)
 Set-EnvironmentValue $environmentFile "AI_HOME_SECRET" (New-RandomSecret)
-Set-EnvironmentValue $environmentFile "OPENMONETIS_URL" $publicUrl
+Set-EnvironmentValue $environmentFile "CONTI_URL" $publicUrl
 Set-EnvironmentValue $environmentFile "BETTER_AUTH_URL" $publicUrl
 Set-EnvironmentValue $environmentFile "WEB_URL" $publicUrl
 Set-EnvironmentValue $environmentFile "CORS_ORIGIN" $publicUrl
 
-Write-Host "Pulling images and starting OpenMonetis..."
+Write-Host "Pulling images and starting Conti..."
 Push-Location $installDirectory
 try {
     & docker compose pull
@@ -166,9 +166,9 @@ try {
 }
 
 Write-Host ""
-Write-Host "OpenMonetis $version is ready at $publicUrl"
+Write-Host "Conti $version is ready at $publicUrl"
 Write-Host "Installation directory: $installDirectory"
 if ($version -match '-beta\.') {
     Write-Host "Note: you installed a beta pre-release. Back up your database before upgrading or returning to a previous stable version."
 }
-Write-Host "To update, read the upgrade notes, back up your data, check out the new release tag and set the same OPENMONETIS_VERSION."
+Write-Host "To update, read the upgrade notes, back up your data, check out the new release tag and set the same CONTI_VERSION."

@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
-import { db, notificationStates } from "@openmonetis/db";
+import { db, notificationStates } from "@conti/db";
 import {
   getReleaseChannel,
   getReleaseNotificationKey,
   isSemanticVersion,
-} from "@openmonetis/domain/releases";
+} from "@conti/domain/releases";
 import { and, eq } from "drizzle-orm";
 import type {
   PublishedRelease,
@@ -115,7 +115,7 @@ async function fetchLatestBetaRelease(): Promise<PublishedRelease | null> {
     const response = await fetch(releasesApiUrl, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "openmonetis",
+        "User-Agent": "conti",
       },
       signal: AbortSignal.timeout(3_000),
     });
@@ -146,7 +146,7 @@ async function fetchLatestStableRelease(): Promise<PublishedRelease | null> {
 }
 
 function getRepositorySlug(value: string | undefined) {
-  const fallback = "felipegcoutinho/openmonetis-v2";
+  const fallback = "EdsonLucasbd/conti-v2";
   if (!value) return fallback;
   return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(value) ? value : fallback;
 }

@@ -8,7 +8,7 @@ import type {
   DebtsOutput,
   UpdateDebtAgreementInstallmentsInput,
   UpdateDebtInput,
-} from "@openmonetis/validators/debts";
+} from "@conti/validators/debts";
 import { requestApiWithResponseMessage as request } from "@/lib/api-client";
 
 function post<T>(path: string, input?: unknown) {

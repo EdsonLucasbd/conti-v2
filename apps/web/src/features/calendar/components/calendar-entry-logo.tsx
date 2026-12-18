@@ -1,4 +1,4 @@
-import type { CalendarEntryOutput } from "@openmonetis/validators/calendar";
+import type { CalendarEntryOutput } from "@conti/validators/calendar";
 import { Image } from "@unpic/react";
 import { CreditCard, ListTodo } from "lucide-react";
 import { EstablishmentLogo } from "@/features/establishments/components/establishment-logo";

@@ -4,20 +4,20 @@ import {
   type CardClosingRuleType,
   calculateCardInvoiceSummary,
   resolveCardClosingRule,
-} from "@openmonetis/domain/cards";
+} from "@conti/domain/cards";
 import {
   assertDueDateExceptionEditable,
   type DueDateExceptionState,
   DueDateRuleError,
   type DueDateRulesReader,
   emptyDueDateRulesReader,
-} from "@openmonetis/domain/due-date-rules";
+} from "@conti/domain/due-date-rules";
 import {
   calculateInvoicePersonBalances,
   calculateInvoiceTotalAmount,
   createInvoiceAdjustmentDraft,
   validateInvoicePaymentAllocations,
-} from "@openmonetis/domain/invoices";
+} from "@conti/domain/invoices";
 import {
   addMonthsToPeriod,
   deriveTransactionPeriod,
@@ -25,15 +25,15 @@ import {
   listRecurrenceDatesInPeriod,
   type PaymentMethod,
   type RecurrenceFrequency,
-} from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/transactions";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import type {
   AdjustInvoiceInput,
   CreateInvoicePaymentInput,
   DashboardInvoicesOutput,
   InvoicePaymentOutput,
   UpdateInvoiceDatesInput,
-} from "@openmonetis/validators/invoices";
+} from "@conti/validators/invoices";
 import { formatCurrency } from "../utils/currency";
 import { badRequest, conflict, notFound } from "../utils/errors";
 
@@ -71,7 +71,7 @@ type InvoiceDateRecord = {
   dueDate: string | null;
   originalDueDate?: string | null;
   dueDateRuleExcluded?: boolean;
-  dueDateAdjustment?: import("@openmonetis/domain/due-date-rules").DueDateAdjustmentDetails | null;
+  dueDateAdjustment?: import("@conti/domain/due-date-rules").DueDateAdjustmentDetails | null;
   datesCustomized: boolean;
 };
 type InvoiceRecurringMovementRecord = InvoiceMovementRecord & {
@@ -130,9 +130,7 @@ export type InvoicesRepository = {
     closingDate: string;
     dueDate: string;
     originalDueDate?: string;
-    dueDateAdjustment?:
-      | import("@openmonetis/domain/due-date-rules").DueDateAdjustmentDetails
-      | null;
+    dueDateAdjustment?: import("@conti/domain/due-date-rules").DueDateAdjustmentDetails | null;
   }): Promise<{ id: string } | null>;
   upsertDates(
     data: {

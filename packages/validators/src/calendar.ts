@@ -1,6 +1,6 @@
+import { nationalHolidayIds } from "@conti/domain/business-calendars";
+import { calendarEntryStatuses } from "@conti/domain/calendar";
 import { z } from "@hono/zod-openapi";
-import { nationalHolidayIds } from "@openmonetis/domain/business-calendars";
-import { calendarEntryStatuses } from "@openmonetis/domain/calendar";
 
 const periodSchema = z.string().regex(/^[1-9]\d{3}-(0[1-9]|1[0-2])$/);
 

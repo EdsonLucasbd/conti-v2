@@ -1,5 +1,5 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
+import type { CategoryOutput } from "@conti/validators/categories";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, ChartNoAxesCombined, Tags, Users } from "lucide-react";
 import { ProtectedRoute } from "@/components/auth/protected-route";

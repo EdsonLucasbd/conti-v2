@@ -1,4 +1,4 @@
-import { ChangePasswordInputSchema, PasswordSchema } from "@openmonetis/validators/auth";
+import { ChangePasswordInputSchema, PasswordSchema } from "@conti/validators/auth";
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { KeyRound, LoaderCircle } from "lucide-react";

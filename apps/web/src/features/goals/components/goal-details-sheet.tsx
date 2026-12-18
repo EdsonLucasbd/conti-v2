@@ -1,4 +1,4 @@
-import type { GoalContributionOutput, GoalOutput } from "@openmonetis/validators/goals";
+import type { GoalContributionOutput, GoalOutput } from "@conti/validators/goals";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowDownLeft,

@@ -6,7 +6,7 @@ export const applicationThemes = ["system", "light", "dark"] as const;
  * and the dark one while it is dark. Some palettes only exist in one mode.
  */
 export const lightPalettes = [
-  "openmonetis",
+  "conti",
   "absolutely",
   "catppuccin",
   "everforest",
@@ -19,7 +19,7 @@ export const lightPalettes = [
   "tokyoNight",
 ] as const;
 export const darkPalettes = [
-  "openmonetis",
+  "conti",
   "absolutely",
   "catppuccin",
   "everforest",
@@ -123,8 +123,8 @@ const startPageDestinationSet = new Set<string>(startPageDestinations);
 export function createDefaultUserPreferences(): UserPreferences {
   return {
     theme: "system",
-    lightPalette: "openmonetis",
-    darkPalette: "openmonetis",
+    lightPalette: "conti",
+    darkPalette: "conti",
     dashboardAtmosphere: true,
     amoledDark: false,
     dashboardQuickActionsExpanded: true,

@@ -127,7 +127,7 @@ test("distribution renders a balanced Sankey, monthly filters, CSV, privacy and 
   await expect(page.getByRole("button", { name: "Baixar imagem", exact: true })).toBeDisabled();
   await page.getByRole("button", { name: "Mostrar valores", exact: true }).click();
   await page.screenshot({
-    path: "/tmp/openmonetis-financial-distribution-desktop.png",
+    path: "/tmp/conti-financial-distribution-desktop.png",
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -140,7 +140,7 @@ test("distribution renders a balanced Sankey, monthly filters, CSV, privacy and 
   await expect(page).toHaveURL(/personScope=all/);
   await expect(summary).toContainText(/1\.700,00/);
   await page.screenshot({
-    path: "/tmp/openmonetis-financial-distribution-mobile.png",
+    path: "/tmp/conti-financial-distribution-mobile.png",
     fullPage: true,
   });
   await page.getByRole("button", { name: "Mês anterior", exact: true }).click();

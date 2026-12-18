@@ -1,9 +1,9 @@
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import {
   CreateInvoicePaymentInputSchema,
   type DashboardInvoice,
   type DashboardInvoicesOutput,
-} from "@openmonetis/validators/invoices";
+} from "@conti/validators/invoices";
 import { useForm } from "@tanstack/react-form";
 import { Image } from "@unpic/react";
 import { useId, useState } from "react";

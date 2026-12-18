@@ -28,18 +28,18 @@ import {
   transactionSplits,
   transactions,
   transactionTags,
-} from "@openmonetis/db";
-import type { BudgetBucket } from "@openmonetis/domain/budget-rule";
-import { createEstablishmentNameKey } from "@openmonetis/domain/establishments";
-import { selectNewExternalExpenseAssignmentKeys } from "@openmonetis/domain/external-expenses";
-import { importReconcilableOrigins } from "@openmonetis/domain/reconciliation";
-import { planRecurringScheduleChange } from "@openmonetis/domain/recurring-transactions";
-import { SettlementError } from "@openmonetis/domain/settlements";
+} from "@conti/db";
+import type { BudgetBucket } from "@conti/domain/budget-rule";
+import { createEstablishmentNameKey } from "@conti/domain/establishments";
+import { selectNewExternalExpenseAssignmentKeys } from "@conti/domain/external-expenses";
+import { importReconcilableOrigins } from "@conti/domain/reconciliation";
+import { planRecurringScheduleChange } from "@conti/domain/recurring-transactions";
+import { SettlementError } from "@conti/domain/settlements";
 import {
   assertTransferWithinAvailableBalance,
   selectRecurringRuleVersionsToUpdate,
   transferEditNeedsBalanceCheck,
-} from "@openmonetis/domain/transactions";
+} from "@conti/domain/transactions";
 import {
   and,
   asc,
@@ -143,7 +143,7 @@ export type TransactionCreateRecord = Omit<
   | "budgetBucket"
 > & {
   budgetBucket?: BudgetBucket | null;
-  dueDateAdjustment?: import("@openmonetis/domain/due-date-rules").DueDateAdjustmentDetails | null;
+  dueDateAdjustment?: import("@conti/domain/due-date-rules").DueDateAdjustmentDetails | null;
   frozenDueDate?: Date | null;
   dueDateRuleExcluded?: boolean;
   settledAmount?: string | null;
@@ -452,7 +452,7 @@ export type TransactionWithRelations = Omit<
   lateChargeSourceRecurringRuleId: string | null;
   lateChargeSourceOccurrenceDate: string | null;
   dueDateRuleExcluded?: boolean;
-  dueDateAdjustment?: import("@openmonetis/domain/due-date-rules").DueDateAdjustmentDetails | null;
+  dueDateAdjustment?: import("@conti/domain/due-date-rules").DueDateAdjustmentDetails | null;
   frozenDueDate?: Date | null;
   settledAmount?: string | null;
   settledDate?: Date | null;
@@ -484,7 +484,7 @@ export type RecurringRuleWithRelations = Omit<
 > & {
   budgetBucket?: BudgetBucket | null;
   dueDateRuleExcluded?: boolean;
-  occurrenceOverrides?: import("@openmonetis/domain/settlements").SettlementAwareRule["occurrenceOverrides"];
+  occurrenceOverrides?: import("@conti/domain/settlements").SettlementAwareRule["occurrenceOverrides"];
   recurrenceEndDate?: Date | null;
   configuredEndDate?: string | null;
 

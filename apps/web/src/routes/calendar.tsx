@@ -1,9 +1,9 @@
-import { getCurrentPeriodInBrazil, isCalendarPeriod } from "@openmonetis/shared/date-time";
+import { getCurrentPeriodInBrazil, isCalendarPeriod } from "@conti/shared/date-time";
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarPage } from "@/features/calendar/components/calendar-page";
 
 export const Route = createFileRoute("/calendar")({
-  head: () => ({ meta: [{ title: "Calendário · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Calendário · Conti" }] }),
   component: CalendarRoute,
   validateSearch: (search: Record<string, unknown>) => ({
     period: isCalendarPeriod(search.period) ? search.period : undefined,

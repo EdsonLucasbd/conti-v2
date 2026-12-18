@@ -1,8 +1,8 @@
-import { z } from "@hono/zod-openapi";
 import {
   mobilePairingDeviceNameMaximumLength,
   mobilePairingStatuses,
-} from "@openmonetis/domain/mobile-pairing";
+} from "@conti/domain/mobile-pairing";
+import { z } from "@hono/zod-openapi";
 
 export const CreateMobilePairingCodeInputSchema = z
   .object({

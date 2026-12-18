@@ -1,5 +1,5 @@
-import { paymentMethods } from "@openmonetis/domain/transactions";
-import type { UserPreferencesOutput } from "@openmonetis/validators/preferences";
+import { paymentMethods } from "@conti/domain/transactions";
+import type { UserPreferencesOutput } from "@conti/validators/preferences";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";

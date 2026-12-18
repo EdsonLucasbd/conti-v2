@@ -1,4 +1,4 @@
-import type { CreateAiDiagnosisInput } from "@openmonetis/validators/ai-diagnoses";
+import type { CreateAiDiagnosisInput } from "@conti/validators/ai-diagnoses";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { cancelAiDiagnosis, createAiDiagnosis, deleteAiDiagnosis } from "./ai-diagnoses.api";
 import { aiDiagnosisKeys } from "./ai-diagnoses.queries";

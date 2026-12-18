@@ -2,7 +2,7 @@ import {
   formatDateInBrazil,
   getCurrentPeriodInBrazil,
   periodToSafeInstant,
-} from "@openmonetis/shared/date-time";
+} from "@conti/shared/date-time";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import {

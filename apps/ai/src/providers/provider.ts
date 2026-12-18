@@ -1,4 +1,4 @@
-import type { AiProvider, AiProviderLoginMethod } from "@openmonetis/domain/ai-providers";
+import type { AiProvider, AiProviderLoginMethod } from "@conti/domain/ai-providers";
 import type { ProcessResult } from "../utils/process";
 
 export type RunFailureCode =

@@ -1,7 +1,7 @@
 import {
   type AdjustAccountBalanceInput,
   AdjustAccountBalanceInputSchema,
-} from "@openmonetis/validators/accounts";
+} from "@conti/validators/accounts";
 import { useQuery } from "@tanstack/react-query";
 import { MoneyValue } from "@/components/money-value";
 import { accountBalanceAdjustmentPreviewQueryOptions } from "../accounts.queries";

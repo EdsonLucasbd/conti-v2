@@ -1,6 +1,6 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CardOutput } from "@openmonetis/validators/cards";
-import type { PersonOutput } from "@openmonetis/validators/people";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CardOutput } from "@conti/validators/cards";
+import type { PersonOutput } from "@conti/validators/people";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";

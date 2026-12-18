@@ -1,4 +1,4 @@
-import type { DashboardInstallmentExpensesOutput } from "@openmonetis/validators/installments";
+import type { DashboardInstallmentExpensesOutput } from "@conti/validators/installments";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarClock, RefreshCw } from "lucide-react";

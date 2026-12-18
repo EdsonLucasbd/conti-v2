@@ -1,11 +1,11 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import { createFileRoute } from "@tanstack/react-router";
 import { validateAiDiagnosesSearch } from "@/features/ai-diagnoses/ai-diagnoses.presentation";
 import { prefetchAiDiagnosesPage } from "@/features/ai-diagnoses/ai-diagnoses.queries";
 import { AiDiagnosesPage } from "@/features/ai-diagnoses/components/ai-diagnoses-page";
 
 export const Route = createFileRoute("/reports/ai-diagnoses")({
-  head: () => ({ meta: [{ title: "Diagnóstico com IA · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Diagnóstico com IA · Conti" }] }),
   validateSearch: validateAiDiagnosesSearch,
   loaderDeps: ({ search }) => ({ period: search.period, diagnosisId: search.diagnosis }),
   loader: ({ context, deps }) => {

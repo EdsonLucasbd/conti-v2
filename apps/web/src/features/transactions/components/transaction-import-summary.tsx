@@ -1,4 +1,4 @@
-import type { TransactionImportPreview } from "@openmonetis/validators/transactions";
+import type { TransactionImportPreview } from "@conti/validators/transactions";
 import { FileSpreadsheet } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";

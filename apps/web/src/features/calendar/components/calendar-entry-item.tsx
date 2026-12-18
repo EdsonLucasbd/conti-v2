@@ -1,4 +1,4 @@
-import type { CalendarEntryOutput } from "@openmonetis/validators/calendar";
+import type { CalendarEntryOutput } from "@conti/validators/calendar";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { MoneyValue } from "@/components/money-value";

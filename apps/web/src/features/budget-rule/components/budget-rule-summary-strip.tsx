@@ -1,4 +1,4 @@
-import type { BudgetRuleReportOutput } from "@openmonetis/validators/budget-rule";
+import type { BudgetRuleReportOutput } from "@conti/validators/budget-rule";
 import { ChartLegendMarker } from "@/components/chart-legend-marker";
 import { InfoTip } from "@/components/info-tip";
 import { MoneyValue } from "@/components/money-value";

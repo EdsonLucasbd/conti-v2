@@ -1,4 +1,4 @@
-import type { NoteOutput } from "@openmonetis/validators/notes";
+import type { NoteOutput } from "@conti/validators/notes";
 import { useRef, useState } from "react";
 import { MobileFormContent as DialogContent } from "@/components/forms/mobile-form-content";
 import {

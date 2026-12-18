@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createCategoryAliases } from "@openmonetis/domain/ai-data-sharing";
-import type { AiChatStreamEvent } from "@openmonetis/validators/ai-chats";
+import { createCategoryAliases } from "@conti/domain/ai-data-sharing";
+import type { AiChatStreamEvent } from "@conti/validators/ai-chats";
 import { ApiError } from "../utils/errors";
 import {
   type AiChatMessageRecord,

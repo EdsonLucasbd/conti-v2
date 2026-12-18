@@ -1,5 +1,5 @@
-import type { AiDataScope } from "@openmonetis/domain/ai-data-sharing";
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
+import type { AiDataScope } from "@conti/domain/ai-data-sharing";
+import type { AiProvider } from "@conti/domain/ai-providers";
 import { Check, Circle, LoaderCircle, Square } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -43,7 +43,7 @@ export function AiDiagnosisProgress({
     {
       key: "indicators",
       title: "Indicadores calculados",
-      description: "Pontuação, reserva e tendências foram calculadas pelo OpenMonetis.",
+      description: "Pontuação, reserva e tendências foram calculadas pelo Conti.",
       state: "done",
     },
     {
@@ -56,7 +56,7 @@ export function AiDiagnosisProgress({
       ),
       description: sharedScopes.length
         ? `Dados enviados: ${formatSharedScopes(sharedScopes)}, conforme suas permissões.`
-        : "Somente totais e indicadores foram enviados. Nomes, descrições e anotações ficam no OpenMonetis.",
+        : "Somente totais e indicadores foram enviados. Nomes, descrições e anotações ficam no Conti.",
       state: "active",
     },
     {

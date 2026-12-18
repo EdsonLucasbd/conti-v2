@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
-import { invoicePaymentCategoryName } from "@openmonetis/domain/categories";
+import { invoicePaymentCategoryName } from "@conti/domain/categories";
 import {
   ListTransactionsQuerySchema,
   TransactionInputSchema,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 
 test("settlements preserve planned values, cash dates, rateios, undo and recurrence deadlines", {
   skip: process.env.SETTLEMENTS_INTEGRATION_TEST !== "1",
@@ -21,7 +21,7 @@ test("settlements preserve planned values, cash dates, rateios, undo and recurre
   assert.notEqual(process.env.NODE_ENV, "production");
   const connectionUrl = new URL(process.env.TEST_DATABASE_URL ?? resolveDatabaseUrl());
   const admin = new Pool({ connectionString: connectionUrl.toString() });
-  const databaseName = `openmonetis_settlements_test_${Date.now()}`;
+  const databaseName = `conti_settlements_test_${Date.now()}`;
   const originalExternalUrl = process.env.EXTERNAL_DATABASE_URL;
   const originalNodeEnv = process.env.NODE_ENV;
   let applicationPool: { end(): Promise<void> } | undefined;
@@ -30,7 +30,7 @@ test("settlements preserve planned values, cash dates, rateios, undo and recurre
     connectionUrl.pathname = `/${databaseName}`;
     process.env.NODE_ENV = "test";
     process.env.EXTERNAL_DATABASE_URL = connectionUrl.toString();
-    const { db, pool, ...schema } = await import("@openmonetis/db");
+    const { db, pool, ...schema } = await import("@conti/db");
     applicationPool = pool;
     await migrate(db, {
       migrationsFolder: new URL("../../../../packages/db/drizzle", import.meta.url).pathname,
@@ -388,7 +388,7 @@ test("settlements preserve planned values, cash dates, rateios, undo and recurre
 
     const { billsRepository } = await import("./bills.repository");
     const { createBillsService } = await import("../services/bills.service");
-    const { DashboardBillsOutputSchema } = await import("@openmonetis/validators/bills");
+    const { DashboardBillsOutputSchema } = await import("@conti/validators/bills");
     const bills = createBillsService(billsRepository, () => "2026-07-15", dueDateRulesRepository);
     const payableBase = {
       ...base,
@@ -553,7 +553,7 @@ test("settlements preserve planned values, cash dates, rateios, undo and recurre
 
     // Global due-date rules: database ownership, conflicts, period boundaries and snapshots.
     const { createDueDateRulesService } = await import("../services/due-date-rules.service");
-    const { defaultDueDateRules } = await import("@openmonetis/domain/due-date-rules");
+    const { defaultDueDateRules } = await import("@conti/domain/due-date-rules");
     const settings = createDueDateRulesService(
       dueDateRulesRepository,
       async () => [],

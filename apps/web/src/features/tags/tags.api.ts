@@ -3,7 +3,7 @@ import type {
   TagOutput,
   TagsReportOutput,
   UpdateTagInput,
-} from "@openmonetis/validators/tags";
+} from "@conti/validators/tags";
 import { requestApi } from "@/lib/api-client";
 export const getTags = () => requestApi<TagOutput[]>("/tags");
 export const createTag = (input: CreateTagInput) =>

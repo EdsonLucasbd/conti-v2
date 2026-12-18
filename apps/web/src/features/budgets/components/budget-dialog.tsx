@@ -3,13 +3,13 @@ import type {
   CreateBudgetInput,
   UpdateBudgetInput,
   UpdateBudgetRuleInput,
-} from "@openmonetis/validators/budgets";
+} from "@conti/validators/budgets";
 import {
   CreateBudgetInputSchema,
   UpdateBudgetInputSchema,
   UpdateBudgetRuleInputSchema,
-} from "@openmonetis/validators/budgets";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+} from "@conti/validators/budgets";
+import type { CategoryOutput } from "@conti/validators/categories";
 import { useForm } from "@tanstack/react-form";
 import { useId, useState } from "react";
 import { FormActions } from "@/components/forms/form-actions";

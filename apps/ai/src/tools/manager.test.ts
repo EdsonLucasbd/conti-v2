@@ -78,7 +78,7 @@ async function withManager(
   callback: (manager: ToolManager, root: string) => Promise<void>,
   adapter?: (command: string) => ProviderAdapter,
 ) {
-  const root = await mkdtemp(path.join(os.tmpdir(), "openmonetis-ai-tools-test-"));
+  const root = await mkdtemp(path.join(os.tmpdir(), "conti-ai-tools-test-"));
   try {
     const bundled = path.join(root, "bundled-claude");
     await writeFile(bundled, '#!/bin/sh\necho "2.0.0 (bundled)"\n');

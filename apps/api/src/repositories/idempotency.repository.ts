@@ -1,4 +1,4 @@
-import { db, idempotencyKeys } from "@openmonetis/db";
+import { db, idempotencyKeys } from "@conti/db";
 import { and, eq, gt, lte } from "drizzle-orm";
 import type { IdempotencyRepository } from "../services/idempotency.service";
 

@@ -2,7 +2,7 @@ import {
   type CategoryOutput,
   type CreateCategoryInput,
   CreateCategoryInputSchema,
-} from "@openmonetis/validators/categories";
+} from "@conti/validators/categories";
 import { useForm } from "@tanstack/react-form";
 import { useId, useState } from "react";
 import { toast } from "sonner";

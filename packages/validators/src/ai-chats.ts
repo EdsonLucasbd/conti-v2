@@ -1,13 +1,13 @@
-import { z } from "@hono/zod-openapi";
 import {
   aiChatFailureCodes,
   aiChatMessageMaximumLength,
   aiChatMessageRoles,
   aiChatMessageStatuses,
   aiChatTitleMaximumLength,
-} from "@openmonetis/domain/ai-chats";
-import { aiDiagnosisVoices } from "@openmonetis/domain/ai-diagnoses";
-import { aiProviders } from "@openmonetis/domain/ai-providers";
+} from "@conti/domain/ai-chats";
+import { aiDiagnosisVoices } from "@conti/domain/ai-diagnoses";
+import { aiProviders } from "@conti/domain/ai-providers";
+import { z } from "@hono/zod-openapi";
 import { AiDataScopeSchema } from "./ai-data-sharing";
 import { AiProviderModelIdSchema } from "./ai-providers";
 

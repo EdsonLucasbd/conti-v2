@@ -1,4 +1,4 @@
-import type { CreateAiChatInput, UpdateAiChatInput } from "@openmonetis/validators/ai-chats";
+import type { CreateAiChatInput, UpdateAiChatInput } from "@conti/validators/ai-chats";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createAiChat, deleteAiChat, updateAiChat } from "./ai-chats.api";
 import { aiChatKeys } from "./ai-chats.queries";

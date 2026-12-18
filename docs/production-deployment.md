@@ -25,7 +25,7 @@ opções disponíveis.
 Use a origem HTTPS final, sem path:
 
 ```dotenv
-OPENMONETIS_URL=https://financas.exemplo.com
+CONTI_URL=https://financas.exemplo.com
 BETTER_AUTH_URL=https://financas.exemplo.com
 WEB_URL=https://financas.exemplo.com
 CORS_ORIGIN=https://financas.exemplo.com
@@ -71,8 +71,8 @@ docker compose config --quiet
 ## Primeira implantação
 
 Os instaladores clonam a tag da versão publicada mais recente e gravam a mesma versão em
-`OPENMONETIS_VERSION`, mantendo `compose.yml`, `.env.example` e imagens alinhados. Para instalar
-outra versão publicada, defina `OPENMONETIS_VERSION=0.12.0` antes de executar o instalador. Em uma
+`CONTI_VERSION`, mantendo `compose.yml`, `.env.example` e imagens alinhados. Para instalar
+outra versão publicada, defina `CONTI_VERSION=0.12.0` antes de executar o instalador. Em uma
 implantação manual, faça o mesmo: checkout da tag `v0.12.0` e imagens `0.12.0`. Evite `latest` em
 produção: um `docker compose pull` passaria a aplicar versões novas, com suas migrations, sem
 revisão das notas de atualização.
@@ -138,7 +138,7 @@ atualiza as versões das CLIs em **Ajustes › Integrações**.
 
 O serviço `ai` hospeda as CLIs oficiais de Claude Code, Codex e Antigravity. Ele usa o profile `ai`
 do Compose, não publica porta no host e roda com sistema de arquivos somente leitura, gravando
-apenas nos volumes `OMv2_ai_homes` (logins de cada pessoa) e `OMv2_ai_tools` (versões das CLIs
+apenas nos volumes `Conti_ai_homes` (logins de cada pessoa) e `Conti_ai_tools` (versões das CLIs
 instaladas pela interface).
 
 1. Confirme que `AI_SERVICE_SECRET` e `AI_HOME_SECRET` estão preenchidos com valores exclusivos.
@@ -156,9 +156,9 @@ Cada pessoa conecta a própria assinatura em **Ajustes › Integrações › Ass
 liberar o recurso para outras pessoas, leia os termos de uso e a política de dados descritos no
 [guia do assistente de IA](ai-diagnoses.md).
 
-- `OMv2_ai_homes` contém os logins das assinaturas: trate-o como segredo, fora de backups sem
+- `Conti_ai_homes` contém os logins das assinaturas: trate-o como segredo, fora de backups sem
   criptografia. Perdê-lo só exige que cada pessoa conecte de novo.
-- `OMv2_ai_tools` pode ser apagado a qualquer momento; as CLIs voltam às versões da imagem.
+- `Conti_ai_tools` pode ser apagado a qualquer momento; as CLIs voltam às versões da imagem.
 - Trocar `AI_HOME_SECRET` desconecta todas as pessoas.
 - Para desligar o recurso, volte `AI_ENABLED=false`, remova `ai` de `COMPOSE_PROFILES` e recrie a
   API. O histórico de diagnósticos e conversas continua no banco, sujeito ao prazo de retenção de
@@ -233,7 +233,7 @@ quando as credenciais da API estão corretas.
 
 ## Backup e restauração operacional
 
-O OpenMonetis não cria nem restaura backups pela interface. A recuperação completa da instalação
+O Conti não cria nem restaura backups pela interface. A recuperação completa da instalação
 depende de três conjuntos preservados pela infraestrutura:
 
 - dump do PostgreSQL;
@@ -257,7 +257,7 @@ Sem `EXTERNAL_DATABASE_URL`, gere o dump no formato custom:
 
 ```bash
 docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' \
-  > openmonetis-$(date +%Y%m%d-%H%M%S).dump
+  > conti-$(date +%Y%m%d-%H%M%S).dump
 ```
 
 ### Backup do PostgreSQL externo
@@ -274,7 +274,7 @@ de conexão do cliente PostgreSQL configuradas acima; não leem `EXTERNAL_DATABA
 ```bash
 psql -X --set=ON_ERROR_STOP=1 \
   --command='SELECT current_database(), current_user, inet_server_addr(), inet_server_port();'
-pg_dump -Fc > openmonetis-$(date +%Y%m%d-%H%M%S).dump
+pg_dump -Fc > conti-$(date +%Y%m%d-%H%M%S).dump
 ```
 
 ### Conclusão do backup e restauração
@@ -292,7 +292,7 @@ docker compose up -d
 
 O dump contém hashes de senha, passkeys, sessões e credenciais persistidas. Trate-o como segredo,
 criptografe-o em repouso, mantenha-o fora do host da aplicação e aplique retenção. Registre junto ao
-backup a versão do OpenMonetis e a versão principal do PostgreSQL.
+backup a versão do Conti e a versão principal do PostgreSQL.
 
 Para restaurar, use uma instalação parada, um banco vazio e a mesma versão principal do PostgreSQL.
 Restaure primeiro o dump no destino escolhido.
@@ -302,7 +302,7 @@ Restaure primeiro o dump no destino escolhido.
 ```bash
 docker compose exec -T db sh -c \
   'pg_restore --exit-on-error --no-owner --no-privileges -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
-  < openmonetis-AAAAMMDD-HHMMSS.dump
+  < conti-AAAAMMDD-HHMMSS.dump
 ```
 
 **Banco externo:** configure novamente as variáveis do cliente PostgreSQL e o arquivo de senha,
@@ -312,7 +312,7 @@ agora para o banco vazio de destino. Confirme a conexão antes da restauração:
 psql -X --set=ON_ERROR_STOP=1 \
   --command='SELECT current_database(), current_user, inet_server_addr(), inet_server_port();'
 pg_restore --exit-on-error --no-owner --no-privileges --dbname="${PGDATABASE:?Defina o banco de destino}" \
-  < openmonetis-AAAAMMDD-HHMMSS.dump
+  < conti-AAAAMMDD-HHMMSS.dump
 ```
 
 Mantenha `EXTERNAL_DATABASE_URL` alinhada ao banco restaurado antes de iniciar API, migrator e
@@ -332,7 +332,7 @@ segredos necessários ou nunca restaurado em teste não deve ser considerado um 
 
 1. Leia as alterações da versão e revise as migrations.
 2. Faça backup do banco e do storage.
-3. Atualize o checkout para a tag publicada desejada e defina a mesma versão em `OPENMONETIS_VERSION`.
+3. Atualize o checkout para a tag publicada desejada e defina a mesma versão em `CONTI_VERSION`.
 4. Atualize as imagens e acompanhe o migrator.
 
 ```bash
@@ -351,21 +351,21 @@ corretiva ou a restauração consciente de um backup.
 Pré-releases beta (`X.Y.Z-beta.N`) permitem validar novidades antes do lançamento estável sem
 afetar quem usa o canal estável (`latest` ou tags `X.Y.Z`).
 
-- **Nova instalação em beta:** execute o instalador com `OPENMONETIS_CHANNEL=beta` (última beta) ou
-  `OPENMONETIS_VERSION=0.22.0-beta.1` (versão específica).
+- **Nova instalação em beta:** execute o instalador com `CONTI_CHANNEL=beta` (última beta) ou
+  `CONTI_VERSION=0.22.0-beta.1` (versão específica).
 - **Migrar de estável para beta:** faça backup do banco e do storage, faça checkout da tag
-  `vX.Y.Z-beta.N`, defina `OPENMONETIS_VERSION=X.Y.Z-beta.N` no `.env` e execute
-  `docker compose pull && docker compose up -d`. Evite usar a tag flutuante `OPENMONETIS_VERSION=beta`
+  `vX.Y.Z-beta.N`, defina `CONTI_VERSION=X.Y.Z-beta.N` no `.env` e execute
+  `docker compose pull && docker compose up -d`. Evite usar a tag flutuante `CONTI_VERSION=beta`
   no `.env`: ela só é atualizada em pré-releases e não avança automaticamente para a versão estável
   quando o ciclo beta é promovido.
 - **Migrar da beta para a próxima estável:** quando a `X.Y.Z` oficial sair, faça checkout da tag
-  `vX.Y.Z`, atualize `OPENMONETIS_VERSION=X.Y.Z` e rode `docker compose pull && docker compose up -d`.
+  `vX.Y.Z`, atualize `CONTI_VERSION=X.Y.Z` e rode `docker compose pull && docker compose up -d`.
 - **Voltar da beta para a estável anterior:** se a beta não incluiu migrations de banco, basta
-  retornar o checkout e `OPENMONETIS_VERSION` para a tag estável anterior. Se houve migration,
+  retornar o checkout e `CONTI_VERSION` para a tag estável anterior. Se houve migration,
   restaure o backup feito antes de entrar na beta antes de subir a versão anterior.
 - **Instância beta paralela (recomendado para não tocar na produção):** instale em outro diretório
-  definindo valores exclusivos para `OPENMONETIS_PROJECT_NAME`, `APP_PORT` e `DB_HOST_PORT` no
-  `.env` (por exemplo `openmonetis-beta`, `7012` e `7010`).
+  definindo valores exclusivos para `CONTI_PROJECT_NAME`, `APP_PORT` e `DB_HOST_PORT` no
+  `.env` (por exemplo `conti-beta`, `7012` e `7010`).
 
 ## Verificação pós-deploy
 
@@ -384,7 +384,7 @@ afetar quem usa o canal estável (`latest` ou tags `X.Y.Z`).
 ## Checklist de produção
 
 - [ ] Segredos são fortes, exclusivos e diferentes dos exemplos.
-- [ ] `OPENMONETIS_URL`, `BETTER_AUTH_URL`, `WEB_URL` e `CORS_ORIGIN` usam a origem correta.
+- [ ] `CONTI_URL`, `BETTER_AUTH_URL`, `WEB_URL` e `CORS_ORIGIN` usam a origem correta.
 - [ ] HTTPS está ativo e HTTP redireciona para HTTPS.
 - [ ] DNSSEC, CAA e DMARC foram configurados e validados no provedor DNS.
 - [ ] PostgreSQL e API não estão expostos publicamente.
@@ -394,4 +394,4 @@ afetar quem usa o canal estável (`latest` ou tags `X.Y.Z`).
 - [ ] Uma versão explícita das imagens está configurada.
 - [ ] Logs e espaço em disco são monitorados.
 - [ ] Com o assistente de IA, os segredos `AI_*` são exclusivos, o serviço `ai` não tem porta
-      publicada e o volume `OMv2_ai_homes` fica fora de backups sem criptografia.
+      publicada e o volume `Conti_ai_homes` fica fora de backups sem criptografia.

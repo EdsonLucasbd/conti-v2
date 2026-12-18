@@ -24,7 +24,7 @@ function isExpectedClientDisconnect(error: unknown) {
 
 function ignoreExpectedClientDisconnects(): Plugin {
   return {
-    name: "openmonetis:ignore-expected-client-disconnects",
+    name: "conti:ignore-expected-client-disconnects",
     apply: "serve",
     configureServer(server) {
       const originalError = console.error;

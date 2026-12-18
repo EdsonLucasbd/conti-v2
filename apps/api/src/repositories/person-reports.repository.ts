@@ -4,7 +4,7 @@ import {
   personReportDeliveries,
   personReportSchedules,
   pool,
-} from "@openmonetis/db";
+} from "@conti/db";
 import { and, desc, eq } from "drizzle-orm";
 import type {
   PersonReportDeliveriesRepository,
@@ -12,7 +12,7 @@ import type {
 } from "../services/person-reports.service";
 
 const scheduleJobName = "person-report-emails";
-const scheduleLockName = "openmonetis:person-report-emails";
+const scheduleLockName = "conti:person-report-emails";
 
 const deliveryColumns = {
   id: personReportDeliveries.id,

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { PersonReportOutput } from "@openmonetis/validators/person-reports";
+import type { PersonReportOutput } from "@conti/validators/person-reports";
 import {
   buildPersonReportEmail,
   getPersonReportEmailImageId,

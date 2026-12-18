@@ -1,4 +1,4 @@
-import type { CreateNoteInput, NoteOutput, ReplaceNoteInput } from "@openmonetis/validators/notes";
+import type { CreateNoteInput, NoteOutput, ReplaceNoteInput } from "@conti/validators/notes";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Eye, NotebookPen, Paperclip, Pencil, Plus, RefreshCw } from "lucide-react";

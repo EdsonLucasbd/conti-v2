@@ -29,14 +29,11 @@ import {
   transactionSplits,
   transactions,
   user,
-} from "@openmonetis/db";
-import { getInvoiceDates } from "@openmonetis/domain/cards";
-import {
-  createDefaultCategoryDrafts,
-  invoicePaymentCategoryName,
-} from "@openmonetis/domain/categories";
-import { createEstablishmentNameKey } from "@openmonetis/domain/establishments";
-import { defaultAdminPersonAvatarUrl } from "@openmonetis/domain/people";
+} from "@conti/db";
+import { getInvoiceDates } from "@conti/domain/cards";
+import { createDefaultCategoryDrafts, invoicePaymentCategoryName } from "@conti/domain/categories";
+import { createEstablishmentNameKey } from "@conti/domain/establishments";
+import { defaultAdminPersonAvatarUrl } from "@conti/domain/people";
 import {
   addMonthsToPeriod,
   buildTrackedInstallmentSchedule,
@@ -45,8 +42,8 @@ import {
   normalizeTransactionAmount,
   type PaymentMethod,
   type TransactionType,
-} from "@openmonetis/domain/transactions";
-import { maximumPersonAvatarDataUrlBytes } from "@openmonetis/validators/people";
+} from "@conti/domain/transactions";
+import { maximumPersonAvatarDataUrlBytes } from "@conti/validators/people";
 import { and, eq, inArray, ne, sql } from "drizzle-orm";
 
 const DEFAULT_MONTHS = 6;
@@ -176,7 +173,7 @@ Opções:
                       WebP de até 256 KB.
 
 Exemplos:
-  pnpm db:seed -- --email=demo@openmonetis.local --startPeriod=2026-02
+  pnpm db:seed -- --email=demo@conti.local --startPeriod=2026-02
   pnpm db:seed -- --userId=3f6d2b84-6ed0-4a50-b257-8adf0b6178de --startPeriod=2026-01 --months=8
 
 O usuário precisa existir e não pode ter dados financeiros. Categorias padrão e a pessoa
@@ -844,7 +841,7 @@ export async function seedMockData(argv = process.argv.slice(2)) {
     const recurringDefinitions: RecurringDefinition[] = [
       {
         id: randomUUID(),
-        name: "Salário - OpenMonetis Labs",
+        name: "Salário - Conti Labs",
         amount: 7800,
         type: "income",
         paymentMethod: "bank_transfer",

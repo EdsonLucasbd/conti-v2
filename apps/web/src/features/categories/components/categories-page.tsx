@@ -1,9 +1,9 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import type {
   CategoryOutput,
   CreateCategoryInput,
   ReplaceCategoryInput,
-} from "@openmonetis/validators/categories";
+} from "@conti/validators/categories";
 import { useQuery } from "@tanstack/react-query";
 import { Plus, Tags } from "lucide-react";
 import { useState } from "react";

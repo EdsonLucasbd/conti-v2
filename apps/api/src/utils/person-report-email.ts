@@ -1,8 +1,5 @@
-import { formatDateInBrazil } from "@openmonetis/shared/date-time";
-import type {
-  PersonReportGroupOutput,
-  PersonReportOutput,
-} from "@openmonetis/validators/person-reports";
+import { formatDateInBrazil } from "@conti/shared/date-time";
+import type { PersonReportGroupOutput, PersonReportOutput } from "@conti/validators/person-reports";
 import {
   formatReportCurrency as currency,
   describeReportCommitment,
@@ -190,11 +187,11 @@ function tag(label: string, refund: boolean) {
 function buildHeader({ periodLabel, partial, imageSources }: TemplateInput) {
   const brandSource = imageSources.get(brandIconPath);
   const brand = brandSource
-    ? `<img src="${escapeHtml(brandSource)}" width="32" height="32" alt="OpenMonetis" style="display:block;width:32px;height:32px;border-radius:8px;">`
+    ? `<img src="${escapeHtml(brandSource)}" width="32" height="32" alt="Conti" style="display:block;width:32px;height:32px;border-radius:8px;">`
     : "";
   return table(`<tr>
     <td style="width:${brand ? 44 : 0}px;padding:0;vertical-align:middle;">${brand}</td>
-    <td style="padding:0;vertical-align:middle;font-size:17px;font-weight:700;letter-spacing:-.01em;color:${colors.text};">OpenMonetis</td>
+    <td style="padding:0;vertical-align:middle;font-size:17px;font-weight:700;letter-spacing:-.01em;color:${colors.text};">Conti</td>
     <td style="padding:0;vertical-align:middle;text-align:right;">
       ${eyebrow(statementTitle(partial))}<br>
       <span style="font-size:15px;font-weight:700;color:${colors.text};">${escapeHtml(periodLabel)}</span>
@@ -370,7 +367,7 @@ ${
           `background:${colors.paper};border:1px solid ${colors.border};border-radius:14px;border-collapse:separate;overflow:hidden;`,
         )}
         <p style="margin:16px 0 0;text-align:center;font-size:12px;color:${colors.muted};">Dúvidas sobre algum lançamento? ${printTitle ? `Fale com ${sender}.` : `Responda este e-mail para falar com ${sender}.`}</p>
-        <p style="margin:4px 0 0;text-align:center;font-size:12px;color:${colors.muted};">Extrato gerado pelo OpenMonetis em ${escapeHtml(input.issuedLabel)}.</p>
+        <p style="margin:4px 0 0;text-align:center;font-size:12px;color:${colors.muted};">Extrato gerado pelo Conti em ${escapeHtml(input.issuedLabel)}.</p>
       </div>
     </td></tr>`,
     `background:${colors.page};`,
@@ -441,7 +438,7 @@ function buildText({
   lines.push(
     "",
     `Dúvidas sobre algum lançamento? Responda este e-mail para falar com ${senderName}.`,
-    `Extrato gerado pelo OpenMonetis em ${issuedLabel}.`,
+    `Extrato gerado pelo Conti em ${issuedLabel}.`,
   );
   return lines.join("\n");
 }

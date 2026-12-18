@@ -22,7 +22,7 @@ const message = {
 
 test("is disabled without an API key and a sender address", () => {
   assert.equal(createResendEmailSender({ apiKey: "re_key" }).enabled, false);
-  assert.equal(createResendEmailSender({ from: "OpenMonetis <a@b.com>" }).enabled, false);
+  assert.equal(createResendEmailSender({ from: "Conti <a@b.com>" }).enabled, false);
   assert.equal(createResendEmailSender({ apiKey: "re_key", from: "a@b.com" }).enabled, true);
 });
 
@@ -30,7 +30,7 @@ test("sends the message to the Resend API with an idempotency key", async () => 
   let request: { url: string; init: RequestInit } | null = null;
   const sender = createResendEmailSender({
     apiKey: "re_key",
-    from: "OpenMonetis <reports@example.com>",
+    from: "Conti <reports@example.com>",
     request: async (url, init) => {
       request = { url: String(url), init: init ?? {} };
       return new Response(JSON.stringify({ id: "email-id" }), { status: 200 });
@@ -81,10 +81,10 @@ test("requires a valid sender address whenever the API key is set", () => {
     assert.throws(() => readEmailEnvironment(), /EMAIL_FROM is required/);
     process.env.EMAIL_FROM = "not an email";
     assert.throws(() => readEmailEnvironment(), /EMAIL_FROM must be/);
-    process.env.EMAIL_FROM = "OpenMonetis <reports@example.com>";
+    process.env.EMAIL_FROM = "Conti <reports@example.com>";
     assert.deepEqual(readEmailEnvironment(), {
       apiKey: "re_key",
-      from: "OpenMonetis <reports@example.com>",
+      from: "Conti <reports@example.com>",
     });
   } finally {
     for (const [name, value] of [

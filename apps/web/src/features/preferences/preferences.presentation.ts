@@ -6,8 +6,8 @@ import {
   lightPalettes,
   type MobileShortcutDestination,
   type StartPageDestination,
-} from "@openmonetis/domain/preferences";
-import type { UserPreferencesOutput } from "@openmonetis/validators/preferences";
+} from "@conti/domain/preferences";
+import type { UserPreferencesOutput } from "@conti/validators/preferences";
 import type { Appearance } from "@/components/theme-provider";
 import type { TransactionCreateDefaults } from "@/features/transactions/components/transaction-form.validation";
 import { PreferencesApiError } from "./preferences.api";
@@ -45,7 +45,7 @@ export const startPagePaths = {
 } as const satisfies Record<StartPageDestination, string>;
 
 export const paletteLabels: Record<LightPalette | DarkPalette, string> = {
-  openmonetis: "OpenMonetis",
+  conti: "Conti",
   absolutely: "Absolutely",
   catppuccin: "Catppuccin",
   everforest: "Everforest",
@@ -73,7 +73,7 @@ export const paletteLabels: Record<LightPalette | DarkPalette, string> = {
 
 /** The name each palette's author gives to its version for the mode. */
 export const lightPaletteVariantLabels: Record<LightPalette, string> = {
-  openmonetis: "Padrão",
+  conti: "Padrão",
   absolutely: "Padrão",
   catppuccin: "Latte",
   everforest: "Light",
@@ -87,7 +87,7 @@ export const lightPaletteVariantLabels: Record<LightPalette, string> = {
 };
 
 export const darkPaletteVariantLabels: Record<DarkPalette, string> = {
-  openmonetis: "Padrão",
+  conti: "Padrão",
   absolutely: "Padrão",
   catppuccin: "Mocha",
   everforest: "Dark",

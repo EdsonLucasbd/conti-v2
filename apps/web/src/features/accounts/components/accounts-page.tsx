@@ -2,7 +2,7 @@ import type {
   AccountOutput,
   CreateAccountInput,
   ReplaceAccountInput,
-} from "@openmonetis/validators/accounts";
+} from "@conti/validators/accounts";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Landmark, Plus } from "lucide-react";

@@ -1,5 +1,5 @@
-import type { TransactionSelectionSummary } from "@openmonetis/domain/transactions";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import type { TransactionSelectionSummary } from "@conti/domain/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowDown,

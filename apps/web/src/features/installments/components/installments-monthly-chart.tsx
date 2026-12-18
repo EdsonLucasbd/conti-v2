@@ -2,7 +2,7 @@ import type {
   InstallmentPayoffSimulationOutput,
   InstallmentPurchaseSimulationOutput,
   InstallmentsReportOutput,
-} from "@openmonetis/validators/installments";
+} from "@conti/validators/installments";
 import { MonthlyOutlookChart, type MonthlyOutlookSeries } from "@/components/monthly-outlook-chart";
 import {
   payoffSeriesColor,

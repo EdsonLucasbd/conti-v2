@@ -1,6 +1,6 @@
-import type { nationalHolidayIds } from "@openmonetis/domain/business-calendars";
-import type { DueDateRule } from "@openmonetis/domain/due-date-rules";
-import type { DueDateAdjustmentDetails } from "@openmonetis/validators/due-date-rules";
+import type { nationalHolidayIds } from "@conti/domain/business-calendars";
+import type { DueDateRule } from "@conti/domain/due-date-rules";
+import type { DueDateAdjustmentDetails } from "@conti/validators/due-date-rules";
 import { DueDateRulesApiError } from "./due-date-rules.api";
 export function dueDateRulesErrorMessage(error: unknown) {
   if (error instanceof DueDateRulesApiError) {

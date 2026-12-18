@@ -2,13 +2,13 @@ import {
   dateOnlyToSafeInstant,
   formatDateInBrazil,
   getCurrentPeriodInBrazil,
-} from "@openmonetis/shared/date-time";
+} from "@conti/shared/date-time";
 import {
   attachmentMimeTypes,
   ListAttachmentsQuerySchema,
   maximumAttachmentSize,
   PrepareAttachmentInputSchema,
-} from "@openmonetis/validators/attachments";
+} from "@conti/validators/attachments";
 import type { ClipboardEvent as ReactClipboardEvent } from "react";
 
 export type AttachmentsSearch = {

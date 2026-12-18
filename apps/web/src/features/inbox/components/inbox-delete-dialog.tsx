@@ -1,4 +1,4 @@
-import type { InboxItemSummaryOutput } from "@openmonetis/validators/inbox";
+import type { InboxItemSummaryOutput } from "@conti/validators/inbox";
 import type { Dispatch, SetStateAction } from "react";
 import {
   AlertDialog,

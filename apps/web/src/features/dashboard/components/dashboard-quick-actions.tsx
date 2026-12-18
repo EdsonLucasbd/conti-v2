@@ -1,5 +1,5 @@
-import type { CreateNoteInput } from "@openmonetis/validators/notes";
-import type { TransactionInput } from "@openmonetis/validators/transactions";
+import type { CreateNoteInput } from "@conti/validators/notes";
+import type { TransactionInput } from "@conti/validators/transactions";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowDownLeft,

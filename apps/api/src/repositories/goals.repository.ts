@@ -1,5 +1,5 @@
-import { db, financialAccounts, goalContributions, goals } from "@openmonetis/db";
-import { GoalContributionError } from "@openmonetis/domain/goals";
+import { db, financialAccounts, goalContributions, goals } from "@conti/db";
+import { GoalContributionError } from "@conti/domain/goals";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import type { GoalsRepository } from "../services/goals.service";
 

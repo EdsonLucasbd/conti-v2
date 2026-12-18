@@ -6,7 +6,7 @@ import {
 import { CommitmentsPage } from "@/features/commitments/components/commitments-page";
 
 export const Route = createFileRoute("/reports/commitments")({
-  head: () => ({ meta: [{ title: "Compromissos futuros · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Compromissos futuros · Conti" }] }),
   validateSearch: validateCommitmentsSearch,
   component: CommitmentsRoute,
 });

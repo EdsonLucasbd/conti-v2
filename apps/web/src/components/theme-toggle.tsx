@@ -1,4 +1,4 @@
-import { type ApplicationTheme, applicationThemes } from "@openmonetis/domain/preferences";
+import { type ApplicationTheme, applicationThemes } from "@conti/domain/preferences";
 import { useNavigate } from "@tanstack/react-router";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useRef } from "react";

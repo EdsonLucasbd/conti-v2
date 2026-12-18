@@ -3,7 +3,7 @@ import type {
   PersonSettlementOutput,
   PersonSettlementSnapshotOutput,
   PersonSettlementsSummaryOutput,
-} from "@openmonetis/validators/person-settlements";
+} from "@conti/validators/person-settlements";
 import { requestApi } from "@/lib/api-client";
 
 export function getPersonSettlementSnapshot(personId: string, period: string) {

@@ -1,10 +1,10 @@
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CategoryOutput } from "@conti/validators/categories";
 import {
   type LateChargeInput,
   SettleTransactionsInputSchema,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import { useForm } from "@tanstack/react-form";
 import { useId } from "react";
 import { toast } from "sonner";

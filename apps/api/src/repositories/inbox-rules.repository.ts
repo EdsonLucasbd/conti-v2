@@ -1,5 +1,5 @@
-import { categories, db, inboxItems, inboxRules, people } from "@openmonetis/db";
-import type { InboxRuleCondition } from "@openmonetis/domain/inbox-rules";
+import { categories, db, inboxItems, inboxRules, people } from "@conti/db";
+import type { InboxRuleCondition } from "@conti/domain/inbox-rules";
 import { and, asc, eq, sql } from "drizzle-orm";
 import type { InboxRuleRecord, InboxRulesRepository } from "../services/inbox-rules.service";
 import { categoryLabelSql } from "./categories.repository";

@@ -9,9 +9,9 @@ import {
   recurringTransactionSplits,
   transactionSplits,
   transactions,
-} from "@openmonetis/db";
-import { getPersonRecurringBalanceOccurrencePeriods } from "@openmonetis/domain/person-settlements";
-import { getPeriodEndDate, isExpenseReduction } from "@openmonetis/domain/transactions";
+} from "@conti/db";
+import { getPersonRecurringBalanceOccurrencePeriods } from "@conti/domain/person-settlements";
+import { getPeriodEndDate, isExpenseReduction } from "@conti/domain/transactions";
 import { and, asc, desc, eq, gte, isNull, lt, lte, or, sql } from "drizzle-orm";
 import type { PersonSettlementsRepository } from "../services/person-settlements.service";
 import { effectiveRecurringEndDateSql } from "./recurring-transactions.repository";

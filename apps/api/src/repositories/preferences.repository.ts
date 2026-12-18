@@ -1,4 +1,4 @@
-import { cards, db, financialAccounts, userPreferences } from "@openmonetis/db";
+import { cards, db, financialAccounts, userPreferences } from "@conti/db";
 import { and, eq } from "drizzle-orm";
 import type { PreferencesRepository } from "../services/preferences.service";
 

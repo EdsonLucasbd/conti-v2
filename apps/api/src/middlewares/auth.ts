@@ -1,4 +1,4 @@
-import { fail } from "@openmonetis/shared/api";
+import { fail } from "@conti/shared/api";
 import { createMiddleware } from "hono/factory";
 import type { ApiVariables } from "../types/context";
 import { getSession } from "../utils/session";

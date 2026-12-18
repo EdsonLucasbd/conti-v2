@@ -4,7 +4,7 @@ import { AppShell } from "@/components/navigation/app-shell";
 import { PersonConnectionAcceptPage } from "@/features/person-connections/components/person-connection-accept-page";
 
 export const Route = createFileRoute("/person-connections/accept")({
-  head: () => ({ meta: [{ title: "Aceitar conexão · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Aceitar conexão · Conti" }] }),
   component: PersonConnectionAcceptRoute,
 });
 

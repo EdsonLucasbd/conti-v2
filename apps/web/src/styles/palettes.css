@@ -4,10 +4,10 @@
  * swatches in Preferences). Popups are always dark (`.dark`), so a light palette also paints them
  * with the dark version of its own family.
  *
- * The OpenMonetis palette is the fallback: its root selectors sit inside `:where()`, so any other
+ * The Conti palette is the fallback: its root selectors sit inside `:where()`, so any other
  * palette overrides it without fighting specificity. A palette only declares its own colours; the
  * tokens built from them (material, accent, ring, chart series, press feedback) are declared once
- * in `palettes/openmonetis.css` and resolve against whichever palette is active.
+ * in `palettes/conti.css` and resolve against whichever palette is active.
  *
  * Third-party palettes follow their authors' published terminal colours. Income stays green and
  * expenses red in every one of them (except where a palette is monochrome or made for colour
@@ -18,7 +18,7 @@
  * The rules after the imports apply to every palette, so they stay last.
  */
 
-@import "./palettes/openmonetis.css";
+@import "./palettes/conti.css";
 @import "./palettes/absolutely.css";
 @import "./palettes/catppuccin.css";
 @import "./palettes/everforest.css";
@@ -100,13 +100,13 @@
 }
 
 /*
- * The coral symbol belongs to the OpenMonetis palette. Elsewhere it turns monochrome, like the
+ * The coral symbol belongs to the Conti palette. Elsewhere it turns monochrome, like the
  * wordmark, so it never clashes with another palette's accent.
  */
-:root[data-palette]:not([data-palette^="openmonetis-"]) [data-brand-mark] {
+:root[data-palette]:not([data-palette^="conti-"]) [data-brand-mark] {
   filter: brightness(0);
 }
 
-:root.dark[data-palette]:not([data-palette^="openmonetis-"]) [data-brand-mark] {
+:root.dark[data-palette]:not([data-palette^="conti-"]) [data-brand-mark] {
   filter: brightness(0) invert(1);
 }

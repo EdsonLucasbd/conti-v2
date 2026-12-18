@@ -1,4 +1,4 @@
-import { createEstablishmentNameKey } from "@openmonetis/domain/establishments";
+import { createEstablishmentNameKey } from "@conti/domain/establishments";
 import { queryOptions } from "@tanstack/react-query";
 import { getEstablishmentLogo, searchEstablishmentLogos } from "./establishments.api";
 

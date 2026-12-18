@@ -1,4 +1,4 @@
-import type { ImportRowType } from "@openmonetis/domain/transactions";
+import type { ImportRowType } from "@conti/domain/transactions";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";
 import { MobileSelectContent as SelectContent } from "@/components/forms/mobile-select-content";
 import { SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

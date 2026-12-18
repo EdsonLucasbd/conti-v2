@@ -1,4 +1,4 @@
-import type { CommitmentsOutput, ListCommitmentsQuery } from "@openmonetis/validators/commitments";
+import type { CommitmentsOutput, ListCommitmentsQuery } from "@conti/validators/commitments";
 import { requestApi } from "@/lib/api-client";
 
 export function getCommitments(query: ListCommitmentsQuery) {

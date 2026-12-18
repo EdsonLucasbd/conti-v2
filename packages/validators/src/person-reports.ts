@@ -1,4 +1,3 @@
-import { z } from "@hono/zod-openapi";
 import {
   findPersonReportScheduleRuleError,
   maximumPersonReportScheduleMonthDays,
@@ -6,8 +5,9 @@ import {
   personReportDeliveryTriggers,
   personReportScheduleFrequencies,
   personReportSchedulePeriods,
-} from "@openmonetis/domain/person-reports";
-import { paymentMethods } from "@openmonetis/domain/transactions";
+} from "@conti/domain/person-reports";
+import { paymentMethods } from "@conti/domain/transactions";
+import { z } from "@hono/zod-openapi";
 import { PersonBalanceOutputSchema } from "./person-settlements";
 
 const periodSchema = z.string().regex(/^[1-9]\d{3}-(0[1-9]|1[0-2])$/);

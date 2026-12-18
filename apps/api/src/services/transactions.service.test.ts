@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { RecurringTransitionError } from "@openmonetis/domain/recurring-transactions";
-import { SettlementError } from "@openmonetis/domain/settlements";
-import { InsufficientTransferBalanceError } from "@openmonetis/domain/transactions";
+import { RecurringTransitionError } from "@conti/domain/recurring-transactions";
+import { SettlementError } from "@conti/domain/settlements";
+import { InsufficientTransferBalanceError } from "@conti/domain/transactions";
 import {
   ExportTransactionsQuerySchema,
   InstallmentOptionsOutputSchema,
@@ -11,7 +11,7 @@ import {
   type TransactionInput,
   TransactionInputSchema,
   UpdateRecurringRuleQuerySchema,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import ExcelJS from "exceljs";
 import { Hono } from "hono";
 import type {

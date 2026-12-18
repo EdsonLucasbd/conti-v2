@@ -1,4 +1,4 @@
-import type { BudgetOutput } from "@openmonetis/validators/budgets";
+import type { BudgetOutput } from "@conti/validators/budgets";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,

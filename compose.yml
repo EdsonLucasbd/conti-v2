@@ -1,4 +1,4 @@
-name: ${OPENMONETIS_PROJECT_NAME}
+name: ${CONTI_PROJECT_NAME}
 
 x-database-environment: &database-environment
   DATABASE_URL: ${EXTERNAL_DATABASE_URL:-postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}}
@@ -14,7 +14,7 @@ services:
     ports:
       - "127.0.0.1:${DB_HOST_PORT}:5432"
     volumes:
-      - OMv2_db:/var/lib/postgresql/data
+      - Conti_db:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       interval: 10s
@@ -22,7 +22,7 @@ services:
       retries: 5
 
   migrator:
-    image: ghcr.io/felipegcoutinho/openmonetis-migrator:${OPENMONETIS_VERSION}
+    image: ghcr.io/edsonlucasbd/conti-migrator:${CONTI_VERSION}
     restart: "no"
     environment: *database-environment
     depends_on:
@@ -30,7 +30,7 @@ services:
         condition: service_healthy
 
   api:
-    image: ghcr.io/felipegcoutinho/openmonetis-api:${OPENMONETIS_VERSION}
+    image: ghcr.io/edsonlucasbd/conti-api:${CONTI_VERSION}
     restart: unless-stopped
     init: true
     environment:
@@ -67,7 +67,7 @@ services:
         condition: service_completed_successfully
 
   recurring-worker:
-    image: ghcr.io/felipegcoutinho/openmonetis-api:${OPENMONETIS_VERSION}
+    image: ghcr.io/edsonlucasbd/conti-api:${CONTI_VERSION}
     restart: unless-stopped
     init: true
     healthcheck:
@@ -85,7 +85,7 @@ services:
   # Optional: hosts the Claude Code, Codex and Antigravity CLIs for the AI assistant. Enable with
   # `docker compose --profile ai up -d` and AI_ENABLED=true. Not published on any host port.
   ai:
-    image: ghcr.io/felipegcoutinho/openmonetis-ai:${OPENMONETIS_VERSION}
+    image: ghcr.io/edsonlucasbd/conti-ai:${CONTI_VERSION}
     profiles: ["ai"]
     restart: unless-stopped
     init: true
@@ -95,11 +95,11 @@ services:
     environment:
       AI_SERVICE_SECRET: ${AI_SERVICE_SECRET:-}
     volumes:
-      - OMv2_ai_homes:/data/homes
-      - OMv2_ai_tools:/data/tools
+      - Conti_ai_homes:/data/homes
+      - Conti_ai_tools:/data/tools
 
   web:
-    image: ghcr.io/felipegcoutinho/openmonetis-web:${OPENMONETIS_VERSION}
+    image: ghcr.io/edsonlucasbd/conti-web:${CONTI_VERSION}
     restart: unless-stopped
     init: true
     environment:
@@ -114,6 +114,9 @@ services:
         condition: service_healthy
 
 volumes:
-  OMv2_db:
-  OMv2_ai_homes:
-  OMv2_ai_tools:
+  Conti_db:
+    name: ${CONTI_DB_VOLUME:-${CONTI_PROJECT_NAME}_Conti_db}
+  Conti_ai_homes:
+    name: ${CONTI_AI_HOMES_VOLUME:-${CONTI_PROJECT_NAME}_Conti_ai_homes}
+  Conti_ai_tools:
+    name: ${CONTI_AI_TOOLS_VOLUME:-${CONTI_PROJECT_NAME}_Conti_ai_tools}

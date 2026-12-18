@@ -1,4 +1,4 @@
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { DueDateIndicator } from "@/features/due-date-rules/components/due-date-indicator";
 import { formatCompactDate } from "../transactions.presentation";
 

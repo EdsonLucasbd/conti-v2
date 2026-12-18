@@ -1,4 +1,4 @@
-import type { AccountCashFlowOutput } from "@openmonetis/validators/accounts";
+import type { AccountCashFlowOutput } from "@conti/validators/accounts";
 import { useQuery } from "@tanstack/react-query";
 import { ChartNoAxesCombined } from "lucide-react";
 import {

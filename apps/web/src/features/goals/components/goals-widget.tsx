@@ -1,4 +1,4 @@
-import type { GoalOutput } from "@openmonetis/validators/goals";
+import type { GoalOutput } from "@conti/validators/goals";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Goal, RefreshCw } from "lucide-react";

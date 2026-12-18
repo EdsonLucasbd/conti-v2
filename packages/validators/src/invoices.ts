@@ -1,5 +1,5 @@
+import { cardInvoiceStatuses } from "@conti/domain/cards";
 import { z } from "@hono/zod-openapi";
-import { cardInvoiceStatuses } from "@openmonetis/domain/cards";
 import { DueDateAdjustmentDetailsSchema } from "./due-date-rules";
 
 const periodSchema = z.string().regex(/^[1-9]\d{3}-(0[1-9]|1[0-2])$/);

@@ -2,7 +2,7 @@ import type {
   CategoryOutput,
   CreateCategoryInput,
   ReplaceCategoryInput,
-} from "@openmonetis/validators/categories";
+} from "@conti/validators/categories";
 import { requestApi as request } from "@/lib/api-client";
 
 export const getCategories = () => request<CategoryOutput[]>("/categories");

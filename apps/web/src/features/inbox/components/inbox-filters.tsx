@@ -1,6 +1,6 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CardOutput } from "@openmonetis/validators/cards";
-import type { InboxRuleOutput } from "@openmonetis/validators/inbox-rules";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CardOutput } from "@conti/validators/cards";
+import type { InboxRuleOutput } from "@conti/validators/inbox-rules";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";
 import { MobileSelectContent as SelectContent } from "@/components/forms/mobile-select-content";
 import { SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

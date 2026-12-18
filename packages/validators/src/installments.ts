@@ -1,14 +1,14 @@
-import { z } from "@hono/zod-openapi";
 import {
   installmentDiscountTypes,
   installmentPaymentStatuses,
   installmentSeriesStatuses,
-} from "@openmonetis/domain/installments";
+} from "@conti/domain/installments";
 import {
   maximumInstallmentCount,
   minimumInstallmentCount,
   paymentMethods,
-} from "@openmonetis/domain/transactions";
+} from "@conti/domain/transactions";
+import { z } from "@hono/zod-openapi";
 
 export { installmentDiscountTypes };
 

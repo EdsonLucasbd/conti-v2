@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   CreatedGoalContributionOutputSchema,
   CreateGoalContributionInputSchema,
@@ -10,7 +9,8 @@ import {
   GoalParamsSchema,
   RemovedGoalContributionOutputSchema,
   UpdateGoalInputSchema,
-} from "@openmonetis/validators/goals";
+} from "@conti/validators/goals";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { GoalsService } from "../services/goals.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

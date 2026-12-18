@@ -1,8 +1,8 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import {
   type FinancialDistributionOutput,
   ListFinancialDistributionQuerySchema,
-} from "@openmonetis/validators/financial-distribution";
+} from "@conti/validators/financial-distribution";
 import { csvCell } from "../../lib/csv";
 
 export function validateFinancialDistributionSearch(search: Record<string, unknown>) {

@@ -1,5 +1,5 @@
-import type { InboxClearableStatus } from "@openmonetis/domain/inbox";
-import type { InboxPageOutput } from "@openmonetis/validators/inbox";
+import type { InboxClearableStatus } from "@conti/domain/inbox";
+import type { InboxPageOutput } from "@conti/validators/inbox";
 import type { Dispatch, SetStateAction } from "react";
 import {
   AlertDialog,

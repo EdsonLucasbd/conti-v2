@@ -3,7 +3,7 @@ import test from "node:test";
 import {
   createDefaultCategoryDrafts,
   invoiceAdjustmentCategoryName,
-} from "@openmonetis/domain/categories";
+} from "@conti/domain/categories";
 import type { ApiError } from "../utils/errors";
 import { createInvoicesService, type InvoicesRepository } from "./invoices.service";
 

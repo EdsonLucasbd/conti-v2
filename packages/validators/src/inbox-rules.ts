@@ -1,4 +1,3 @@
-import { z } from "@hono/zod-openapi";
 import {
   inboxRuleConditionValueMaximumLength,
   inboxRuleMatchModes,
@@ -9,7 +8,8 @@ import {
   inboxRulePriorityMinimum,
   inboxRuleTextConditionFields,
   inboxRuleTextConditionOperators,
-} from "@openmonetis/domain/inbox-rules";
+} from "@conti/domain/inbox-rules";
+import { z } from "@hono/zod-openapi";
 
 const InboxRuleNameSchema = z.string().trim().min(1).max(inboxRuleNameMaximumLength);
 const InboxRulePrioritySchema = z

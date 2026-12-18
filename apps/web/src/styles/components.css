@@ -94,7 +94,7 @@
 /*
  * Form fields share one surface in every palette: `--field` behind the value, `--input` as the
  * hairline at rest and `--input-hover` under the pointer. Focus, error and open states keep their
- * own colours on each control. Light palettes let a little canvas through the field; OpenMonetis
+ * own colours on each control. Light palettes let a little canvas through the field; Conti
  * light paints it the white of the card or dialog around it, and dark scopes (dark palettes and
  * the popups over a light one) leave it clear.
  */
@@ -105,7 +105,7 @@
 }
 
 :root:not([data-palette]),
-[data-palette="openmonetis-light"] {
+[data-palette="conti-light"] {
   --field: var(--card);
 }
 
@@ -121,7 +121,7 @@
  * Only the variable changes: hover, pressed and open states keep their own colours. Popups over
  * the light palette are dark and keep theirs.
  */
-:where(:root:not([data-palette]), [data-palette="openmonetis-light"])
+:where(:root:not([data-palette]), [data-palette="conti-light"])
 :where(
   [data-slot="button"],
   [data-variant="outline"],
@@ -137,12 +137,12 @@
  * like cards, so they take the white of the cards instead: opaque in the menus, so the page never
  * shows through, and lightly translucent in the month bar.
  */
-:where(:root:not([data-palette]), [data-palette="openmonetis-light"])
+:where(:root:not([data-palette]), [data-palette="conti-light"])
 [data-slot="navigation-menu-content"] {
   --material: var(--card);
 }
 
-:where(:root:not([data-palette]), [data-palette="openmonetis-light"])
+:where(:root:not([data-palette]), [data-palette="conti-light"])
   :is([data-mobile-month-navigation], [data-dashboard-quick-actions]) {
   --material: color-mix(in srgb, var(--card) 82%, transparent);
 }
@@ -163,7 +163,7 @@
   background-color: color-mix(in oklch, var(--chip-tone) 28%, var(--card));
 }
 
-:where(:root:not([data-palette]), [data-palette="openmonetis-light"])
+:where(:root:not([data-palette]), [data-palette="conti-light"])
   [data-slot="sheet-content"]:not(.dark) {
   background-color: var(--popover);
   -webkit-backdrop-filter: none;
@@ -241,7 +241,7 @@
 
 /*
  * Dark mode uses a nocturnal blue atmosphere instead of a warm brand wash (warm hues turn muddy
- * brown at low luminance). Every dark palette derives its tint from `--info`, while OpenMonetis
+ * brown at low luminance). Every dark palette derives its tint from `--info`, while Conti
  * dark uses its deeper `--palette-blue` so the midnight blue stays rich with clean contrast.
  */
 .dark .dashboard-atmosphere {
@@ -267,7 +267,7 @@
     );
 }
 
-.dark:is(:not([data-palette]), [data-palette="openmonetis-dark"]) .dashboard-atmosphere {
+.dark:is(:not([data-palette]), [data-palette="conti-dark"]) .dashboard-atmosphere {
   --atmosphere-tint: var(--palette-blue);
   --atmosphere-glow: 16%;
   --atmosphere-top: 22%;

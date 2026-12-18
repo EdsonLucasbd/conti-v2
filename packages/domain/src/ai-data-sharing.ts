@@ -55,7 +55,7 @@ const partialAliasPattern = /\bC(?:a(?:t(?:e(?:g(?:o(?:r(?:i(?:a(?: \d{0,4})?)?)
 
 /**
  * Replaces category names with stable placeholders ("Categoria 1") when names may not leave
- * OpenMonetis, and puts the real names back into the text the provider writes.
+ * Conti, and puts the real names back into the text the provider writes.
  */
 export function createCategoryAliases(revealNames: boolean) {
   const aliasByKey = new Map<string, string>();

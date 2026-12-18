@@ -1,5 +1,5 @@
-import { attachments, db, noteAttachments, noteItems, notes } from "@openmonetis/db";
-import { noteItemsMaximumCount } from "@openmonetis/domain/notes";
+import { attachments, db, noteAttachments, noteItems, notes } from "@conti/db";
+import { noteItemsMaximumCount } from "@conti/domain/notes";
 import {
   and,
   asc,

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import test from "node:test";
-import { deviceTokenMaximumActiveCount } from "@openmonetis/domain/device-tokens";
+import { deviceTokenMaximumActiveCount } from "@conti/domain/device-tokens";
 import { createDeviceTokensService, type DeviceTokenRepository } from "./device-tokens.service";
 
 const now = new Date("2026-08-10T12:00:00.000Z");

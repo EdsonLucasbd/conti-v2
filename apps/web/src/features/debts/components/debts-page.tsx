@@ -1,4 +1,4 @@
-import type { DebtOutput } from "@openmonetis/validators/debts";
+import type { DebtOutput } from "@conti/validators/debts";
 import { useQuery } from "@tanstack/react-query";
 import { CircleDollarSign, Percent, Plus, ReceiptText, RefreshCw, Wallet } from "lucide-react";
 import { useState } from "react";

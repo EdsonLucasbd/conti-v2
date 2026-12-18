@@ -1,9 +1,9 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import { createFileRoute } from "@tanstack/react-router";
 import { BudgetsPage } from "@/features/budgets/components/budgets-page";
 
 export const Route = createFileRoute("/budgets")({
-  head: () => ({ meta: [{ title: "Orçamentos · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Orçamentos · Conti" }] }),
   component: BudgetsRoute,
   validateSearch: validateBudgetsSearch,
 });

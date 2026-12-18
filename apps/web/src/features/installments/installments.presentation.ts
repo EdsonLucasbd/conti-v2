@@ -2,7 +2,7 @@ import {
   dateOnlyToSafeInstant,
   formatDateInBrazil,
   periodToSafeInstant,
-} from "@openmonetis/shared/date-time";
+} from "@conti/shared/date-time";
 
 export type InstallmentsSearch = {
   /** Card filter applied to the list only; `all` keeps every payment method. */

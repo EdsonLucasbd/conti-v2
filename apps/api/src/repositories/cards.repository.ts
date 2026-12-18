@@ -7,7 +7,7 @@ import {
   invoices,
   recurringTransactionRules,
   transactions,
-} from "@openmonetis/db";
+} from "@conti/db";
 import { and, asc, desc, eq, inArray, isNotNull, lte, or, sql } from "drizzle-orm";
 import type { CardsRepository } from "../services/cards.service";
 

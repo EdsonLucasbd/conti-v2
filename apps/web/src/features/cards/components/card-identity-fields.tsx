@@ -1,4 +1,4 @@
-import { CreateCardInputSchema } from "@openmonetis/validators/cards";
+import { CreateCardInputSchema } from "@conti/validators/cards";
 import { FieldError } from "@/components/forms/field-error";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";
 import { MobileSelectContent as SelectContent } from "@/components/forms/mobile-select-content";

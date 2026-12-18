@@ -8,14 +8,14 @@ import {
   recurringTransactionSplits,
   transactionSplits,
   transactions,
-} from "@openmonetis/db";
-import { resolveCardClosingRule } from "@openmonetis/domain/cards";
-import { invoicePaymentCategoryName } from "@openmonetis/domain/categories";
+} from "@conti/db";
+import { resolveCardClosingRule } from "@conti/domain/cards";
+import { invoicePaymentCategoryName } from "@conti/domain/categories";
 import {
   uncategorizedExpenseKey,
   uncategorizedIncomeKey,
-} from "@openmonetis/domain/financial-distribution";
-import { getPeriodEndDateString } from "@openmonetis/shared/date-time";
+} from "@conti/domain/financial-distribution";
+import { getPeriodEndDateString } from "@conti/shared/date-time";
 import { and, asc, eq, gte, inArray, isNull, lte, ne, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { FinancialDistributionRepository } from "../services/financial-distribution.service";

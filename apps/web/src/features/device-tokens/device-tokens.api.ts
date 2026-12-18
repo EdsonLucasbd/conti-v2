@@ -2,7 +2,7 @@ import type {
   CreateDeviceTokenInput,
   CreatedDeviceTokenOutput,
   DeviceTokenOutput,
-} from "@openmonetis/validators/device-tokens";
+} from "@conti/validators/device-tokens";
 import { requestApi } from "@/lib/api-client";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {

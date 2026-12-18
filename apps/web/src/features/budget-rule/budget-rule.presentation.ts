@@ -2,8 +2,8 @@ import type {
   BudgetBucket,
   BudgetRuleBucketStatus,
   BudgetRuleTargets,
-} from "@openmonetis/domain/budget-rule";
-import { formatDateInBrazil, periodToSafeInstant } from "@openmonetis/shared/date-time";
+} from "@conti/domain/budget-rule";
+import { formatDateInBrazil, periodToSafeInstant } from "@conti/shared/date-time";
 import { ApiClientError } from "../../lib/api-client";
 
 export type BudgetBucketMetadata = {

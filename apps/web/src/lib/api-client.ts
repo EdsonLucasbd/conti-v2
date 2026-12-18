@@ -1,4 +1,4 @@
-import type { ApiFailure, ApiSuccess } from "@openmonetis/shared/api";
+import type { ApiFailure, ApiSuccess } from "@conti/shared/api";
 
 export const apiUrl = "/api-proxy";
 

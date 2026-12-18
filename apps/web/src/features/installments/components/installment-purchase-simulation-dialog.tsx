@@ -1,9 +1,9 @@
-import { maximumInstallmentCount, minimumInstallmentCount } from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+import { maximumInstallmentCount, minimumInstallmentCount } from "@conti/domain/transactions";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import {
   type InstallmentPurchaseSimulationOutput,
   SimulateInstallmentPurchaseInputSchema,
-} from "@openmonetis/validators/installments";
+} from "@conti/validators/installments";
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { ShoppingBag } from "lucide-react";

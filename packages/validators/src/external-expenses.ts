@@ -1,10 +1,10 @@
-import { z } from "@hono/zod-openapi";
-import { cardBrands } from "@openmonetis/domain/cards";
+import { cardBrands } from "@conti/domain/cards";
 import {
   externalExpenseSourceKinds,
   externalExpenseStatuses,
-} from "@openmonetis/domain/external-expenses";
-import { paymentMethods, transactionConditions } from "@openmonetis/domain/transactions";
+} from "@conti/domain/external-expenses";
+import { paymentMethods, transactionConditions } from "@conti/domain/transactions";
+import { z } from "@hono/zod-openapi";
 import { TransactionInputSchema, TransactionOutputSchema } from "./transactions";
 
 export const ExternalExpenseParamsSchema = z.object({

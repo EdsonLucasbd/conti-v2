@@ -1,5 +1,5 @@
-import type { ImportRowType } from "@openmonetis/domain/transactions";
-import type { AccountOutput } from "@openmonetis/validators/accounts";
+import type { ImportRowType } from "@conti/domain/transactions";
+import type { AccountOutput } from "@conti/validators/accounts";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";

@@ -1,9 +1,9 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   UpdateUserPreferencesInputSchema,
   UserPreferencesOutputSchema,
-} from "@openmonetis/validators/preferences";
+} from "@conti/validators/preferences";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { PreferencesService } from "../services/preferences.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as errorSchema, validationHook } from "../utils/openapi";

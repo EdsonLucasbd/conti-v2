@@ -1,4 +1,4 @@
-import type { ReplaceCategoryInput } from "@openmonetis/validators/categories";
+import type { ReplaceCategoryInput } from "@conti/validators/categories";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { refreshFinancialQueries } from "@/lib/financial-query-invalidation";
 import { createCategory, deleteCategory, replaceCategory } from "./categories.api";

@@ -1,4 +1,4 @@
-import { formatDateInBrazil, periodToSafeInstant } from "@openmonetis/shared/date-time";
+import { formatDateInBrazil, periodToSafeInstant } from "@conti/shared/date-time";
 
 type ChartPeriodTickProps = {
   x?: number | string;

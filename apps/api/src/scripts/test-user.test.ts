@@ -3,10 +3,10 @@ import { test } from "node:test";
 import { assertLocalDevelopment, getTestUserStartPeriod, isLocalDatabaseUrl } from "./test-user";
 
 test("the test user is only created against a database on this machine", () => {
-  assert.equal(isLocalDatabaseUrl("postgres://user:pass@localhost:7000/openmonetis"), true);
-  assert.equal(isLocalDatabaseUrl("postgres://user:pass@127.0.0.1:7000/openmonetis"), true);
-  assert.equal(isLocalDatabaseUrl("postgres://user:pass@db:5432/openmonetis"), false);
-  assert.equal(isLocalDatabaseUrl("postgres://user:pass@db.example.com/openmonetis"), false);
+  assert.equal(isLocalDatabaseUrl("postgres://user:pass@localhost:7000/conti"), true);
+  assert.equal(isLocalDatabaseUrl("postgres://user:pass@127.0.0.1:7000/conti"), true);
+  assert.equal(isLocalDatabaseUrl("postgres://user:pass@db:5432/conti"), false);
+  assert.equal(isLocalDatabaseUrl("postgres://user:pass@db.example.com/conti"), false);
   assert.equal(isLocalDatabaseUrl(undefined), false);
   assert.equal(isLocalDatabaseUrl("not a url"), false);
 });
@@ -17,12 +17,12 @@ test("the test user is never created in production or in an external database", 
   assert.throws(() =>
     assertLocalDevelopment({
       NODE_ENV: "production",
-      DATABASE_URL: "postgres://user:pass@localhost:7000/openmonetis",
+      DATABASE_URL: "postgres://user:pass@localhost:7000/conti",
     }),
   );
   assert.throws(() =>
     assertLocalDevelopment({
-      EXTERNAL_DATABASE_URL: "postgres://user:pass@db.example.com:5432/openmonetis",
+      EXTERNAL_DATABASE_URL: "postgres://user:pass@db.example.com:5432/conti",
     }),
   );
 });

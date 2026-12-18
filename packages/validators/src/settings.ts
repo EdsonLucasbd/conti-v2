@@ -1,7 +1,7 @@
+import { settingsConfirmation } from "@conti/domain/settings";
 import { z } from "@hono/zod-openapi";
-import { settingsConfirmation } from "@openmonetis/domain/settings";
 
-export { settingsConfirmation } from "@openmonetis/domain/settings";
+export { settingsConfirmation } from "@conti/domain/settings";
 
 export const ResetSettingsInputSchema = z
   .object({ confirmation: z.literal(settingsConfirmation.reset) })

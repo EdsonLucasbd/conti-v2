@@ -1,6 +1,6 @@
-import { type AiDiagnosisVoice, defaultAiDiagnosisVoice } from "@openmonetis/domain/ai-diagnoses";
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
-import type { AiDiagnosisSummaryOutput } from "@openmonetis/validators/ai-diagnoses";
+import { type AiDiagnosisVoice, defaultAiDiagnosisVoice } from "@conti/domain/ai-diagnoses";
+import type { AiProvider } from "@conti/domain/ai-providers";
+import type { AiDiagnosisSummaryOutput } from "@conti/validators/ai-diagnoses";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Gauge, History, MessagesSquare, Plug, RefreshCw, Sparkles, Trash2 } from "lucide-react";
@@ -447,8 +447,7 @@ function ConnectProviderCard({ enabled }: { enabled: boolean }) {
           <>
             <p className="font-medium">IA não habilitada</p>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Esta instalação ainda não ativou o serviço de IA. Fale com quem administra o
-              OpenMonetis.
+              Esta instalação ainda não ativou o serviço de IA. Fale com quem administra o Conti.
             </p>
           </>
         )}

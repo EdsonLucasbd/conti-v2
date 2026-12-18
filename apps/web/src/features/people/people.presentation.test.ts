@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { PersonFinancialSummaryOutput } from "@openmonetis/validators/people";
+import type { PersonFinancialSummaryOutput } from "@conti/validators/people";
 import {
   buildPersonHistoryChartData,
   isTopPersonHistorySegment,

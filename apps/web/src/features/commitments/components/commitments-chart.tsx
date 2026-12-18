@@ -1,4 +1,4 @@
-import type { CommitmentsOutput } from "@openmonetis/validators/commitments";
+import type { CommitmentsOutput } from "@conti/validators/commitments";
 import { ChartNoAxesCombined } from "lucide-react";
 import { Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts";
 import { ChartLegendMarker } from "@/components/chart-legend-marker";

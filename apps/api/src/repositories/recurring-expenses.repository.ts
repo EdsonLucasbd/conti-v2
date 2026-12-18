@@ -5,7 +5,7 @@ import {
   recurringTransactionRules,
   recurringTransactionSeries,
   recurringTransactionSplits,
-} from "@openmonetis/db";
+} from "@conti/db";
 import { and, eq, getTableColumns, inArray, sql } from "drizzle-orm";
 import type { RecurringExpensesRepository } from "../services/recurring-expenses.service";
 import {

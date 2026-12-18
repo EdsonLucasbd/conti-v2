@@ -2,7 +2,7 @@ import {
   CreateNoteInputSchema,
   noteContentMaximumLength,
   noteTitleMaximumLength,
-} from "@openmonetis/validators/notes";
+} from "@conti/validators/notes";
 import { FieldError } from "@/components/forms/field-error";
 import { MobileFormState } from "@/components/forms/mobile-form-state";
 import { Input } from "@/components/ui/input";

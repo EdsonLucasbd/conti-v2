@@ -1,4 +1,4 @@
-import type { CalendarDayOutput, CalendarOutput } from "@openmonetis/validators/calendar";
+import type { CalendarDayOutput, CalendarOutput } from "@conti/validators/calendar";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarCheck, CalendarDays, CircleAlert, RefreshCw, Wallet } from "lucide-react";
 import { useState } from "react";

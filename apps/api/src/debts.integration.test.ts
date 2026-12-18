@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { invoicePaymentCategoryName } from "@openmonetis/domain/categories";
-import type { DashboardBillsOutput } from "@openmonetis/validators/bills";
-import type { BudgetOverviewOutput } from "@openmonetis/validators/budgets";
-import type { CalendarOutput } from "@openmonetis/validators/calendar";
-import type { CommitmentsOutput } from "@openmonetis/validators/commitments";
-import type { DashboardSnapshotOutput } from "@openmonetis/validators/dashboard";
-import type { DebtOutput, DebtsOutput } from "@openmonetis/validators/debts";
-import type { FinancialDistributionOutput } from "@openmonetis/validators/financial-distribution";
-import type { PaginatedTransactionsOutput } from "@openmonetis/validators/transactions";
+import { invoicePaymentCategoryName } from "@conti/domain/categories";
+import type { DashboardBillsOutput } from "@conti/validators/bills";
+import type { BudgetOverviewOutput } from "@conti/validators/budgets";
+import type { CalendarOutput } from "@conti/validators/calendar";
+import type { CommitmentsOutput } from "@conti/validators/commitments";
+import type { DashboardSnapshotOutput } from "@conti/validators/dashboard";
+import type { DebtOutput, DebtsOutput } from "@conti/validators/debts";
+import type { FinancialDistributionOutput } from "@conti/validators/financial-distribution";
+import type { PaginatedTransactionsOutput } from "@conti/validators/transactions";
 import { createTestApiClient, type TestIdentity } from "./test-support/api-client";
 import { withIntegrationDatabase } from "./test-support/integration-database";
 

@@ -2,11 +2,8 @@ import type {
   AccountOutput,
   CreateAccountInput,
   ReplaceAccountInput,
-} from "@openmonetis/validators/accounts";
-import {
-  CreateAccountInputSchema,
-  ReplaceAccountInputSchema,
-} from "@openmonetis/validators/accounts";
+} from "@conti/validators/accounts";
+import { CreateAccountInputSchema, ReplaceAccountInputSchema } from "@conti/validators/accounts";
 import { useForm } from "@tanstack/react-form";
 import { useId, useState } from "react";
 import { toast } from "sonner";

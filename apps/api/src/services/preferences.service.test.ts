@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createDefaultUserPreferences } from "@openmonetis/domain/preferences";
+import { createDefaultUserPreferences } from "@conti/domain/preferences";
 import { createPreferencesRoute } from "../routes/preferences";
 import { createPreferencesService, type PreferencesRepository } from "./preferences.service";
 
@@ -99,17 +99,17 @@ test("folded dashboard quick actions stay folded across preference updates", asy
   assert.equal(updated.dashboardQuickActionsExpanded, false);
 });
 
-test("a palette unknown in its mode falls back to the OpenMonetis palette", async () => {
+test("a palette unknown in its mode falls back to the Conti palette", async () => {
   const { service } = setup();
   const saved = await service.update(
     { lightPalette: "nord" as never, darkPalette: "gruvbox" },
     "user-a",
   );
-  assert.equal(saved.lightPalette, "openmonetis");
+  assert.equal(saved.lightPalette, "conti");
   assert.equal(saved.darkPalette, "gruvbox");
 });
 
-test("a stored palette that no longer exists reads back as the OpenMonetis palette", async () => {
+test("a stored palette that no longer exists reads back as the Conti palette", async () => {
   const service = createPreferencesService({
     findByUserId: async () => ({
       ...createDefaultUserPreferences(),
@@ -122,8 +122,8 @@ test("a stored palette that no longer exists reads back as the OpenMonetis palet
     deleteForUser: async () => {},
   });
   const preferences = await service.get("user-a");
-  assert.equal(preferences.lightPalette, "openmonetis");
-  assert.equal(preferences.darkPalette, "openmonetis");
+  assert.equal(preferences.lightPalette, "conti");
+  assert.equal(preferences.darkPalette, "conti");
 });
 
 test("the palette contract rejects a palette that has no version for the mode", async () => {

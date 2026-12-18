@@ -2,12 +2,12 @@ import {
   type InstallmentAnticipationDiscountMode,
   installmentAnticipationDiscountModes,
   resolveInstallmentAnticipationOffer,
-} from "@openmonetis/domain/installments";
+} from "@conti/domain/installments";
 import {
   CreateInstallmentAnticipationInputSchema,
   type InstallmentGroupOutput,
   type InstallmentOutput,
-} from "@openmonetis/validators/installments";
+} from "@conti/validators/installments";
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarArrowDown, CalendarDays, Sparkles } from "lucide-react";

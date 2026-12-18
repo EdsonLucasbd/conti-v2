@@ -159,7 +159,7 @@ test("mobile pairing routes handle create, status polling, single-use exchange a
 
   const exchangeResponse = await testApp.request("/api/auth/mobile/pair/exchange", {
     method: "POST",
-    headers: { "content-type": "application/json", "user-agent": "OpenMonetisAndroid/0.1.0" },
+    headers: { "content-type": "application/json", "user-agent": "ContiAndroid/0.1.0" },
     body: JSON.stringify({ code: created.code }),
   });
   assert.equal(exchangeResponse.status, 200);

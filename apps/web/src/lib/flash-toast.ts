@@ -1,4 +1,4 @@
-const flashToastStorageKey = "openmonetis:flash-toast";
+const flashToastStorageKey = "conti:flash-toast";
 
 /** Keeps a success message across a full page reload, such as after resetting account data. */
 export function queueFlashToast(message: string) {

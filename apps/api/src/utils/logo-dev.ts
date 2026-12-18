@@ -1,5 +1,5 @@
-import { maximumLogoSearchResults, normalizeLogoDomain } from "@openmonetis/domain/establishments";
-import type { EstablishmentLogoSearchResult } from "@openmonetis/validators/establishments";
+import { maximumLogoSearchResults, normalizeLogoDomain } from "@conti/domain/establishments";
+import type { EstablishmentLogoSearchResult } from "@conti/validators/establishments";
 import type { EstablishmentLogosGateway } from "../services/establishments.service";
 
 type LogoDevSearchItem = { name?: unknown; domain?: unknown };

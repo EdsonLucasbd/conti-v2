@@ -14,7 +14,7 @@ import { useInstallPrompt } from "@/hooks/useInstallPrompt";
 const iosSteps = [
   { icon: Share, text: "Toque em Compartilhar, na barra do navegador." },
   { icon: SquarePlus, text: "Escolha Adicionar à Tela de Início." },
-  { icon: Download, text: "Confirme em Adicionar. O OpenMonetis abre em tela cheia, como um app." },
+  { icon: Download, text: "Confirme em Adicionar. O Conti abre em tela cheia, como um app." },
 ];
 
 /** Menu entry that installs the app, or explains how on iPhone, until it is installed. */

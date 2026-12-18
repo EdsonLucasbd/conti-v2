@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "openmonetis:closed-month-sheen";
+const STORAGE_KEY = "conti:closed-month-sheen";
 
 /**
  * The month-result card shines once for each month that closed in the black, the first time this

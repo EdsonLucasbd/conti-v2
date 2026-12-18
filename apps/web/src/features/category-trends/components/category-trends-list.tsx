@@ -1,4 +1,4 @@
-import type { CategoryTrendsOutput } from "@openmonetis/validators/category-trends";
+import type { CategoryTrendsOutput } from "@conti/validators/category-trends";
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Minus } from "lucide-react";
 import { type ComponentProps, useState } from "react";

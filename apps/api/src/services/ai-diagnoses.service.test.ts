@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { AiDataScope } from "@openmonetis/domain/ai-data-sharing";
+import type { AiDataScope } from "@conti/domain/ai-data-sharing";
 import type {
   DashboardAttentionOutput,
   DashboardSnapshotOutput,
-} from "@openmonetis/validators/dashboard";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/validators/dashboard";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { ApiError } from "../utils/errors";
 import { createAiContextService } from "./ai-context.service";
 import {
@@ -258,7 +258,7 @@ test("a diagnosis stores the calculated health and completes with sanitized mode
     [["createCategoryBudget", categoryId]],
   );
   assert.equal(records.length, 1);
-  // By default category names stay in OpenMonetis and no transaction leaves it.
+  // By default category names stay in Conti and no transaction leaves it.
   assert.doesNotMatch(sentPrompt, /Moradia/);
   assert.match(sentPrompt, /Categoria 1/);
   assert.doesNotMatch(sentPrompt, /Aluguel do apartamento|Pessoa Privada/);

@@ -1,4 +1,4 @@
-import type { DashboardPeopleExpensesOutput } from "@openmonetis/validators/dashboard";
+import type { DashboardPeopleExpensesOutput } from "@conti/validators/dashboard";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, RefreshCw, Users } from "lucide-react";

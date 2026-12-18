@@ -1,5 +1,5 @@
-import type { BudgetOverviewOutput } from "@openmonetis/validators/budgets";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import type { BudgetOverviewOutput } from "@conti/validators/budgets";
+import type { CategoryOutput } from "@conti/validators/categories";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { MobileFormContent as DialogContent } from "@/components/forms/mobile-form-content";

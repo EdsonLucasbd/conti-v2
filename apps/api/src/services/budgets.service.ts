@@ -17,8 +17,8 @@ import {
   planBudgetRuleStop,
   type ResolvedBudgetLimit,
   resolveBudgetLimits,
-} from "@openmonetis/domain/budgets";
-import { getPeriodEndDate } from "@openmonetis/domain/transactions";
+} from "@conti/domain/budgets";
+import { getPeriodEndDate } from "@conti/domain/transactions";
 import type {
   BudgetOutput,
   CopyPreviousBudgetsInput,
@@ -28,7 +28,7 @@ import type {
   StoppedBudgetRuleOutput,
   UpdateBudgetInput,
   UpdateBudgetRuleInput,
-} from "@openmonetis/validators/budgets";
+} from "@conti/validators/budgets";
 import { badRequest, notFound } from "../utils/errors";
 
 type BudgetRecord = {

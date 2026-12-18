@@ -1,4 +1,4 @@
-import type { DebtOutput } from "@openmonetis/validators/debts";
+import type { DebtOutput } from "@conti/validators/debts";
 import { Handshake, History, Pencil, ReceiptText, RefreshCcw, Trash2, Wallet } from "lucide-react";
 import { useState } from "react";
 import { CardActionsMenu } from "@/components/card-actions-menu";

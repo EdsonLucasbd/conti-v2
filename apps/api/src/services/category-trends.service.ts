@@ -1,15 +1,15 @@
-import { expandCategoryIds } from "@openmonetis/domain/categories";
+import { expandCategoryIds } from "@conti/domain/categories";
 import {
   type CategoryTrendActualEntry,
   type CategoryTrendCategory,
   type CategoryTrendRecurringRule,
   calculateCategoryTrends,
-} from "@openmonetis/domain/category-trends";
-import { addMonthsToPeriod, getPeriodEndDate } from "@openmonetis/domain/transactions";
+} from "@conti/domain/category-trends";
+import { addMonthsToPeriod, getPeriodEndDate } from "@conti/domain/transactions";
 import type {
   CategoryTrendsOutput,
   ListCategoryTrendsQuery,
-} from "@openmonetis/validators/category-trends";
+} from "@conti/validators/category-trends";
 
 export type CategoryTrendsRepository = {
   listCategoriesForUser(userId: string): Promise<CategoryTrendCategory[]>;

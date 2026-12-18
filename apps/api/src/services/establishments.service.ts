@@ -3,11 +3,11 @@ import {
   maximumLogoSearchResults,
   normalizeLogoDomain,
   parseLogoDomainQuery,
-} from "@openmonetis/domain/establishments";
+} from "@conti/domain/establishments";
 import type {
   EstablishmentLogoSearchResult,
   SetEstablishmentLogoInput,
-} from "@openmonetis/validators/establishments";
+} from "@conti/validators/establishments";
 import { serviceUnavailable } from "../utils/errors";
 
 export type EstablishmentsRepository = {

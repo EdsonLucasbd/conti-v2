@@ -1,4 +1,4 @@
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import type { CategoryOutput } from "@conti/validators/categories";
 import { ChevronDown, CircleDashed, Plus } from "lucide-react";
 import { useState } from "react";
 import {

@@ -3,7 +3,7 @@ import {
   type AiProviderLoginMethod,
   type AiProviderLoginStatus,
   aiProviders,
-} from "@openmonetis/domain/ai-providers";
+} from "@conti/domain/ai-providers";
 import type {
   AiProviderLoginOutput,
   AiProviderModel,
@@ -12,7 +12,7 @@ import type {
   StartAiProviderLoginInput,
   SubmitAiProviderLoginCodeInput,
   UpdateAiProviderInput,
-} from "@openmonetis/validators/ai-providers";
+} from "@conti/validators/ai-providers";
 import { badRequest, conflict, notFound, serviceUnavailable } from "../utils/errors";
 
 export type AiProviderLogin = {

@@ -1,7 +1,7 @@
 import {
   BulkRenameTransactionsInputSchema,
   type TransactionOutput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import { useForm } from "@tanstack/react-form";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { useId, useState } from "react";

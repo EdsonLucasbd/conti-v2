@@ -337,6 +337,13 @@
       "when": 1797433436119,
       "tag": "0047_dashboard_quick_actions",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1797607207724,
+      "tag": "0048_outstanding_madame_masque",
+      "breakpoints": true
     }
   ]
 }

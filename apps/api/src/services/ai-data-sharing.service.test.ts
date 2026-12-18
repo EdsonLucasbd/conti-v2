@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { AiDataScope } from "@openmonetis/domain/ai-data-sharing";
+import type { AiDataScope } from "@conti/domain/ai-data-sharing";
 import {
   type AiDataPreviewReader,
   type AiDataRetentionGroup,

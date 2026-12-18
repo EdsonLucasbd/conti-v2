@@ -2,7 +2,7 @@ import {
   dateOnlyToSafeInstant,
   differenceInCalendarDaysFromTodayInBrazil,
   formatDateToPartsInBrazil,
-} from "@openmonetis/shared/date-time";
+} from "@conti/shared/date-time";
 
 export function formatDueDateLabel(value: string, now?: Date) {
   const days = differenceInCalendarDaysFromTodayInBrazil(value, now);

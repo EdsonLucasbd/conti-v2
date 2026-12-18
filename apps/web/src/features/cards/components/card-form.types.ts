@@ -1,5 +1,5 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CardOutput, CreateCardInput, ReplaceCardInput } from "@openmonetis/validators/cards";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CardOutput, CreateCardInput, ReplaceCardInput } from "@conti/validators/cards";
 
 export type CardFormProps = {
   accounts: AccountOutput[];

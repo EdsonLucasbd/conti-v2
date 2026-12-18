@@ -1,10 +1,10 @@
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
+import type { CategoryOutput } from "@conti/validators/categories";
 import {
   CreateDebtInputSchema,
   type DebtOutput,
   UpdateDebtInputSchema,
-} from "@openmonetis/validators/debts";
+} from "@conti/validators/debts";
 import { useForm } from "@tanstack/react-form";
 import { useId, useState } from "react";
 import { toast } from "sonner";
@@ -228,7 +228,7 @@ export function DebtDialog({
                 {(field) => (
                   <fieldset className="grid gap-2">
                     <legend className="mb-2 font-medium text-sm">
-                      O gasto já está registrado no OpenMonetis?
+                      O gasto já está registrado no Conti?
                     </legend>
                     <RadioGroup
                       className="grid gap-2"

@@ -1,6 +1,6 @@
 # Contrato de compatibilidade do Companion
 
-Este documento descreve o protocolo usado pelo OpenMonetis Companion Android. O protocolo base tem
+Este documento descreve o protocolo usado pelo Conti Companion Android. O protocolo base tem
 como referência histórica o Companion `1.0.4`; a compatibilidade de timestamps também contempla o
 formato legado enviado até `1.5.2` e o formato explícito `timestampFormatVersion: 2` dos clientes
 corrigidos. Essas referências não constituem uma matriz de versões suportadas do aplicativo.
@@ -18,7 +18,7 @@ Somente estas rotas pertencem à integração:
 - `POST /api/inbox/batch`.
 
 Outras rotas sob `/api/auth/*` pertencem ao Better Auth. O cliente web não consome as rotas do
-Companion; em produção, a URL configurada no Android é a origem HTTPS pública do OpenMonetis, cujo
+Companion; em produção, a URL configurada no Android é a origem HTTPS pública do Conti, cujo
 servidor web encaminha `/api/*` para a API privada.
 
 ## Autenticação
@@ -52,10 +52,10 @@ listagem `GET /device-tokens` informa `expiresSoon` quando faltam até 30 dias p
 Após criar uma credencial, o cliente web gera localmente um QR Code com o payload versionado:
 
 ```text
-openmonetis://companion/token?v=1&token=opm_<credencial>
+conti://companion/token?v=1&token=opm_<credencial>
 ```
 
-O Companion aceita somente o scheme `openmonetis`, host `companion`, path `/token`, versão `1` e um
+O Companion aceita somente o scheme `conti`, host `companion`, path `/token`, versão `1` e um
 token no formato oficial. Parâmetros adicionais, versões desconhecidas e tokens malformados são
 rejeitados. O token puro continua aceito como fallback para entrada manual.
 
@@ -70,7 +70,7 @@ abrir o URI em outro aplicativo.
 ```json
 {
   "status": "ok",
-  "name": "OpenMonetis",
+  "name": "Conti",
   "version": "0.1.0",
   "timestamp": "2026-08-10T12:00:00.000Z"
 }
@@ -160,7 +160,7 @@ internos do PostgreSQL ou stack traces não fazem parte do contrato público.
 
 ## Erros e limites
 
-Erros das rotas de inbox usam `{ "error": "mensagem" }`, sem o envelope padrão do OpenMonetis:
+Erros das rotas de inbox usam `{ "error": "mensagem" }`, sem o envelope padrão do Conti:
 
 - `400`: payload inválido;
 - `409`: conflito de idempotência;
@@ -174,7 +174,7 @@ vinte lotes por minuto por token, além do limite global da instalação. Respos
 
 ## Política de evolução
 
-As demais rotas de domínio do OpenMonetis mantêm `{ data, error: null }` ou
+As demais rotas de domínio do Conti mantêm `{ data, error: null }` ou
 `{ error: true, message, code? }`; Better Auth mantém seu próprio protocolo.
 
 Qualquer alteração incompatível nas rotas acima exige uma destas opções:

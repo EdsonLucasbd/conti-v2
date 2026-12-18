@@ -1,5 +1,5 @@
-import type { InboxItemSummaryOutput } from "@openmonetis/validators/inbox";
-import type { PersonOutput } from "@openmonetis/validators/people";
+import type { InboxItemSummaryOutput } from "@conti/validators/inbox";
+import type { PersonOutput } from "@conti/validators/people";
 
 import { useQuery } from "@tanstack/react-query";
 

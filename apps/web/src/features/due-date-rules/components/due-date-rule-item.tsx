@@ -1,5 +1,5 @@
-import type { DueDateRule } from "@openmonetis/domain/due-date-rules";
-import { type DueDateRuleOptions, DueDateRuleSchema } from "@openmonetis/validators/due-date-rules";
+import type { DueDateRule } from "@conti/domain/due-date-rules";
+import { type DueDateRuleOptions, DueDateRuleSchema } from "@conti/validators/due-date-rules";
 import { Trash2 } from "lucide-react";
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";

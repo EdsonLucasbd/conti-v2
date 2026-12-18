@@ -1,4 +1,4 @@
-import type { ListNotesQuery } from "@openmonetis/validators/notes";
+import type { ListNotesQuery } from "@conti/validators/notes";
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { getNote, getNotes } from "./notes.api";
 

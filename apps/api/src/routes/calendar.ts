@@ -1,6 +1,6 @@
+import { ok } from "@conti/shared/api";
+import { CalendarOutputSchema, CalendarQuerySchema } from "@conti/validators/calendar";
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
-import { CalendarOutputSchema, CalendarQuerySchema } from "@openmonetis/validators/calendar";
 import type { CalendarService } from "../services/calendar.service";
 import type { ApiVariables } from "../types/context";
 import { errorResponse as error, validationHook } from "../utils/openapi";

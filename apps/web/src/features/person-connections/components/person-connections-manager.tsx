@@ -1,4 +1,4 @@
-import type { PersonConnectionOutput } from "@openmonetis/validators/person-connections";
+import type { PersonConnectionOutput } from "@conti/validators/person-connections";
 import { useQuery } from "@tanstack/react-query";
 import { Link2, Loader2, RefreshCw, Unlink } from "lucide-react";
 import { useState } from "react";

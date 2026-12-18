@@ -11,7 +11,7 @@ test("inbox reconciliation migration resolves processed captures and keeps one c
   skip: process.env.MIGRATIONS_INTEGRATION_TEST !== "1",
 }, async () => {
   const source = new URL("../../../packages/db/drizzle", import.meta.url).pathname;
-  const temporary = mkdtempSync(join(tmpdir(), "openmonetis-inbox-migration-"));
+  const temporary = mkdtempSync(join(tmpdir(), "conti-inbox-migration-"));
   const journal = JSON.parse(readFileSync(join(source, "meta/_journal.json"), "utf8"));
   const lastBefore = journal.entries.findIndex(
     (entry: { tag: string }) => entry.tag === "0036_inbox_reconciliation",
@@ -26,7 +26,7 @@ test("inbox reconciliation migration resolves processed captures and keeps one c
   try {
     await withIntegrationDatabase(
       async () => {
-        const { db, pool } = await import("@openmonetis/db");
+        const { db, pool } = await import("@conti/db");
         const user = randomUUID();
         const person = randomUUID();
         const account = randomUUID();

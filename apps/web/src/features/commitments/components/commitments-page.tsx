@@ -2,7 +2,7 @@ import {
   type ListCommitmentsQuery,
   ListCommitmentsQuerySchema,
   maxCommitmentMonths,
-} from "@openmonetis/validators/commitments";
+} from "@conti/validators/commitments";
 import { useQuery } from "@tanstack/react-query";
 import { Gauge } from "lucide-react";
 import { ProtectedRoute } from "@/components/auth/protected-route";

@@ -1,5 +1,5 @@
+import { aiDataRetentionDaysOptions, aiDataScopes } from "@conti/domain/ai-data-sharing";
 import { z } from "@hono/zod-openapi";
-import { aiDataRetentionDaysOptions, aiDataScopes } from "@openmonetis/domain/ai-data-sharing";
 
 export const AiDataScopeSchema = z.enum(aiDataScopes);
 

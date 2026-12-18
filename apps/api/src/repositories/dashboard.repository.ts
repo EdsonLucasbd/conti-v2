@@ -13,10 +13,10 @@ import {
   recurringTransactionSplits,
   transactionSplits,
   transactions,
-} from "@openmonetis/db";
-import { resolveCardClosingRule } from "@openmonetis/domain/cards";
-import { getPeriodEndDate } from "@openmonetis/domain/transactions";
-import { getPeriodEndDateString } from "@openmonetis/shared/date-time";
+} from "@conti/db";
+import { resolveCardClosingRule } from "@conti/domain/cards";
+import { getPeriodEndDate } from "@conti/domain/transactions";
+import { getPeriodEndDateString } from "@conti/shared/date-time";
 import { and, eq, gte, lte, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { DashboardRepository } from "../services/dashboard.service";

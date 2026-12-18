@@ -1,4 +1,4 @@
-import { getPreviousBudgetPeriod } from "@openmonetis/domain/budgets";
+import { getPreviousBudgetPeriod } from "@conti/domain/budgets";
 import { useQuery } from "@tanstack/react-query";
 import { Repeat } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";

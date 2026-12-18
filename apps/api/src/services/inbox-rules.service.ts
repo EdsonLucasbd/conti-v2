@@ -1,4 +1,4 @@
-import type { InboxItemStatus } from "@openmonetis/domain/inbox";
+import type { InboxItemStatus } from "@conti/domain/inbox";
 import {
   createInboxRuleDraft,
   type InboxRuleCandidate,
@@ -7,13 +7,13 @@ import {
   type InboxRuleMatchItem,
   type InboxRuleMatchMode,
   resolveInboxRules,
-} from "@openmonetis/domain/inbox-rules";
+} from "@conti/domain/inbox-rules";
 import type {
   CreateInboxRuleInput,
   InboxRuleOutput,
   ReplaceInboxRuleInput,
   SetInboxRuleActiveInput,
-} from "@openmonetis/validators/inbox-rules";
+} from "@conti/validators/inbox-rules";
 import { badRequest, conflict, notFound } from "../utils/errors";
 
 export type InboxRuleRecord = {

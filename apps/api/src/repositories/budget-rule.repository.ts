@@ -9,17 +9,17 @@ import {
   recurringTransactionSplits,
   transactionSplits,
   transactions,
-} from "@openmonetis/db";
+} from "@conti/db";
 import type {
   BudgetBucket,
   BudgetRuleActualEntry,
   BudgetRulePendingDebtInstallment,
   BudgetRuleRecurringEntry,
   BudgetRuleTargets,
-} from "@openmonetis/domain/budget-rule";
-import { resolveCardClosingRule } from "@openmonetis/domain/cards";
-import { invoicePaymentCategoryName } from "@openmonetis/domain/categories";
-import { getPeriodEndDateString } from "@openmonetis/shared/date-time";
+} from "@conti/domain/budget-rule";
+import { resolveCardClosingRule } from "@conti/domain/cards";
+import { invoicePaymentCategoryName } from "@conti/domain/categories";
+import { getPeriodEndDateString } from "@conti/shared/date-time";
 import { and, asc, eq, gte, isNull, lte, ne, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { BudgetRuleRepository } from "../services/budget-rule.service";

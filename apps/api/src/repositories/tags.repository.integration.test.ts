@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
-import { internalTransferCategoryName } from "@openmonetis/domain/categories";
+import { internalTransferCategoryName } from "@conti/domain/categories";
 import {
   ListTransactionsQuerySchema,
   TransactionInputSchema,
   UpdateRecurringRuleQuerySchema,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 
 // Opt-in: uses the configured development PostgreSQL server, creating and dropping
 // a dedicated database. Existing databases and financial records are untouched.
@@ -24,7 +24,7 @@ test("tags persist across transaction and recurring scopes with database ownersh
   assert.notEqual(process.env.NODE_ENV, "production", "Integration tests require development mode");
   const connectionUrl = new URL(process.env.TEST_DATABASE_URL ?? resolveDatabaseUrl());
   const admin = new Pool({ connectionString: connectionUrl.toString() });
-  const databaseName = `openmonetis_tags_test_${Date.now()}`;
+  const databaseName = `conti_tags_test_${Date.now()}`;
   const originalExternalUrl = process.env.EXTERNAL_DATABASE_URL;
   const originalNodeEnv = process.env.NODE_ENV;
   let applicationPool: { end(): Promise<void> } | undefined;
@@ -33,12 +33,12 @@ test("tags persist across transaction and recurring scopes with database ownersh
     connectionUrl.pathname = `/${databaseName}`;
     process.env.NODE_ENV = "test";
     process.env.EXTERNAL_DATABASE_URL = connectionUrl.toString();
-    const { db, pool } = await import("@openmonetis/db");
+    const { db, pool } = await import("@conti/db");
     applicationPool = pool;
     await migrate(db, {
       migrationsFolder: new URL("../../../../packages/db/drizzle", import.meta.url).pathname,
     });
-    const schema = await import("@openmonetis/db/schema");
+    const schema = await import("@conti/db/schema");
     const transactions = await import("./transactions.repository");
     const tags = await import("./tags.repository");
     const accounts = await import("./accounts.repository");

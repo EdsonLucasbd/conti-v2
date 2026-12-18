@@ -1,5 +1,5 @@
 {
-  "name": "@openmonetis/db",
+  "name": "@conti/db",
   "version": "0.24.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@openmonetis/domain": "workspace:*",
+    "@conti/domain": "workspace:*",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1"

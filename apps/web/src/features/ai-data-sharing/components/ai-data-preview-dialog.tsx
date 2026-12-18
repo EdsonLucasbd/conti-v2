@@ -44,8 +44,8 @@ export function AiDataPreviewDialog({
             <DialogTitle>Dados enviados ao assistente</DialogTitle>
             <DialogDescription className="leading-relaxed">
               Exatamente o que um diagnóstico ou uma conversa de {formatPeriod(period)} envia agora,
-              com as permissões salvas. Além disto, só seguem as instruções do OpenMonetis e, no
-              chat, as mensagens da conversa.
+              com as permissões salvas. Além disto, só seguem as instruções do Conti e, no chat, as
+              mensagens da conversa.
             </DialogDescription>
           </DialogHeader>
           {open ? <AiDataPreviewBody period={period} /> : null}

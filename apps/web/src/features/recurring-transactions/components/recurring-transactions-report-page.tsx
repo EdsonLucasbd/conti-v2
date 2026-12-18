@@ -1,5 +1,5 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
-import type { RecurringTransactionsSearch } from "@openmonetis/validators/recurring-transactions";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
+import type { RecurringTransactionsSearch } from "@conti/validators/recurring-transactions";
 import { useQuery } from "@tanstack/react-query";
 import { Calculator, CalendarClock, CalendarRange, Plus, RefreshCw, SearchX } from "lucide-react";
 import { useState } from "react";

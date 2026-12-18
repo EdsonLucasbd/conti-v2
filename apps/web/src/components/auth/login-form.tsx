@@ -1,4 +1,4 @@
-import { LoginInputSchema } from "@openmonetis/validators/auth";
+import { LoginInputSchema } from "@conti/validators/auth";
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { Fingerprint, LogIn } from "lucide-react";

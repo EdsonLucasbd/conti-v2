@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
-import { ListCategoryTrendsQuerySchema } from "@openmonetis/validators/category-trends";
+import { ListCategoryTrendsQuerySchema } from "@conti/validators/category-trends";
 import {
   ListTransactionsQuerySchema,
   TransactionInputSchema,
   type TransactionOutput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 
 test("recurring income actions preserve history, deadlines and projections", {
   skip: process.env.RECURRING_INTEGRATION_TEST !== "1",
@@ -22,7 +22,7 @@ test("recurring income actions preserve history, deadlines and projections", {
   assert.notEqual(process.env.NODE_ENV, "production");
   const connectionUrl = new URL(process.env.TEST_DATABASE_URL ?? resolveDatabaseUrl());
   const admin = new Pool({ connectionString: connectionUrl.toString() });
-  const databaseName = `openmonetis_recurring_test_${Date.now()}`;
+  const databaseName = `conti_recurring_test_${Date.now()}`;
   const originalExternalUrl = process.env.EXTERNAL_DATABASE_URL;
   const originalNodeEnv = process.env.NODE_ENV;
   let applicationPool: { end(): Promise<void> } | undefined;
@@ -31,7 +31,7 @@ test("recurring income actions preserve history, deadlines and projections", {
     connectionUrl.pathname = `/${databaseName}`;
     process.env.NODE_ENV = "test";
     process.env.EXTERNAL_DATABASE_URL = connectionUrl.toString();
-    const { db, pool, ...schema } = await import("@openmonetis/db");
+    const { db, pool, ...schema } = await import("@conti/db");
     applicationPool = pool;
     await migrate(db, {
       migrationsFolder: new URL("../../../../packages/db/drizzle", import.meta.url).pathname,
@@ -291,7 +291,7 @@ test("recurring income actions preserve history, deadlines and projections", {
     );
     const { createRecurringTransactionsRoute } = await import("../routes/recurring-transactions");
     const { RecurringTransactionsReportOutputSchema } = await import(
-      "@openmonetis/validators/recurring-transactions"
+      "@conti/validators/recurring-transactions"
     );
     const general = createRecurringTransactionsService(
       recurring.recurringTransactionsRepository,

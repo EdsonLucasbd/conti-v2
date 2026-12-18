@@ -1,5 +1,5 @@
-import type { BudgetBucket } from "@openmonetis/domain/budget-rule";
-import type { BudgetRuleItemOutput } from "@openmonetis/validators/budget-rule";
+import type { BudgetBucket } from "@conti/domain/budget-rule";
+import type { BudgetRuleItemOutput } from "@conti/validators/budget-rule";
 import {
   ArrowLeftRight,
   CheckCircle2,

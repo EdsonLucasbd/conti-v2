@@ -1,8 +1,5 @@
-import type { ChangePasswordInput } from "@openmonetis/validators/auth";
-import type {
-  DeleteSettingsAccountInput,
-  ResetSettingsInput,
-} from "@openmonetis/validators/settings";
+import type { ChangePasswordInput } from "@conti/validators/auth";
+import type { DeleteSettingsAccountInput, ResetSettingsInput } from "@conti/validators/settings";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   addPasskey,

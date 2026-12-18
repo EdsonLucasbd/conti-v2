@@ -1,4 +1,4 @@
-import type { RecurringTransactionsSearch } from "@openmonetis/validators/recurring-transactions";
+import type { RecurringTransactionsSearch } from "@conti/validators/recurring-transactions";
 
 import { MobileSelect as Select } from "@/components/forms/mobile-select";
 import { MobileSelectContent as SelectContent } from "@/components/forms/mobile-select-content";

@@ -1,4 +1,4 @@
-import type { InboxPageOutput } from "@openmonetis/validators/inbox";
+import type { InboxPageOutput } from "@conti/validators/inbox";
 import { CircleDollarSign, Inbox } from "lucide-react";
 import type { ReactNode } from "react";
 import { MoneyValue } from "@/components/money-value";

@@ -1,20 +1,17 @@
-import {
-  type CategoryCreateDraft,
-  createDefaultCategoryDrafts,
-} from "@openmonetis/domain/categories";
+import { type CategoryCreateDraft, createDefaultCategoryDrafts } from "@conti/domain/categories";
 import {
   type AdminPersonDraft,
   type AuthenticatedUser,
   createAdminPersonDraft,
-} from "@openmonetis/domain/people";
-import { assertSettingsConfirmation } from "@openmonetis/domain/settings";
+} from "@conti/domain/people";
+import { assertSettingsConfirmation } from "@conti/domain/settings";
 import type {
   DeleteSettingsAccountInput,
   DeleteSettingsAccountOutput,
   ResetSettingsInput,
   ResetSettingsOutput,
   SettingsSecurityOutput,
-} from "@openmonetis/validators/settings";
+} from "@conti/validators/settings";
 import { notFound, serviceUnavailable } from "../utils/errors";
 import type { AttachmentStorage } from "../utils/storage";
 

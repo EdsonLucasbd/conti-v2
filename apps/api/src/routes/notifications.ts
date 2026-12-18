@@ -1,10 +1,10 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   NotificationParamsSchema,
   NotificationsOutputSchema,
   UpdateNotificationStateInputSchema,
-} from "@openmonetis/validators/notifications";
+} from "@conti/validators/notifications";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { NotificationsService } from "../services/notifications.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as errorSchema, validationHook } from "../utils/openapi";

@@ -1,7 +1,7 @@
 import type {
   EstablishmentLogoOutput,
   EstablishmentLogoSearchResult,
-} from "@openmonetis/validators/establishments";
+} from "@conti/validators/establishments";
 import { requestApi } from "@/lib/api-client";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {

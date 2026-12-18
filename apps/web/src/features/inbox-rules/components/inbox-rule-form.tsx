@@ -4,16 +4,16 @@ import {
   inboxRuleMaximumConditions,
   inboxRuleNumericConditionOperators,
   inboxRuleTextConditionOperators,
-} from "@openmonetis/domain/inbox-rules";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+} from "@conti/domain/inbox-rules";
+import type { CategoryOutput } from "@conti/validators/categories";
 import {
   type CreateInboxRuleInput,
   CreateInboxRuleInputSchema,
   type InboxRuleOutput,
   type ReplaceInboxRuleInput,
   ReplaceInboxRuleInputSchema,
-} from "@openmonetis/validators/inbox-rules";
-import type { PersonOutput } from "@openmonetis/validators/people";
+} from "@conti/validators/inbox-rules";
+import type { PersonOutput } from "@conti/validators/people";
 import { useForm } from "@tanstack/react-form";
 import { CircleOff, Plus, Trash2 } from "lucide-react";
 import { useId, useState } from "react";

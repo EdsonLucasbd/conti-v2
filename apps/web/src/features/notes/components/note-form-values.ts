@@ -1,4 +1,4 @@
-import type { CreateNoteInput, NoteOutput, ReplaceNoteInput } from "@openmonetis/validators/notes";
+import type { CreateNoteInput, NoteOutput, ReplaceNoteInput } from "@conti/validators/notes";
 
 import type { NoteFormValues } from "./note-form.types";
 

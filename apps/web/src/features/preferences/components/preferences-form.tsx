@@ -1,4 +1,4 @@
-import type { UserPreferencesOutput } from "@openmonetis/validators/preferences";
+import type { UserPreferencesOutput } from "@conti/validators/preferences";
 import { useQuery } from "@tanstack/react-query";
 import { SettingsPanel } from "@/components/settings-panel";
 import { SettingsQueryError } from "@/components/settings-query-error";

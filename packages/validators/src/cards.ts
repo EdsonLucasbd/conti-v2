@@ -1,4 +1,3 @@
-import { z } from "@hono/zod-openapi";
 import {
   cardBrands,
   cardClosingOffsetModes,
@@ -6,7 +5,8 @@ import {
   cardCycleComparisonTrends,
   cardInvoiceStatuses,
   cardStatuses,
-} from "@openmonetis/domain/cards";
+} from "@conti/domain/cards";
+import { z } from "@hono/zod-openapi";
 import { DueDateAdjustmentDetailsSchema } from "./due-date-rules";
 
 const AmountSchema = z.number().finite().multipleOf(0.01).positive().max(9999999999.99);

@@ -1,4 +1,4 @@
-import type { PersonOutput } from "@openmonetis/validators/people";
+import type { PersonOutput } from "@conti/validators/people";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import { MessageSquare, Pencil, Trash2, UserRound } from "lucide-react";

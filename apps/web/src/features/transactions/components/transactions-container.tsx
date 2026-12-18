@@ -1,9 +1,6 @@
-import { canReceiveLateCharge } from "@openmonetis/domain/settlements";
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
-import type {
-  TransactionActionScope,
-  TransactionOutput,
-} from "@openmonetis/validators/transactions";
+import { canReceiveLateCharge } from "@conti/domain/settlements";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
+import type { TransactionActionScope, TransactionOutput } from "@conti/validators/transactions";
 import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
 import { toast } from "sonner";

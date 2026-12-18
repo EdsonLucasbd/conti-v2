@@ -1,6 +1,6 @@
 # Segredo dos tokens do Companion
 
-`DEVICE_TOKEN_SECRET` protege as credenciais usadas pelos dispositivos OpenMonetis Companion. Ele é
+`DEVICE_TOKEN_SECRET` protege as credenciais usadas pelos dispositivos Conti Companion. Ele é
 um segredo da instalação e não deve ser enviado ao cliente, registrado em logs ou armazenado no
 repositório.
 

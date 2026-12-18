@@ -1,6 +1,6 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
-import type { PersonOutput } from "@openmonetis/validators/people";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CategoryOutput } from "@conti/validators/categories";
+import type { PersonOutput } from "@conti/validators/people";
 import { ChevronDown } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { BudgetBucketBadge } from "@/features/budget-rule/components/budget-bucket-badge";

@@ -2,22 +2,22 @@ import {
   type AiDataScope,
   aiDiagnosisTransactionsLimit,
   createCategoryAliases,
-} from "@openmonetis/domain/ai-data-sharing";
-import type { FinancialHealth, FinancialHealthInput } from "@openmonetis/domain/ai-diagnoses";
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { BudgetOutput } from "@openmonetis/validators/budgets";
-import type { CardOutput } from "@openmonetis/validators/cards";
+} from "@conti/domain/ai-data-sharing";
+import type { FinancialHealth, FinancialHealthInput } from "@conti/domain/ai-diagnoses";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { BudgetOutput } from "@conti/validators/budgets";
+import type { CardOutput } from "@conti/validators/cards";
 import type {
   DashboardAttentionOutput,
   DashboardSnapshotOutput,
-} from "@openmonetis/validators/dashboard";
-import type { GoalOutput } from "@openmonetis/validators/goals";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/validators/dashboard";
+import type { GoalOutput } from "@conti/validators/goals";
+import type { TransactionOutput } from "@conti/validators/transactions";
 
 const promptCategoriesLimit = 10;
 
 /**
- * How OpenMonetis assigns transactions to a month, which a model cannot guess from the dates: a
+ * How Conti assigns transactions to a month, which a model cannot guess from the dates: a
  * period is a competence month, and card purchases belong to the month of their invoice.
  */
 export const aiPeriodInstructions = [
@@ -93,7 +93,7 @@ export function createAiContextService(dependencies: {
 
     /**
      * The data object sent to the provider, the aliases that hide category names when they may
-     * not leave OpenMonetis, and the category ids the provider may reference.
+     * not leave Conti, and the category ids the provider may reference.
      */
     async describe(input: {
       userId: string;

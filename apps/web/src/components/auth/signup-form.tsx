@@ -1,8 +1,4 @@
-import {
-  PasswordSchema,
-  SignupFormInputSchema,
-  SignupInputSchema,
-} from "@openmonetis/validators/auth";
+import { PasswordSchema, SignupFormInputSchema, SignupInputSchema } from "@conti/validators/auth";
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";

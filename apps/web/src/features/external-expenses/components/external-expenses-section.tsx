@@ -1,4 +1,4 @@
-import type { ExternalExpenseOutput } from "@openmonetis/validators/external-expenses";
+import type { ExternalExpenseOutput } from "@conti/validators/external-expenses";
 import { useQuery } from "@tanstack/react-query";
 import { RefreshCw } from "lucide-react";
 import { useDeferredValue, useState } from "react";

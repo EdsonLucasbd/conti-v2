@@ -1,12 +1,12 @@
-import type { MobileShortcutDestination } from "@openmonetis/domain/preferences";
+import type { MobileShortcutDestination } from "@conti/domain/preferences";
 import {
   mobileShortcutDestinations,
   notificationDueSoonDayOptions,
   type StartPageDestination,
   startPageDestinations,
   transactionPageSizeOptions,
-} from "@openmonetis/domain/preferences";
-import type { UserPreferencesOutput } from "@openmonetis/validators/preferences";
+} from "@conti/domain/preferences";
+import type { UserPreferencesOutput } from "@conti/validators/preferences";
 import { ListFilter } from "lucide-react";
 import { useId } from "react";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";
@@ -40,7 +40,7 @@ export function PreferencesBrowsingSection({
         <form.Field name="startPage">
           {(field) => (
             <SettingsRow
-              description="Página aberta ao entrar no OpenMonetis."
+              description="Página aberta ao entrar no Conti."
               id={startPageId}
               label="Página inicial"
             >

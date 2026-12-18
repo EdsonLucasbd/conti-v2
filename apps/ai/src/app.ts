@@ -6,9 +6,9 @@ import {
   aiProviderLoginCodeMaximumLength,
   aiProviderModelIdPattern,
   aiProviders,
-} from "@openmonetis/domain/ai-providers";
-import { aiToolVersionPattern } from "@openmonetis/domain/ai-tools";
-import { fail, ok } from "@openmonetis/shared/api";
+} from "@conti/domain/ai-providers";
+import { aiToolVersionPattern } from "@conti/domain/ai-tools";
+import { fail, ok } from "@conti/shared/api";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { createMiddleware } from "hono/factory";
@@ -70,7 +70,7 @@ type AiServiceOptions = {
 };
 
 /**
- * Internal service that hosts the provider CLIs. It is reachable only by the OpenMonetis API,
+ * Internal service that hosts the provider CLIs. It is reachable only by the Conti API,
  * never touches the database and knows each user only by an opaque home id.
  */
 export function createAiServiceApp(options: AiServiceOptions) {
@@ -220,7 +220,7 @@ export function createAiServiceApp(options: AiServiceOptions) {
 
     const controller = new AbortController();
     activeRuns.set(params.homeId, controller);
-    const workDirectory = await mkdtemp(path.join(os.tmpdir(), "openmonetis-ai-run-"));
+    const workDirectory = await mkdtemp(path.join(os.tmpdir(), "conti-ai-run-"));
     try {
       const home = await homeOf(params.homeId, params.provider);
       const result = await using(params.provider, () =>
@@ -257,7 +257,7 @@ export function createAiServiceApp(options: AiServiceOptions) {
       const controller = new AbortController();
       activeRuns.set(params.homeId, controller);
       output.onAbort(() => controller.abort());
-      const workDirectory = await mkdtemp(path.join(os.tmpdir(), "openmonetis-ai-chat-"));
+      const workDirectory = await mkdtemp(path.join(os.tmpdir(), "conti-ai-chat-"));
       try {
         const home = await homeOf(params.homeId, params.provider);
         const result = await using(params.provider, () =>

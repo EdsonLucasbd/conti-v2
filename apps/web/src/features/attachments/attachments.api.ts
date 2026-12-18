@@ -7,7 +7,7 @@ import type {
   PaginatedAttachmentsOutput,
   PrepareAttachmentInput,
   PrepareNoteAttachmentInput,
-} from "@openmonetis/validators/attachments";
+} from "@conti/validators/attachments";
 import { requestApiWithResponseMessage as request } from "@/lib/api-client";
 
 export function getAttachments(query: ListAttachmentsQuery) {

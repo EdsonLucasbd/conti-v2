@@ -1,4 +1,4 @@
-import { aiDiagnoses, db } from "@openmonetis/db";
+import { aiDiagnoses, db } from "@conti/db";
 import { and, count, desc, eq, gte } from "drizzle-orm";
 import type { AiDiagnosesRepository, AiDiagnosisRecord } from "../services/ai-diagnoses.service";
 

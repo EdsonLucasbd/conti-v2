@@ -1,6 +1,6 @@
-import { getCurrentDateInBrazil, getPeriodEndDateString } from "@openmonetis/shared/date-time";
-import type { AccountOutput, AddAccountYieldInput } from "@openmonetis/validators/accounts";
-import { AddAccountYieldInputSchema } from "@openmonetis/validators/accounts";
+import { getCurrentDateInBrazil, getPeriodEndDateString } from "@conti/shared/date-time";
+import type { AccountOutput, AddAccountYieldInput } from "@conti/validators/accounts";
+import { AddAccountYieldInputSchema } from "@conti/validators/accounts";
 import { useForm } from "@tanstack/react-form";
 import { useId, useState } from "react";
 import { MobileDatePicker as DatePicker } from "@/components/forms/mobile-date-picker";

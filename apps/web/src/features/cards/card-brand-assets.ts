@@ -1,4 +1,4 @@
-import type { CardOutput } from "@openmonetis/validators/cards";
+import type { CardOutput } from "@conti/validators/cards";
 
 const cardBrandAssets: Partial<Record<CardOutput["brand"], string>> = {
   visa: "/flags/visa.svg",

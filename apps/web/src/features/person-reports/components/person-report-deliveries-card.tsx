@@ -1,4 +1,4 @@
-import type { PersonReportDeliveryOutput } from "@openmonetis/validators/person-reports";
+import type { PersonReportDeliveryOutput } from "@conti/validators/person-reports";
 import {
   CalendarClock,
   ChevronDown,

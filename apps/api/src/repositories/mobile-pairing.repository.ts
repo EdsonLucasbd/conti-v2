@@ -1,4 +1,4 @@
-import { db, mobilePairingCodes, session, user } from "@openmonetis/db";
+import { db, mobilePairingCodes, session, user } from "@conti/db";
 import { and, count, desc, eq, gt, isNotNull, isNull, lte, sql } from "drizzle-orm";
 import type { MobilePairingRepository } from "../services/mobile-pairing.service";
 

@@ -1,4 +1,4 @@
-import { aiChatMessages, aiChats, db } from "@openmonetis/db";
+import { aiChatMessages, aiChats, db } from "@conti/db";
 import { and, asc, count, desc, eq, gte } from "drizzle-orm";
 import type { AiChatMessageRecord, AiChatsRepository } from "../services/ai-chats.service";
 

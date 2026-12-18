@@ -16,7 +16,7 @@ test("closed registration blocks password and Google provisioning while existing
   assert.notEqual(process.env.NODE_ENV, "production");
   const databaseUrl = new URL(process.env.TEST_DATABASE_URL ?? resolveDatabaseUrl());
   const admin = new Pool({ connectionString: databaseUrl.toString() });
-  const databaseName = `openmonetis_auth_test_${Date.now()}`;
+  const databaseName = `conti_auth_test_${Date.now()}`;
   const changedEnvironment = [
     "NODE_ENV",
     "DATABASE_URL",
@@ -40,7 +40,7 @@ test("closed registration blocks password and Google provisioning while existing
     process.env.GOOGLE_CLIENT_ID = "test-google-client";
     process.env.GOOGLE_CLIENT_SECRET = "test-google-secret";
     process.env.DISABLE_SIGNUP = "true";
-    const { db, pool, user, people, categories } = await import("@openmonetis/db");
+    const { db, pool, user, people, categories } = await import("@conti/db");
     applicationPool = pool;
     await migrate(db, {
       migrationsFolder: new URL("../../../packages/db/drizzle", import.meta.url).pathname,
@@ -209,7 +209,7 @@ test("closed registration blocks password and Google provisioning while existing
     const mobileLogin = await closed.handler(
       new Request("http://localhost:7002/api/auth/sign-in/email", {
         method: "POST",
-        headers: { "content-type": "application/json", "user-agent": "OpenMonetisAndroid/0.1.0" },
+        headers: { "content-type": "application/json", "user-agent": "ContiAndroid/0.1.0" },
         body: JSON.stringify({ email: credentials.email, password: credentials.password }),
       }),
     );
@@ -245,7 +245,7 @@ test("closed registration blocks password and Google provisioning while existing
 
     const exchanged = await pairingService.exchange(
       { code: createdCode.code },
-      { userAgent: "OpenMonetisAndroid/0.1.0 (Pixel 8)" },
+      { userAgent: "ContiAndroid/0.1.0 (Pixel 8)" },
     );
     assert.equal(exchanged.user.email, credentials.email);
     assert.equal((await pairingService.getStatus(createdCode.id, ownerUser.id)).status, "consumed");

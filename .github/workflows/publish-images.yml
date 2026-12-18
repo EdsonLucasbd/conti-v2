@@ -127,7 +127,7 @@ jobs:
         id: metadata
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/${{ github.repository_owner }}/openmonetis-${{ matrix.target }}
+          images: ghcr.io/edsonlucasbd/conti-${{ matrix.target }}
           flavor: latest=false
           tags: |
             type=semver,pattern={{version}}
@@ -144,12 +144,12 @@ jobs:
           context: .
           target: ${{ matrix.target }}
           platforms: linux/${{ matrix.platform.arch }}
-          outputs: type=image,name=ghcr.io/${{ github.repository_owner }}/openmonetis-${{ matrix.target }},push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=ghcr.io/edsonlucasbd/conti-${{ matrix.target }},push-by-digest=true,name-canonical=true,push=true
           labels: ${{ steps.metadata.outputs.labels }}
           # Registry cache, not gha: the Actions cache is scoped to each tag, so one release
           # could never read what the previous one stored.
-          cache-from: type=registry,ref=ghcr.io/${{ github.repository_owner }}/openmonetis-buildcache:${{ matrix.target }}-${{ matrix.platform.arch }}
-          cache-to: type=registry,ref=ghcr.io/${{ github.repository_owner }}/openmonetis-buildcache:${{ matrix.target }}-${{ matrix.platform.arch }},mode=max,image-manifest=true,oci-mediatypes=true,ignore-error=true
+          cache-from: type=registry,ref=ghcr.io/edsonlucasbd/conti-buildcache:${{ matrix.target }}-${{ matrix.platform.arch }}
+          cache-to: type=registry,ref=ghcr.io/edsonlucasbd/conti-buildcache:${{ matrix.target }}-${{ matrix.platform.arch }},mode=max,image-manifest=true,oci-mediatypes=true,ignore-error=true
           provenance: mode=max
           sbom: true
 
@@ -214,7 +214,7 @@ jobs:
         id: metadata
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/${{ github.repository_owner }}/openmonetis-${{ matrix.target }}
+          images: ghcr.io/edsonlucasbd/conti-${{ matrix.target }}
           flavor: latest=false
           tags: |
             type=semver,pattern={{version}}
@@ -227,7 +227,7 @@ jobs:
       - name: Publish multi-platform manifest
         working-directory: ${{ runner.temp }}/digests
         env:
-          IMAGE: ghcr.io/${{ github.repository_owner }}/openmonetis-${{ matrix.target }}
+          IMAGE: ghcr.io/edsonlucasbd/conti-${{ matrix.target }}
           IMAGE_TAGS: ${{ steps.metadata.outputs.tags }}
           IS_PRERELEASE: ${{ needs.release-metadata.outputs.is_prerelease }}
         run: |
@@ -270,7 +270,7 @@ jobs:
 
       - name: Verify published platforms
         env:
-          IMAGE: ghcr.io/${{ github.repository_owner }}/openmonetis-${{ matrix.target }}
+          IMAGE: ghcr.io/edsonlucasbd/conti-${{ matrix.target }}
         run: |
           docker buildx imagetools inspect "$IMAGE:${GITHUB_REF_NAME#v}" --raw | jq -e '
             [.manifests[].platform | select(.os == "linux") | .architecture] | sort == ["amd64", "arm64"]

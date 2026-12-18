@@ -1,4 +1,4 @@
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Gauge, RefreshCw } from "lucide-react";

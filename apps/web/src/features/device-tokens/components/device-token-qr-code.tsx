@@ -22,7 +22,7 @@ export function DeviceTokenQrCode({ token }: DeviceTokenQrCodeProps) {
           value={formatDeviceTokenQrCodeValue(token)}
         />
       </div>
-      <p className="text-muted-foreground text-xs">Escaneie com o OpenMonetis Companion</p>
+      <p className="text-muted-foreground text-xs">Escaneie com o Conti Companion</p>
     </div>
   );
 }

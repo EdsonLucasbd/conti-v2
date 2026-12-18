@@ -1,4 +1,4 @@
-import type { CalendarOutput } from "@openmonetis/validators/calendar";
+import type { CalendarOutput } from "@conti/validators/calendar";
 import { type KeyboardEvent, useRef } from "react";
 import { MoneyValue } from "@/components/money-value";
 import { nationalHolidayLabels } from "@/features/due-date-rules/due-date-rules.presentation";

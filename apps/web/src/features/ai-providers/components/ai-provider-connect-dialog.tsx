@@ -1,8 +1,8 @@
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
+import type { AiProvider } from "@conti/domain/ai-providers";
 import {
   type AiProviderLoginOutput,
   SubmitAiProviderLoginCodeInputSchema,
-} from "@openmonetis/validators/ai-providers";
+} from "@conti/validators/ai-providers";
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -87,7 +87,7 @@ export function AiProviderConnectDialog({
           <DialogDescription className="flex items-start gap-1.5">
             <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
             <span>
-              O login acontece na página oficial do {label}. O OpenMonetis nunca recebe sua senha.
+              O login acontece na página oficial do {label}. O Conti nunca recebe sua senha.
             </span>
           </DialogDescription>
         </DialogHeader>

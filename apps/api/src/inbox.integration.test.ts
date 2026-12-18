@@ -7,8 +7,8 @@ import type {
   InboxMatchesOutput,
   InboxMatchStatusOutput,
   InboxSuggestedConfirmationsOutput,
-} from "@openmonetis/validators/inbox";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/validators/inbox";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { createTestApiClient, type TestIdentity } from "./test-support/api-client";
 import { withIntegrationDatabase } from "./test-support/integration-database";
 
@@ -19,7 +19,7 @@ test("inbox reconciliation links captures to existing transactions once, owned a
     const api = await createTestApiClient();
     const owner = await api.register();
     const stranger = await api.register();
-    const { db, inboxItems, transactions } = await import("@openmonetis/db");
+    const { db, inboxItems, transactions } = await import("@conti/db");
     const { eq } = await import("drizzle-orm");
 
     async function capture(identity: TestIdentity, overrides: Record<string, unknown> = {}) {
@@ -245,7 +245,7 @@ test("inbox reconciliation links captures to existing transactions once, owned a
       async () => {
         const owner = await api.register();
         const stranger = await api.register();
-        const { cards, financialAccounts, inboxRules, invoices } = await import("@openmonetis/db");
+        const { cards, financialAccounts, inboxRules, invoices } = await import("@conti/db");
 
         const [account] = await db
           .insert(financialAccounts)

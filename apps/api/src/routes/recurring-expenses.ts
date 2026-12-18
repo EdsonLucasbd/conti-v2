@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   ListRecurringExpensesQuerySchema,
   RecurringExpenseActionOutputSchema,
@@ -7,7 +6,8 @@ import {
   RecurringExpensesOutputSchema,
   RecurringExpensesReportOutputSchema,
   UpdateRecurringExpenseInputSchema,
-} from "@openmonetis/validators/recurring-expenses";
+} from "@conti/validators/recurring-expenses";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { RecurringExpensesService } from "../services/recurring-expenses.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as errorSchema, validationHook } from "../utils/openapi";

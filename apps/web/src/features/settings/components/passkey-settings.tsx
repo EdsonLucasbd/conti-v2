@@ -1,4 +1,4 @@
-import { formatDateInBrazil } from "@openmonetis/shared/date-time";
+import { formatDateInBrazil } from "@conti/shared/date-time";
 import { useQuery } from "@tanstack/react-query";
 import { Fingerprint, LoaderCircle, Pencil, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -87,7 +87,7 @@ export function PasskeySettings() {
       <SettingsSection
         className="border-b-0"
         contentClassName="grid gap-5"
-        description="Uma alternativa à senha. Seus dados biométricos não são enviados ao OpenMonetis."
+        description="Uma alternativa à senha. Seus dados biométricos não são enviados ao Conti."
         icon={ShieldCheck}
         title="Chaves de acesso"
       >

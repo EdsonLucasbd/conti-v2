@@ -6,7 +6,7 @@ import type {
   CreatePersonConnectionInvitationInput,
   PersonConnectionInvitationOutput,
   PersonConnectionOutput,
-} from "@openmonetis/validators/person-connections";
+} from "@conti/validators/person-connections";
 import { requestApi as request } from "@/lib/api-client";
 
 export const getPersonConnections = () => request<PersonConnectionOutput[]>("/person-connections");

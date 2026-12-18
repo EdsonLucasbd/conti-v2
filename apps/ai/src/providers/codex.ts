@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createInterface } from "node:readline";
-import { aiProviderLoginMethodByProvider } from "@openmonetis/domain/ai-providers";
+import { aiProviderLoginMethodByProvider } from "@conti/domain/ai-providers";
 import { createCliEnvironment } from "../utils/env";
 import { runCommand, startInteractiveCommand, stopProcess } from "../utils/process";
 import {
@@ -309,7 +309,7 @@ function runCodexChat(
     send({
       id: 1,
       method: "initialize",
-      params: { clientInfo: { name: "openmonetis", version: "1" } },
+      params: { clientInfo: { name: "conti", version: "1" } },
     });
   });
 }
@@ -413,7 +413,7 @@ function requestCodexAppServer(
         jsonrpc: "2.0",
         id: 1,
         method: "initialize",
-        params: { clientInfo: { name: "openmonetis", version: "1" } },
+        params: { clientInfo: { name: "conti", version: "1" } },
       })}\n`,
     );
   });

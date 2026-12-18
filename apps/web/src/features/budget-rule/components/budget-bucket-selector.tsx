@@ -1,4 +1,4 @@
-import type { BudgetBucket } from "@openmonetis/domain/budget-rule";
+import type { BudgetBucket } from "@conti/domain/budget-rule";
 import { Lightbulb, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { budgetBucketMeta, budgetBucketOptions } from "../budget-rule.presentation";

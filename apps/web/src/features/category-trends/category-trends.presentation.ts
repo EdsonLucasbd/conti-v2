@@ -1,6 +1,6 @@
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
-import { getCurrentPeriodInBrazil, periodToSafeInstant } from "@openmonetis/shared/date-time";
-import type { CategoryTrendsOutput } from "@openmonetis/validators/category-trends";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
+import { getCurrentPeriodInBrazil, periodToSafeInstant } from "@conti/shared/date-time";
+import type { CategoryTrendsOutput } from "@conti/validators/category-trends";
 import { csvCell } from "../../lib/csv";
 import { getCategoryLabel } from "../categories/categories.presentation";
 

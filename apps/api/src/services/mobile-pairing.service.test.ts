@@ -132,7 +132,7 @@ test("mobile pairing creates single-use code, exchanges it for a bearer session 
 
   const exchanged = await service.exchange(
     { code: created.code },
-    { userAgent: "OpenMonetisAndroid/0.1.0" },
+    { userAgent: "ContiAndroid/0.1.0" },
   );
   assert.ok(exchanged.sessionToken.endsWith(".signed"));
   assert.deepEqual(exchanged.user, {

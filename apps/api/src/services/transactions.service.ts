@@ -1,25 +1,22 @@
 import { createHash, randomUUID } from "node:crypto";
-import { isPayable } from "@openmonetis/domain/bills";
-import { canAssignBudgetBucket } from "@openmonetis/domain/budget-rule";
+import { isPayable } from "@conti/domain/bills";
+import { canAssignBudgetBucket } from "@conti/domain/budget-rule";
 import {
   type CardClosingOffsetMode,
   type CardClosingRuleType,
   resolveCardClosingRule,
-} from "@openmonetis/domain/cards";
-import {
-  internalTransferCategoryName,
-  invoicePaymentCategoryName,
-} from "@openmonetis/domain/categories";
+} from "@conti/domain/cards";
+import { internalTransferCategoryName, invoicePaymentCategoryName } from "@conti/domain/categories";
 import {
   debtAgreementDownPaymentNumber,
   getDebtPaymentName,
   getDebtPaymentOrigin,
-} from "@openmonetis/domain/debts";
+} from "@conti/domain/debts";
 import {
   type DueDateRulesReader,
   emptyDueDateRulesReader,
   resolveDueDate,
-} from "@openmonetis/domain/due-date-rules";
+} from "@conti/domain/due-date-rules";
 import {
   assignReconciliationMatches,
   getReconciliationWindow,
@@ -28,18 +25,18 @@ import {
   type ReconciliationAssignment,
   type ReconciliationCandidate,
   rankReconciliationCandidates,
-} from "@openmonetis/domain/reconciliation";
+} from "@conti/domain/reconciliation";
 import {
   getNextRecurringOccurrenceDate,
   getRecurringDueDate,
-} from "@openmonetis/domain/recurring-expenses";
+} from "@conti/domain/recurring-expenses";
 import {
   isActiveRecurringOccurrence,
   RecurringTransitionError,
-} from "@openmonetis/domain/recurring-transactions";
-import { getOccurrenceAmount, SettlementError } from "@openmonetis/domain/settlements";
-import { canAddTransactionTags, matchesTransactionTags } from "@openmonetis/domain/tags";
-import type { ImportedStatement, ImportedTransaction } from "@openmonetis/domain/transactions";
+} from "@conti/domain/recurring-transactions";
+import { getOccurrenceAmount, SettlementError } from "@conti/domain/settlements";
+import { canAddTransactionTags, matchesTransactionTags } from "@conti/domain/tags";
+import type { ImportedStatement, ImportedTransaction } from "@conti/domain/transactions";
 import {
   addMonthsToDate,
   addMonthsToPeriod,
@@ -77,8 +74,8 @@ import {
   resolveEditedTransactionPeriod,
   splitAmountIntoInstallments,
   toDisplayAmount,
-} from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/transactions";
+import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import type {
   BulkBudgetBucketTransactionsInput,
   BulkCategorizeTransactionsInput,
@@ -102,8 +99,8 @@ import type {
   TransactionRefundOutput,
   UpdateRecurringRuleQuery,
   UpdateTransactionInput,
-} from "@openmonetis/validators/transactions";
-import { TransactionInputSchema } from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
+import { TransactionInputSchema } from "@conti/validators/transactions";
 import ExcelJS from "exceljs";
 import type {
   RecurringRuleWithRelations,
@@ -414,7 +411,7 @@ export function createTransactionsService(
     userId: string,
     seriesId?: string,
     frozenDueDate?: string | null,
-    frozenAdjustment?: import("@openmonetis/domain/due-date-rules").DueDateAdjustmentDetails | null,
+    frozenAdjustment?: import("@conti/domain/due-date-rules").DueDateAdjustmentDetails | null,
   ) {
     const versions = await dueDateRulesReader.listVersions(userId);
     return {

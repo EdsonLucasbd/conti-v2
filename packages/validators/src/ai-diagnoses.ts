@@ -1,4 +1,3 @@
-import { z } from "@hono/zod-openapi";
 import {
   aiDiagnosisActionKinds,
   aiDiagnosisChartKinds,
@@ -8,8 +7,9 @@ import {
   aiDiagnosisStatuses,
   aiDiagnosisVoices,
   financialHealthLevels,
-} from "@openmonetis/domain/ai-diagnoses";
-import { aiProviders } from "@openmonetis/domain/ai-providers";
+} from "@conti/domain/ai-diagnoses";
+import { aiProviders } from "@conti/domain/ai-providers";
+import { z } from "@hono/zod-openapi";
 import { toJSONSchema } from "zod";
 import { AiDataScopeSchema } from "./ai-data-sharing";
 import { AiProviderModelIdSchema } from "./ai-providers";

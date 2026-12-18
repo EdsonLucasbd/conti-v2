@@ -1,4 +1,4 @@
-import { UpdateInvoiceDatesInputSchema } from "@openmonetis/validators/invoices";
+import { UpdateInvoiceDatesInputSchema } from "@conti/validators/invoices";
 import { useForm } from "@tanstack/react-form";
 import { useId } from "react";
 import { toast } from "sonner";

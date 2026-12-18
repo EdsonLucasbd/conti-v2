@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { type DueDateRuleVersion, defaultDueDateRules } from "@openmonetis/domain/due-date-rules";
+import { type DueDateRuleVersion, defaultDueDateRules } from "@conti/domain/due-date-rules";
 import { createDueDateRulesService, type DueDateRulesRepository } from "./due-date-rules.service";
 
 const rule = {
@@ -93,7 +93,7 @@ test("foreign targets, past effective dates and conflicting targets are rejected
 test("preview and save default the effective date to today on the server", async () => {
   const { service } = setup();
   const { SaveDueDateRulesInputSchema, DueDateRulesOutputSchema } = await import(
-    "@openmonetis/validators/due-date-rules"
+    "@conti/validators/due-date-rules"
   );
   const input = SaveDueDateRulesInputSchema.parse({
     revision: 0,

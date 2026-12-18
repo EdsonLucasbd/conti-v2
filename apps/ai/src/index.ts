@@ -1,5 +1,5 @@
+import { type AiProvider, aiProviders } from "@conti/domain/ai-providers";
 import { serve } from "@hono/node-server";
-import { type AiProvider, aiProviders } from "@openmonetis/domain/ai-providers";
 import { createAiServiceApp } from "./app";
 import { createAntigravityProvider } from "./providers/antigravity";
 import { createClaudeProvider } from "./providers/claude";
@@ -53,5 +53,5 @@ const app = createAiServiceApp({
 const port = Number(process.env.AI_PORT ?? 7003);
 
 serve({ fetch: app.fetch, port }, (info) => {
-  console.log(`OpenMonetis AI service listening on http://localhost:${info.port}`);
+  console.log(`Conti AI service listening on http://localhost:${info.port}`);
 });

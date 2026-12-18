@@ -1,4 +1,4 @@
-import type { ImportTransactionsInput } from "@openmonetis/validators/transactions";
+import type { ImportTransactionsInput } from "@conti/validators/transactions";
 import { useQueries } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";

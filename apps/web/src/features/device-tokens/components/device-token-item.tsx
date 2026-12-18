@@ -1,4 +1,4 @@
-import type { DeviceTokenOutput } from "@openmonetis/validators/device-tokens";
+import type { DeviceTokenOutput } from "@conti/validators/device-tokens";
 import { Image } from "@unpic/react";
 import type { LucideIcon } from "lucide-react";
 import { CalendarClock, History, Inbox, RefreshCw, Unplug } from "lucide-react";

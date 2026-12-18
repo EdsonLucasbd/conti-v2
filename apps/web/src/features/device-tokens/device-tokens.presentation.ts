@@ -1,5 +1,5 @@
-import { deviceTokenActivityWindowDays } from "@openmonetis/domain/device-tokens";
-import { formatDateInBrazil } from "@openmonetis/shared/date-time";
+import { deviceTokenActivityWindowDays } from "@conti/domain/device-tokens";
+import { formatDateInBrazil } from "@conti/shared/date-time";
 
 export function formatDeviceTokenDate(value: string) {
   return formatDateInBrazil(new Date(value), {
@@ -15,7 +15,7 @@ export function formatDeviceTokenLastUsed(value: string | null) {
 }
 
 export function formatDeviceTokenQrCodeValue(token: string) {
-  return `openmonetis://companion/token?v=1&token=${encodeURIComponent(token)}`;
+  return `conti://companion/token?v=1&token=${encodeURIComponent(token)}`;
 }
 
 export function formatDeviceTokenRecentCaptures(count: number) {

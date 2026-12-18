@@ -1,4 +1,4 @@
-import type { DashboardCategoryBreakdownOutput } from "@openmonetis/validators/dashboard";
+import type { DashboardCategoryBreakdownOutput } from "@conti/validators/dashboard";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChartPie, RefreshCw, Tags } from "lucide-react";

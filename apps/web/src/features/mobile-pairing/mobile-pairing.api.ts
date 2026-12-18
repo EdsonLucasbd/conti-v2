@@ -3,7 +3,7 @@ import type {
   CreateMobilePairingCodeInput,
   MobilePairingStatusOutput,
   MobileSessionOutput,
-} from "@openmonetis/validators/mobile-pairing";
+} from "@conti/validators/mobile-pairing";
 import { requestApi } from "@/lib/api-client";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {

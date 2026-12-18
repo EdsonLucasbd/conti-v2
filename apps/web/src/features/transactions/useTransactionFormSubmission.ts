@@ -2,7 +2,7 @@ import type {
   TransactionActionScope,
   TransactionInput,
   UpdateTransactionInput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 
 import { useQueryClient } from "@tanstack/react-query";
 import type { Dispatch, SetStateAction } from "react";

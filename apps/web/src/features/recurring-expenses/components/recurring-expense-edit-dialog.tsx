@@ -1,8 +1,8 @@
 import type {
   RecurringExpenseOutput,
   UpdateRecurringExpenseInput,
-} from "@openmonetis/validators/recurring-expenses";
-import { UpdateRecurringExpenseInputSchema } from "@openmonetis/validators/recurring-expenses";
+} from "@conti/validators/recurring-expenses";
+import { UpdateRecurringExpenseInputSchema } from "@conti/validators/recurring-expenses";
 import { useForm } from "@tanstack/react-form";
 import { CalendarRange } from "lucide-react";
 import { useId, useState } from "react";

@@ -1,4 +1,4 @@
-import { type AiDiagnosisVoice, aiDiagnosisVoices } from "@openmonetis/domain/ai-diagnoses";
+import { type AiDiagnosisVoice, aiDiagnosisVoices } from "@conti/domain/ai-diagnoses";
 import { MessageSquareQuote } from "lucide-react";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";
 import { MobileSelectContent as SelectContent } from "@/components/forms/mobile-select-content";

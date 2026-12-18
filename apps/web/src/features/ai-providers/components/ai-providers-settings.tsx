@@ -1,4 +1,4 @@
-import type { AiProvider, AiProviderStatus } from "@openmonetis/domain/ai-providers";
+import type { AiProvider, AiProviderStatus } from "@conti/domain/ai-providers";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bot, Plug, RefreshCw, Sparkles, Unplug } from "lucide-react";
 import { useState } from "react";

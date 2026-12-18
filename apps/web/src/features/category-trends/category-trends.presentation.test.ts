@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { CategoryTrendsOutput } from "@openmonetis/validators/category-trends";
+import type { CategoryTrendsOutput } from "@conti/validators/category-trends";
 import { categoryTrendsCsv } from "./category-trends.presentation";
 
 function report(name: string): CategoryTrendsOutput {

@@ -1,5 +1,5 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
-import { DashboardQuerySchema } from "@openmonetis/validators/dashboard";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
+import { DashboardQuerySchema } from "@conti/validators/dashboard";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { DashboardPage } from "@/features/dashboard/components/dashboard-page";
 
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/dashboard")({
       });
     }
   },
-  head: () => ({ meta: [{ title: "Visão geral · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Visão geral · Conti" }] }),
   component: DashboardRoute,
   validateSearch: validateDashboardSearch,
 });

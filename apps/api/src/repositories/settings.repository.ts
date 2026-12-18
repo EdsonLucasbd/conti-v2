@@ -44,7 +44,7 @@ import {
   user,
   userPreferences,
   verification,
-} from "@openmonetis/db";
+} from "@conti/db";
 import { and, eq, inArray, isNotNull, notInArray, or } from "drizzle-orm";
 import type { SettingsRepository, SettingsResetDraft } from "../services/settings.service";
 

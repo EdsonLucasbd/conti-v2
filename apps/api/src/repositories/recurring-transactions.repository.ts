@@ -10,12 +10,12 @@ import {
   recurringTransactionRules as rules,
   recurringTransactionSeries as series,
   recurringTransactionSplits as splits,
-} from "@openmonetis/db";
+} from "@conti/db";
 import {
   assertRecurringActionHasNoSettledOccurrences,
   planRecurringTransition,
   type RecurringAction,
-} from "@openmonetis/domain/recurring-transactions";
+} from "@conti/domain/recurring-transactions";
 import { and, eq, gte, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import type { RecurringTransactionsRepository } from "../services/recurring-transactions.service";
 import { categoryLabelSql } from "./categories.repository";

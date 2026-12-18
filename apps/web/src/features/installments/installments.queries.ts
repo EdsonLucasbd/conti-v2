@@ -2,7 +2,7 @@ import type {
   ListInstallmentsQuery,
   QuoteInstallmentsInput,
   SimulateInstallmentPayoffInput,
-} from "@openmonetis/validators/installments";
+} from "@conti/validators/installments";
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import {
   getDashboardInstallmentExpenses,

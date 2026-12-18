@@ -12,18 +12,18 @@ import {
   transactionSplits,
   transactions,
   transactionTags,
-} from "@openmonetis/db";
-import { resolveDueDate } from "@openmonetis/domain/due-date-rules";
-import { getRecurringDueDate } from "@openmonetis/domain/recurring-expenses";
-import { isActiveRecurringOccurrence } from "@openmonetis/domain/recurring-transactions";
+} from "@conti/db";
+import { resolveDueDate } from "@conti/domain/due-date-rules";
+import { getRecurringDueDate } from "@conti/domain/recurring-expenses";
+import { isActiveRecurringOccurrence } from "@conti/domain/recurring-transactions";
 import {
   type LateChargeSource,
   type OccurrenceOverride,
   planLateCharge,
   planSettlement,
   SettlementError,
-} from "@openmonetis/domain/settlements";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/settlements";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { synchronizePendingExternalExpensesForTransactions } from "./external-expenses.repository";
 import { lockRecurringVersionsForUser } from "./recurring-transactions.repository";

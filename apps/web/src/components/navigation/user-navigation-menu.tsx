@@ -1,8 +1,8 @@
-import { defaultAdminPersonAvatarUrl } from "@openmonetis/domain/people";
+import { defaultAdminPersonAvatarUrl } from "@conti/domain/people";
 
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { Check, Copy, ExternalLink, Heart, LogOut, Settings, UserRound } from "lucide-react";
+import { Check, Copy, ExternalLink, LogOut, Settings, UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -27,7 +27,7 @@ import type { authClient } from "@/lib/auth-client";
 import { getInitials } from "./navigation-initials";
 
 const COPIED_FEEDBACK_DURATION_MS = 5000;
-const sponsorUrl = "https://github.com/sponsors/felipegcoutinho";
+const repositoryUrl = "https://github.com/EdsonLucasbd/conti-v2";
 
 export function UserNavigationMenu({
   onHero = false,
@@ -143,9 +143,11 @@ export function UserNavigationMenu({
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <ReleaseMenuItems enabled={Boolean(user)} />
-        <DropdownMenuItem onClick={() => window.open(sponsorUrl, "_blank", "noopener,noreferrer")}>
-          <Heart aria-hidden="true" />
-          <span className="flex-1">Apoiar o projeto</span>
+        <DropdownMenuItem
+          onClick={() => window.open(repositoryUrl, "_blank", "noopener,noreferrer")}
+        >
+          <ExternalLink aria-hidden="true" />
+          <span className="flex-1">Repositório do projeto</span>
           <ExternalLink aria-hidden="true" className="size-3.5" />
         </DropdownMenuItem>
         <DropdownMenuSeparator />

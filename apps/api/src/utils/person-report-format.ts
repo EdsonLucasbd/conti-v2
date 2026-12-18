@@ -1,9 +1,9 @@
-import { formatDateInBrazil, periodToSafeInstant } from "@openmonetis/shared/date-time";
+import { formatDateInBrazil, periodToSafeInstant } from "@conti/shared/date-time";
 import type {
   PersonReportGroupOutput,
   PersonReportLineOutput,
   PersonReportOutput,
-} from "@openmonetis/validators/person-reports";
+} from "@conti/validators/person-reports";
 import { paymentMethodLabels } from "./transactions-export";
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });

@@ -1,4 +1,4 @@
-import { db, people, user } from "@openmonetis/db";
+import { db, people, user } from "@conti/db";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import type { PeopleRepository } from "../services/people.service";
 

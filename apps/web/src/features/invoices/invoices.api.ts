@@ -8,7 +8,7 @@ import type {
   ReopenInvoiceOutput,
   UndoInvoicePaymentOutput,
   UpdateInvoiceDatesInput,
-} from "@openmonetis/validators/invoices";
+} from "@conti/validators/invoices";
 import { ApiClientError, requestApi } from "@/lib/api-client";
 
 export class InvoicesApiError extends ApiClientError {

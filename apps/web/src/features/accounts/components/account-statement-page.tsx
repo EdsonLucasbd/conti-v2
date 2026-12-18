@@ -1,10 +1,10 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import type {
   AccountOutput,
   AddAccountYieldInput,
   AdjustAccountBalanceInput,
   ReplaceAccountInput,
-} from "@openmonetis/validators/accounts";
+} from "@conti/validators/accounts";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "@unpic/react";
 import { ArrowDownLeft, ArrowUpRight, History, Pencil, Scale, TrendingUp } from "lucide-react";

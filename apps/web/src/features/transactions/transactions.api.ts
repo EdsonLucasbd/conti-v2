@@ -25,7 +25,7 @@ import type {
   TransactionOutput,
   TransactionRefundOutput,
   UpdateTransactionInput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import { ApiClientError, requestApi } from "@/lib/api-client";
 import type { TransactionsSearch } from "./transactions.presentation";
 

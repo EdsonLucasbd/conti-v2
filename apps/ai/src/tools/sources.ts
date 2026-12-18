@@ -1,6 +1,6 @@
 import { verify } from "node:crypto";
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
-import { type AiToolFailureCode, isAiToolVersion } from "@openmonetis/domain/ai-tools";
+import type { AiProvider } from "@conti/domain/ai-providers";
+import { type AiToolFailureCode, isAiToolVersion } from "@conti/domain/ai-tools";
 import { z } from "zod";
 
 /** A failure the admin can be told about; anything else becomes `installFailed`. */

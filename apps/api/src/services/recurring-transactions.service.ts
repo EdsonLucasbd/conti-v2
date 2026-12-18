@@ -1,11 +1,11 @@
-import { buildRecurringTransactionsReport } from "@openmonetis/domain/recurring-transactions";
-import type { SettlementAwareRule } from "@openmonetis/domain/settlements";
-import type { PaymentMethod, RecurrenceFrequency } from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+import { buildRecurringTransactionsReport } from "@conti/domain/recurring-transactions";
+import type { SettlementAwareRule } from "@conti/domain/settlements";
+import type { PaymentMethod, RecurrenceFrequency } from "@conti/domain/transactions";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import type {
   RecurringTransactionsReportOutput,
   RecurringTransactionsReportQuery,
-} from "@openmonetis/validators/recurring-transactions";
+} from "@conti/validators/recurring-transactions";
 
 export type RecurringRuleReportRecord = SettlementAwareRule & {
   id: string;

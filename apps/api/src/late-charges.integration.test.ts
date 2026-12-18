@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { invoicePaymentCategoryName, lateChargeCategoryName } from "@openmonetis/domain/categories";
-import type { DashboardBillsOutput } from "@openmonetis/validators/bills";
+import { invoicePaymentCategoryName, lateChargeCategoryName } from "@conti/domain/categories";
+import type { DashboardBillsOutput } from "@conti/validators/bills";
 import type {
   PaginatedTransactionsOutput,
   TransactionImportMatchesOutput,
   TransactionOutput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import { createTestApiClient, type TestIdentity } from "./test-support/api-client";
 import { withIntegrationDatabase } from "./test-support/integration-database";
 
@@ -18,7 +18,7 @@ test("late charges are paid with a bill as their own expense and leave with it",
 }, async (t) => {
   await withIntegrationDatabase(async () => {
     const api = await createTestApiClient();
-    const { db, transactions } = await import("@openmonetis/db");
+    const { db, transactions } = await import("@conti/db");
     const { eq } = await import("drizzle-orm");
     const period = "2020-01";
 

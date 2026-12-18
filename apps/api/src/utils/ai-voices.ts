@@ -1,4 +1,4 @@
-import type { AiDiagnosisVoice } from "@openmonetis/domain/ai-diagnoses";
+import type { AiDiagnosisVoice } from "@conti/domain/ai-diagnoses";
 
 /**
  * Writing style of each voice, shared by diagnoses and chat. A voice only changes the wording; the

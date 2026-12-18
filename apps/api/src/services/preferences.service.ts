@@ -3,11 +3,11 @@ import {
   normalizeUserPreferences,
   type UserPreferences,
   type UserPreferencesRecord,
-} from "@openmonetis/domain/preferences";
+} from "@conti/domain/preferences";
 import type {
   UpdateUserPreferencesInput,
   UserPreferencesOutput,
-} from "@openmonetis/validators/preferences";
+} from "@conti/validators/preferences";
 import { badRequest } from "../utils/errors";
 
 export type PreferencesRepository = {

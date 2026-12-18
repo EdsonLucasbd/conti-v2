@@ -1,9 +1,9 @@
-import { z } from "@hono/zod-openapi";
 import {
   personConnectionConfirmationCodeLength,
   personConnectionInvitationStatuses,
   personConnectionStatuses,
-} from "@openmonetis/domain/person-connections";
+} from "@conti/domain/person-connections";
+import { z } from "@hono/zod-openapi";
 
 export const PersonConnectionParamsSchema = z.object({
   id: z.uuid().openapi({ param: { name: "id", in: "path" } }),

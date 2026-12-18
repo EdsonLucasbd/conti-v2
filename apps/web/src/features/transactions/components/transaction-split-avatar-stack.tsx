@@ -1,4 +1,4 @@
-import type { PersonOutput } from "@openmonetis/validators/people";
+import type { PersonOutput } from "@conti/validators/people";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 

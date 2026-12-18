@@ -1,6 +1,6 @@
 "use client";
 
-import { BRAZIL_TIME_ZONE } from "@openmonetis/shared/date-time";
+import { BRAZIL_TIME_ZONE } from "@conti/shared/date-time";
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import * as React from "react";
 import { type DayButton, DayPicker, getDefaultClassNames, type Locale } from "react-day-picker";

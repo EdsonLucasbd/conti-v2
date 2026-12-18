@@ -6,7 +6,7 @@ import type {
   GoalOutput,
   RemovedGoalContributionOutput,
   UpdateGoalInput,
-} from "@openmonetis/validators/goals";
+} from "@conti/validators/goals";
 import { requestApiWithResponseMessage as request } from "@/lib/api-client";
 
 export function getGoals() {

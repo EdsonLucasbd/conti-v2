@@ -1,4 +1,4 @@
-import type { BudgetRuleTargets } from "@openmonetis/domain/budget-rule";
+import type { BudgetRuleTargets } from "@conti/domain/budget-rule";
 import { BookOpenText, ChevronDown, CircleDashed, Wallet } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";

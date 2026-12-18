@@ -1,4 +1,4 @@
-import type { DashboardAccountOutput } from "@openmonetis/validators/dashboard";
+import type { DashboardAccountOutput } from "@conti/validators/dashboard";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";

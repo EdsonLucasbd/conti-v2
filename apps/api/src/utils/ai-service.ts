@@ -1,9 +1,9 @@
 import { createHmac } from "node:crypto";
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
-import { aiToolFailureCodes } from "@openmonetis/domain/ai-tools";
-import type { ApiSuccess } from "@openmonetis/shared/api";
-import type { AiProviderModel } from "@openmonetis/validators/ai-providers";
-import type { AiToolJobOutput, AiToolOutput } from "@openmonetis/validators/ai-tools";
+import type { AiProvider } from "@conti/domain/ai-providers";
+import { aiToolFailureCodes } from "@conti/domain/ai-tools";
+import type { ApiSuccess } from "@conti/shared/api";
+import type { AiProviderModel } from "@conti/validators/ai-providers";
+import type { AiToolJobOutput, AiToolOutput } from "@conti/validators/ai-tools";
 import { z } from "zod";
 import type { AiChatRunEvent, AiChatRunner } from "../services/ai-chats.service";
 import type { AiDiagnosisRunner } from "../services/ai-diagnoses.service";
@@ -33,7 +33,7 @@ type AiServiceGateway = AiProvidersGateway & AiDiagnosisRunner & AiChatRunner & 
 
 /**
  * Client for the internal AI service. Users are identified there only by an HMAC of their id, so
- * the service holding vendor sign-ins never learns which OpenMonetis account a home belongs to.
+ * the service holding vendor sign-ins never learns which Conti account a home belongs to.
  */
 export function createAiServiceGateway(options: {
   enabled: boolean;

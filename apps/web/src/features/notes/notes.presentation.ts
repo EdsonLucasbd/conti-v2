@@ -1,5 +1,5 @@
-import { dateOnlyToSafeInstant, formatDateInBrazil } from "@openmonetis/shared/date-time";
-import type { NoteOutput } from "@openmonetis/validators/notes";
+import { dateOnlyToSafeInstant, formatDateInBrazil } from "@conti/shared/date-time";
+import type { NoteOutput } from "@conti/validators/notes";
 import { CalendarCheck2, FileText, ListChecks, type LucideIcon } from "lucide-react";
 
 export const noteKindLabels: Record<NoteOutput["kind"], string> = {

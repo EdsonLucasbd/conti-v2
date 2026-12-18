@@ -1,4 +1,4 @@
-import { resolveCardClosingRule } from "@openmonetis/domain/cards";
+import { resolveCardClosingRule } from "@conti/domain/cards";
 import {
   calculateDashboardInstallmentExpenses,
   calculateInstallmentAnticipation,
@@ -12,9 +12,9 @@ import {
   isInstallmentPaid,
   simulateInstallmentPayoff,
   simulateInstallmentPurchase,
-} from "@openmonetis/domain/installments";
-import { deriveTransactionPeriod } from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/installments";
+import { deriveTransactionPeriod } from "@conti/domain/transactions";
+import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import type {
   CreateInstallmentAnticipationInput,
   DashboardInstallmentExpensesOutput,
@@ -30,7 +30,7 @@ import type {
   SimulateInstallmentPurchaseInput,
   UndoInstallmentAnticipationInput,
   UndoInstallmentAnticipationOutput,
-} from "@openmonetis/validators/installments";
+} from "@conti/validators/installments";
 import { badRequest, conflict, notFound } from "../utils/errors";
 
 type InstallmentQuoteRecord = {

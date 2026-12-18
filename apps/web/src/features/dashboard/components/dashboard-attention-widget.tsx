@@ -1,5 +1,5 @@
-import type { DashboardAttentionSeverity } from "@openmonetis/domain/dashboard";
-import type { DashboardAttentionItemOutput } from "@openmonetis/validators/dashboard";
+import type { DashboardAttentionSeverity } from "@conti/domain/dashboard";
+import type { DashboardAttentionItemOutput } from "@conti/validators/dashboard";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";

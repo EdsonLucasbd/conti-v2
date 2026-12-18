@@ -1,4 +1,4 @@
-import { formatDateInBrazil } from "@openmonetis/shared/date-time";
+import { formatDateInBrazil } from "@conti/shared/date-time";
 
 export const activePersonConnectionLabel = "Conta conectada";
 export const claimedPersonConnectionInvitationLabel = "Confirmação bilateral";

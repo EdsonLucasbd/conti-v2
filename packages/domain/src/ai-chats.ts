@@ -17,7 +17,7 @@ export type AiChatFailureCode = (typeof aiChatFailureCodes)[number];
 
 export const aiChatMessageMaximumLength = 4_000;
 export const aiChatTitleMaximumLength = 80;
-/** Previous messages sent with each question; older ones stay only in OpenMonetis. */
+/** Previous messages sent with each question; older ones stay only in Conti. */
 export const aiChatHistoryLimit = 20;
 export const aiChatDailyMessageLimit = 100;
 export const aiChatListLimit = 50;

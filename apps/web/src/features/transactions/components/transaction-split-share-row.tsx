@@ -1,4 +1,4 @@
-import type { PersonOutput } from "@openmonetis/validators/people";
+import type { PersonOutput } from "@conti/validators/people";
 import { BadgeCheck, Link2 } from "lucide-react";
 import { CurrentUserBadge } from "@/components/current-user-badge";
 import { MoneyValue } from "@/components/money-value";

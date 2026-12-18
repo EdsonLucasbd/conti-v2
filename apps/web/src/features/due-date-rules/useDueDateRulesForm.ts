@@ -1,7 +1,7 @@
 import {
   type DueDateRulesOutput,
   SaveDueDateRulesInputSchema,
-} from "@openmonetis/validators/due-date-rules";
+} from "@conti/validators/due-date-rules";
 import { useForm } from "@tanstack/react-form";
 import { useState } from "react";
 import { toast } from "sonner";

@@ -1,4 +1,4 @@
-import { getCurrentYearInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentYearInBrazil } from "@conti/shared/date-time";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";

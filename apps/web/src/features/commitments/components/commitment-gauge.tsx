@@ -1,4 +1,4 @@
-import type { CommitmentsOutput } from "@openmonetis/validators/commitments";
+import type { CommitmentsOutput } from "@conti/validators/commitments";
 import { useId } from "react";
 import {
   commitmentGaugeBands,

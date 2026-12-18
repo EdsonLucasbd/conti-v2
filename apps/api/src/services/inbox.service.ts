@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { resolveCardClosingRule } from "@openmonetis/domain/cards";
+import { resolveCardClosingRule } from "@conti/domain/cards";
 import {
   assertInboxItemTransition,
   assertInboxItemUnlink,
@@ -13,15 +13,15 @@ import {
   planInboxSuggestedConfirmations,
   resolveUniqueInboxSourceMatch,
   summarizePendingInboxBySource,
-} from "@openmonetis/domain/inbox";
-import { resolveInboxRules } from "@openmonetis/domain/inbox-rules";
+} from "@conti/domain/inbox";
+import { resolveInboxRules } from "@conti/domain/inbox-rules";
 import {
   getReconciliationWindow,
   isInboxReconcilable,
   rankReconciliationCandidates,
-} from "@openmonetis/domain/reconciliation";
-import { deriveTransactionPeriod, type TransactionOrigin } from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/reconciliation";
+import { deriveTransactionPeriod, type TransactionOrigin } from "@conti/domain/transactions";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import type {
   CompanionInboxItemInput,
   ConfirmSuggestedInboxItemsOutput,
@@ -35,8 +35,8 @@ import type {
   InboxSuggestedConfirmationsOutput,
   InboxSuggestedConfirmationsQuery,
   ListInboxItemsQuery,
-} from "@openmonetis/validators/inbox";
-import type { TransactionInput, TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/validators/inbox";
+import type { TransactionInput, TransactionOutput } from "@conti/validators/transactions";
 import { ApiError, badRequest, conflict, notFound } from "../utils/errors";
 import { availableInboxRuleCandidates, type InboxRulesRepository } from "./inbox-rules.service";
 

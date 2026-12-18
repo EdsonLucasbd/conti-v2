@@ -6,7 +6,7 @@ import {
 } from "@/features/transactions/transactions.presentation";
 
 export const Route = createFileRoute("/cards_/$cardId")({
-  head: () => ({ meta: [{ title: "Fatura do cartão · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Fatura do cartão · Conti" }] }),
   component: CardInvoicesRoute,
   validateSearch: validateCardInvoiceSearch,
 });

@@ -1,4 +1,4 @@
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
+import type { AiProvider } from "@conti/domain/ai-providers";
 import { queryOptions } from "@tanstack/react-query";
 import { getAiProviderLogin, getAiProviders } from "./ai-providers.api";
 

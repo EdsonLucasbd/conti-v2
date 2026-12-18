@@ -7,14 +7,14 @@ import {
   deriveAiChatTitle,
   isAiChatStreamingExpired,
   selectAiChatHistory,
-} from "@openmonetis/domain/ai-chats";
-import type { AiDataScope } from "@openmonetis/domain/ai-data-sharing";
+} from "@conti/domain/ai-chats";
+import type { AiDataScope } from "@conti/domain/ai-data-sharing";
 import {
   type AiDiagnosisVoice,
   calculateFinancialHealth,
   defaultAiDiagnosisVoice,
-} from "@openmonetis/domain/ai-diagnoses";
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
+} from "@conti/domain/ai-diagnoses";
+import type { AiProvider } from "@conti/domain/ai-providers";
 import type {
   AiChatMessageOutput,
   AiChatOutput,
@@ -25,7 +25,7 @@ import type {
   RegenerateAiChatReplyInput,
   SendAiChatMessageInput,
   UpdateAiChatInput,
-} from "@openmonetis/validators/ai-chats";
+} from "@conti/validators/ai-chats";
 import { aiVoiceInstructions } from "../utils/ai-voices";
 import { badRequest, conflict, notFound } from "../utils/errors";
 import {
@@ -154,7 +154,7 @@ type ReplyRun = {
 
 function chatInstructions(voice: AiDiagnosisVoice) {
   return [
-    "You are the financial assistant of OpenMonetis, a personal finance manager, chatting with the user.",
+    "You are the financial assistant of Conti, a personal finance manager, chatting with the user.",
     "Always answer in Brazilian Portuguese (pt-BR) using Markdown: short paragraphs, and lists or",
     "tables when they help. Write amounts in BRL as R$ 1.234,56.",
     ...aiVoiceInstructions(voice),
@@ -164,7 +164,7 @@ function chatInstructions(voice: AiDiagnosisVoice) {
     "profanity and never comment on other people named in the data.",
     "Use only the financial data provided and the conversation. Never invent numbers and never claim",
     "to have changed any data. If the data does not answer the question, say so plainly and point",
-    "to where in OpenMonetis the user can check.",
+    "to where in Conti the user can check.",
     "You have no tools: you cannot run commands, read files, browse or call any service. Never write",
     "tool calls or command output; if asked to, say you only answer from the data provided.",
     "Present suggestions as general guidance, never as professional investment, tax or legal advice.",

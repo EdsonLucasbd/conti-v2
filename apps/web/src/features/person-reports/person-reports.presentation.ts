@@ -4,16 +4,16 @@ import {
   type PersonReportScheduleFrequency,
   type PersonReportSchedulePeriod,
   type PersonReportScheduleRule,
-} from "@openmonetis/domain/person-reports";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
-import type { PersonOutput } from "@openmonetis/validators/people";
+} from "@conti/domain/person-reports";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
+import type { PersonOutput } from "@conti/validators/people";
 import type {
   PersonReportCommitmentOutput,
   PersonReportComparisonOutput,
   PersonReportDeliveryOutput,
   PersonReportGroupOutput,
   PersonReportLineOutput,
-} from "@openmonetis/validators/person-reports";
+} from "@conti/validators/person-reports";
 import { personPaymentMethodLabels } from "../people/people.presentation";
 
 export function getPersonReportGroupLabel(

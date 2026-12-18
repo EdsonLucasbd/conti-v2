@@ -5,7 +5,7 @@ import type {
   TransactionImportMatchesOutput,
   TransactionImportPreview,
   TransactionImportResult,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import ExcelJS from "exceljs";
 import { createTestApiClient } from "./test-support/api-client";
 import { withIntegrationDatabase } from "./test-support/integration-database";
@@ -19,7 +19,7 @@ test("OFX and spreadsheet imports persist reviewed data, deduplicate and undo ow
     const api = await createTestApiClient();
     const owner = await api.register();
     const stranger = await api.register();
-    const { db, transactions } = await import("@openmonetis/db");
+    const { db, transactions } = await import("@conti/db");
     const { eq } = await import("drizzle-orm");
     async function apiResponse() {
       return api.request("/transactions/imports/preview", owner, "POST", {
@@ -313,7 +313,7 @@ test("OFX and spreadsheet imports persist reviewed data, deduplicate and undo ow
     await t.test(
       "reconciling settles a pending transaction with the statement and undo restores it",
       async () => {
-        const { transactionImportReconciliations } = await import("@openmonetis/db");
+        const { transactionImportReconciliations } = await import("@conti/db");
         const target = await api.account(owner);
         const pending = await api.data<{ recordId: string }>(
           await api.request("/transactions", owner, "POST", {

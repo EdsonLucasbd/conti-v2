@@ -1,4 +1,4 @@
-import type { TransactionInput } from "@openmonetis/validators/transactions";
+import type { TransactionInput } from "@conti/validators/transactions";
 import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";

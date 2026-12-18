@@ -1,4 +1,3 @@
-import { z } from "@hono/zod-openapi";
 import {
   applicationThemes,
   darkPalettes,
@@ -7,8 +6,9 @@ import {
   notificationDueSoonDayOptions,
   startPageDestinations,
   transactionPageSizeOptions,
-} from "@openmonetis/domain/preferences";
-import { paymentMethods } from "@openmonetis/domain/transactions";
+} from "@conti/domain/preferences";
+import { paymentMethods } from "@conti/domain/transactions";
+import { z } from "@hono/zod-openapi";
 
 const NotificationDueSoonDaysSchema = z.union(
   notificationDueSoonDayOptions.map((days) => z.literal(days)) as [

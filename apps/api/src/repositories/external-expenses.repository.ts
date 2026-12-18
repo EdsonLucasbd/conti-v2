@@ -14,16 +14,16 @@ import {
   transactionSplits,
   transactions,
   user,
-} from "@openmonetis/db";
-import { createEstablishmentNameKey } from "@openmonetis/domain/establishments";
+} from "@conti/db";
+import { createEstablishmentNameKey } from "@conti/domain/establishments";
 import {
   calculateExternalInstallmentAllocationTotal,
   calculateExternalInstallmentTotal,
   canUpdateExternalExpenseSnapshot,
   type ExternalExpenseSnapshot,
   preserveExternalExpenseInstallmentBoundary,
-} from "@openmonetis/domain/external-expenses";
-import { getPeriodEndDate } from "@openmonetis/domain/transactions";
+} from "@conti/domain/external-expenses";
+import { getPeriodEndDate } from "@conti/domain/transactions";
 import {
   and,
   asc,

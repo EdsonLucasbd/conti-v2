@@ -2,30 +2,30 @@ import {
   type CardClosingOffsetMode,
   type CardClosingRuleType,
   resolveCardClosingRule,
-} from "@openmonetis/domain/cards";
+} from "@conti/domain/cards";
 import type {
   ExternalExpenseSnapshot,
   ExternalExpenseSourceKind,
   ExternalExpenseStatus,
-} from "@openmonetis/domain/external-expenses";
-import { canReviewExternalExpense } from "@openmonetis/domain/external-expenses";
+} from "@conti/domain/external-expenses";
+import { canReviewExternalExpense } from "@conti/domain/external-expenses";
 import {
   canDeliverRecurringOccurrence,
   getRecurringDueDate,
   getRecurringOccurrenceDeliveryDate,
   projectRecurringMonthAllocations,
   type RecurringAllocationRule,
-} from "@openmonetis/domain/recurring-expenses";
-import { deriveTransactionPeriod } from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/recurring-expenses";
+import { deriveTransactionPeriod } from "@conti/domain/transactions";
+import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import type {
   ExternalExpenseOutput,
   ExternalExpensePageOutput,
   ExternalExpenseSummaryOutput,
   ImportExternalExpenseInput,
   ListExternalExpensesQuery,
-} from "@openmonetis/validators/external-expenses";
-import type { TransactionInput, TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/validators/external-expenses";
+import type { TransactionInput, TransactionOutput } from "@conti/validators/transactions";
 import { badRequest, conflict, notFound } from "../utils/errors";
 
 export type ExternalExpenseRecord = {

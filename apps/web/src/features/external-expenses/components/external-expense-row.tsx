@@ -1,4 +1,4 @@
-import type { ExternalExpenseOutput } from "@openmonetis/validators/external-expenses";
+import type { ExternalExpenseOutput } from "@conti/validators/external-expenses";
 
 import {
   Banknote,

@@ -1,4 +1,4 @@
-import type { TagOutput } from "@openmonetis/validators/tags";
+import type { TagOutput } from "@conti/validators/tags";
 import { ApiClientError } from "@/lib/api-client";
 export function getTagErrorMessage(error: unknown) {
   return error instanceof ApiClientError && error.code === "tag_name_conflict"

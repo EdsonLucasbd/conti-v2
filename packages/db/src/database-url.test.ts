@@ -16,18 +16,18 @@ test("builds the local URL from the shared PostgreSQL settings", () => {
 
 test("uses one external URL for local processes", () => {
   assert.equal(
-    resolveDatabaseUrl({ EXTERNAL_DATABASE_URL: "postgres://external.example/openmonetis" }),
-    "postgres://external.example/openmonetis",
+    resolveDatabaseUrl({ EXTERNAL_DATABASE_URL: "postgres://external.example/conti" }),
+    "postgres://external.example/conti",
   );
 });
 
 test("requires the Compose-provided URL in production", () => {
   assert.equal(
     resolveDatabaseUrl({
-      DATABASE_URL: "postgres://db:5432/openmonetis",
+      DATABASE_URL: "postgres://db:5432/conti",
       NODE_ENV: "production",
     }),
-    "postgres://db:5432/openmonetis",
+    "postgres://db:5432/conti",
   );
   assert.throws(
     () => resolveDatabaseUrl({ NODE_ENV: "production" }),

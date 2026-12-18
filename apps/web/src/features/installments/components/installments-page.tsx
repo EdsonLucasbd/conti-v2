@@ -1,5 +1,5 @@
-import { isInstallmentEligibleForPayoff } from "@openmonetis/domain/installments";
-import type { InstallmentPurchaseSimulationOutput } from "@openmonetis/validators/installments";
+import { isInstallmentEligibleForPayoff } from "@conti/domain/installments";
+import type { InstallmentPurchaseSimulationOutput } from "@conti/validators/installments";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Calculator, CalendarClock, RefreshCw, SearchX, ShoppingBag } from "lucide-react";

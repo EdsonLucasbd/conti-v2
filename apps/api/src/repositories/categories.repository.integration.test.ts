@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
-import { ListCategoryTrendsQuerySchema } from "@openmonetis/validators/category-trends";
+import { ListCategoryTrendsQuerySchema } from "@conti/validators/category-trends";
 import {
   ListTransactionsQuerySchema,
   TransactionInputSchema,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 
 // Opt-in: migrate and exercise real repositories in a dedicated development database.
 test("subcategory hierarchy, ownership, filters and totals persist together", {
@@ -22,7 +22,7 @@ test("subcategory hierarchy, ownership, filters and totals persist together", {
   assert.notEqual(process.env.NODE_ENV, "production");
   const connectionUrl = new URL(process.env.TEST_DATABASE_URL ?? resolveDatabaseUrl());
   const admin = new Pool({ connectionString: connectionUrl.toString() });
-  const databaseName = `openmonetis_categories_test_${Date.now()}`;
+  const databaseName = `conti_categories_test_${Date.now()}`;
   const originalExternalUrl = process.env.EXTERNAL_DATABASE_URL;
   const originalNodeEnv = process.env.NODE_ENV;
   let applicationPool: { end(): Promise<void> } | undefined;
@@ -31,7 +31,7 @@ test("subcategory hierarchy, ownership, filters and totals persist together", {
     connectionUrl.pathname = `/${databaseName}`;
     process.env.NODE_ENV = "test";
     process.env.EXTERNAL_DATABASE_URL = connectionUrl.toString();
-    const { db, pool, ...schema } = await import("@openmonetis/db");
+    const { db, pool, ...schema } = await import("@conti/db");
     applicationPool = pool;
     await migrate(db, {
       migrationsFolder: new URL("../../../../packages/db/drizzle", import.meta.url).pathname,

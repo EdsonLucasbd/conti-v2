@@ -6,7 +6,7 @@ import {
 } from "@/features/transactions/transactions.presentation";
 
 export const Route = createFileRoute("/accounts_/$accountId")({
-  head: () => ({ meta: [{ title: "Extrato da conta · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Extrato da conta · Conti" }] }),
   component: AccountStatementRoute,
   validateSearch: validateAccountStatementSearch,
 });

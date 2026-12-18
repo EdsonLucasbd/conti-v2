@@ -3,7 +3,7 @@ import {
   type AiDataScope,
   aiDataScopesRequiringTransactions,
   aiDiagnosisTransactionsLimit,
-} from "@openmonetis/domain/ai-data-sharing";
+} from "@conti/domain/ai-data-sharing";
 import { AiDataSharingApiError } from "./ai-data-sharing.api";
 
 /** Descriptions stay short enough to fit one line in the two-column grid. */

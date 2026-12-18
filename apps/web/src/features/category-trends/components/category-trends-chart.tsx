@@ -1,4 +1,4 @@
-import type { CategoryTrendsOutput } from "@openmonetis/validators/category-trends";
+import type { CategoryTrendsOutput } from "@conti/validators/category-trends";
 import { useMemo, useState } from "react";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";

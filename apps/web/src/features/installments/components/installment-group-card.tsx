@@ -1,8 +1,8 @@
-import { isInstallmentEligibleForPayoff } from "@openmonetis/domain/installments";
+import { isInstallmentEligibleForPayoff } from "@conti/domain/installments";
 import type {
   InstallmentGroupOutput,
   InstallmentPayoffSimulationOutput,
-} from "@openmonetis/validators/installments";
+} from "@conti/validators/installments";
 import { Image } from "@unpic/react";
 import { AlertTriangle, ChevronRight, CircleCheck, MessageSquareMore } from "lucide-react";
 import { useState } from "react";

@@ -10,11 +10,8 @@ import {
   compareCardCycleSpendingByPerson,
   createCardDraft,
   resolveCardClosingRule,
-} from "@openmonetis/domain/cards";
-import {
-  type DueDateRulesReader,
-  emptyDueDateRulesReader,
-} from "@openmonetis/domain/due-date-rules";
+} from "@conti/domain/cards";
+import { type DueDateRulesReader, emptyDueDateRulesReader } from "@conti/domain/due-date-rules";
 import {
   addMonthsToPeriod,
   deriveTransactionPeriod,
@@ -22,14 +19,14 @@ import {
   listRecurrenceDatesInPeriod,
   type PaymentMethod,
   type RecurrenceFrequency,
-} from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/transactions";
+import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import type {
   CardOutput,
   CreateCardInput,
   ReplaceCardInput,
   UpdateCardInput,
-} from "@openmonetis/validators/cards";
+} from "@conti/validators/cards";
 import { conflict, notFound } from "../utils/errors";
 
 type CardRecord = {
@@ -81,7 +78,7 @@ type CardInvoiceStateRecord = {
   dueDate: string | null;
   originalDueDate?: string | null;
   dueDateRuleExcluded?: boolean;
-  dueDateAdjustment?: import("@openmonetis/domain/due-date-rules").DueDateAdjustmentDetails | null;
+  dueDateAdjustment?: import("@conti/domain/due-date-rules").DueDateAdjustmentDetails | null;
   datesCustomized: boolean;
 };
 

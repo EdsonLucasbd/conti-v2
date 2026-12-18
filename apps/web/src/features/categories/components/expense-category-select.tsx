@@ -1,4 +1,4 @@
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import type { CategoryOutput } from "@conti/validators/categories";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";
 import { MobileSelectContent as SelectContent } from "@/components/forms/mobile-select-content";
 import { SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

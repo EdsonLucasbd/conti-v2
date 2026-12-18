@@ -4,8 +4,8 @@ import {
   getCurrentPeriodInBrazil,
   getPeriodEndDateString,
   periodToSafeInstant,
-} from "@openmonetis/shared/date-time";
-import type { AccountOutput, CreateAccountInput } from "@openmonetis/validators/accounts";
+} from "@conti/shared/date-time";
+import type { AccountOutput, CreateAccountInput } from "@conti/validators/accounts";
 import { getLogoLabel } from "@/lib/logo-catalog";
 
 export { formatCurrency, parseCurrencyInput } from "@/lib/money-presentation";

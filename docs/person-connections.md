@@ -1,7 +1,7 @@
 # Conexões entre pessoas e gastos externos
 
 As conexões entre pessoas ligam uma pessoa externa cadastrada por um usuário (dono) à conta de outro
-usuário na mesma instalação do OpenMonetis (destinatário). Com a conexão ativa, despesas lançadas
+usuário na mesma instalação do Conti (destinatário). Com a conexão ativa, despesas lançadas
 para aquela pessoa — avulsas, parceladas ou recorrentes — aparecem como **gastos externos** na conta
 do destinatário para que ele decida importar ou ignorar.
 

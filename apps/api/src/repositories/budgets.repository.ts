@@ -9,9 +9,9 @@ import {
   recurringTransactionSplits,
   transactionSplits,
   transactions,
-} from "@openmonetis/db";
-import { resolveCardClosingRule } from "@openmonetis/domain/cards";
-import { getPeriodEndDateString } from "@openmonetis/shared/date-time";
+} from "@conti/db";
+import { resolveCardClosingRule } from "@conti/domain/cards";
+import { getPeriodEndDateString } from "@conti/shared/date-time";
 import { and, asc, eq, gte, isNull, lte, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { BudgetRuleStore, BudgetsRepository } from "../services/budgets.service";

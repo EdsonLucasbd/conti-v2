@@ -45,12 +45,10 @@ test("configured real storage protects signed objects and enforces web CORS", {
     requestChecksumCalculation: "WHEN_REQUIRED",
     maxAttempts: 2,
   });
-  const prefix = `openmonetis-infrastructure-tests/${randomUUID()}`;
+  const prefix = `conti-infrastructure-tests/${randomUUID()}`;
   const keys = [`${prefix}/pending.pdf`, `${prefix}/committed.pdf`];
   const versions = new Map<string, string>();
-  const bytes = new TextEncoder().encode(
-    "%PDF-1.7\nOpenMonetis disposable infrastructure test\n%%EOF",
-  );
+  const bytes = new TextEncoder().encode("%PDF-1.7\nConti disposable infrastructure test\n%%EOF");
   const { attachmentStorage: storage } = await import("./utils/storage");
   let downloadUrl: string | undefined;
   try {

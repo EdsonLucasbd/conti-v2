@@ -1,8 +1,4 @@
-import {
-  type CreateTagInput,
-  CreateTagInputSchema,
-  type TagOutput,
-} from "@openmonetis/validators/tags";
+import { type CreateTagInput, CreateTagInputSchema, type TagOutput } from "@conti/validators/tags";
 import { useForm } from "@tanstack/react-form";
 import { Check } from "lucide-react";
 import { useId, useState } from "react";

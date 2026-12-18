@@ -1,7 +1,4 @@
-import type {
-  TransactionActionScope,
-  TransactionOutput,
-} from "@openmonetis/validators/transactions";
+import type { TransactionActionScope, TransactionOutput } from "@conti/validators/transactions";
 import { CheckCircle2, Circle, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { MobileFormContent as DialogContent } from "@/components/forms/mobile-form-content";

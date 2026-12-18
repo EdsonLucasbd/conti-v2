@@ -1,4 +1,4 @@
-import { maximumTransactionTags } from "@openmonetis/domain/tags";
+import { maximumTransactionTags } from "@conti/domain/tags";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";

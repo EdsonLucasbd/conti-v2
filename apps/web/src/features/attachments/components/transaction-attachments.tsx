@@ -1,4 +1,4 @@
-import type { AttachmentOutput } from "@openmonetis/validators/attachments";
+import type { AttachmentOutput } from "@conti/validators/attachments";
 import { useQuery } from "@tanstack/react-query";
 import { FileImage, FileText, RefreshCw, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";

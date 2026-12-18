@@ -1,4 +1,4 @@
-import type { TransactionInput } from "@openmonetis/validators/transactions";
+import type { TransactionInput } from "@conti/validators/transactions";
 import { Plus } from "lucide-react";
 import { MobileRecordSelect } from "@/components/forms/mobile-record-select";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";

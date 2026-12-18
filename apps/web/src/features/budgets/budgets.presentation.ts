@@ -1,5 +1,5 @@
-import { formatDateInBrazil, periodToSafeInstant } from "@openmonetis/shared/date-time";
-import type { BudgetOutput } from "@openmonetis/validators/budgets";
+import { formatDateInBrazil, periodToSafeInstant } from "@conti/shared/date-time";
+import type { BudgetOutput } from "@conti/validators/budgets";
 
 export const budgetStatusLabels: Record<BudgetOutput["status"], string> = {
   onTrack: "Dentro do limite",

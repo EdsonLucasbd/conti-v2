@@ -3,7 +3,7 @@ import { RecurringTransactionsReportPage } from "@/features/recurring-transactio
 import { validateRecurringTransactionsSearch } from "@/features/recurring-transactions/recurring-transactions.presentation";
 
 export const Route = createFileRoute("/reports/recurring-transactions")({
-  head: () => ({ meta: [{ title: "Lançamentos recorrentes · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Lançamentos recorrentes · Conti" }] }),
   component: RecurringTransactionsReportRoute,
   validateSearch: validateRecurringTransactionsSearch,
 });

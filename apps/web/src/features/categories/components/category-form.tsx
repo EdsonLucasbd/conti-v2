@@ -2,11 +2,11 @@ import type {
   CategoryOutput,
   CreateCategoryInput,
   ReplaceCategoryInput,
-} from "@openmonetis/validators/categories";
+} from "@conti/validators/categories";
 import {
   CreateCategoryInputSchema,
   ReplaceCategoryInputSchema,
-} from "@openmonetis/validators/categories";
+} from "@conti/validators/categories";
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { useId, useState } from "react";

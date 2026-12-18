@@ -1,4 +1,4 @@
-import type { FinancialDistributionOutput } from "@openmonetis/validators/financial-distribution";
+import type { FinancialDistributionOutput } from "@conti/validators/financial-distribution";
 import { Link } from "@tanstack/react-router";
 import { ChartPie, ChevronDown, ChevronRight } from "lucide-react";
 import { useState } from "react";

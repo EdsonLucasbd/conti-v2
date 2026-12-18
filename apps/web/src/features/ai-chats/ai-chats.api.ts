@@ -7,7 +7,7 @@ import type {
   RegenerateAiChatReplyInput,
   SendAiChatMessageInput,
   UpdateAiChatInput,
-} from "@openmonetis/validators/ai-chats";
+} from "@conti/validators/ai-chats";
 import { ApiClientError, apiUrl, requestApi } from "@/lib/api-client";
 
 export class AiChatsApiError extends ApiClientError {

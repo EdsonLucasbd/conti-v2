@@ -1,7 +1,7 @@
 import {
   type MobileShortcutDestination,
   mobileShortcutDestinations,
-} from "@openmonetis/domain/preferences";
+} from "@conti/domain/preferences";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "@tanstack/react-router";
 import {

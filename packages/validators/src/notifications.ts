@@ -1,5 +1,5 @@
+import { notificationSeverities } from "@conti/domain/notifications";
 import { z } from "@hono/zod-openapi";
-import { notificationSeverities } from "@openmonetis/domain/notifications";
 
 const periodSchema = z.string().regex(/^[1-9]\d{3}-(0[1-9]|1[0-2])$/);
 const notificationKeySchema = z.string().trim().min(1).max(220);

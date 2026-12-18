@@ -1,4 +1,4 @@
-import type { AiDiagnosesOutput } from "@openmonetis/validators/ai-diagnoses";
+import type { AiDiagnosesOutput } from "@conti/validators/ai-diagnoses";
 import { type QueryClient, queryOptions } from "@tanstack/react-query";
 import { aiProvidersQueryOptions } from "@/features/ai-providers/ai-providers.queries";
 import { getAiDiagnoses, getAiDiagnosis } from "./ai-diagnoses.api";

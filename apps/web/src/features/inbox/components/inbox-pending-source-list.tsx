@@ -1,4 +1,4 @@
-import type { InboxPageOutput } from "@openmonetis/validators/inbox";
+import type { InboxPageOutput } from "@conti/validators/inbox";
 
 import { Image } from "@unpic/react";
 import { CreditCard, Landmark } from "lucide-react";

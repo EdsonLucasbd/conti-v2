@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   CreatedMobilePairingCodeOutputSchema,
   CreateMobilePairingCodeInputSchema,
@@ -9,7 +8,8 @@ import {
   MobilePairingStatusOutputSchema,
   MobileSessionOutputSchema,
   MobileSessionParamsSchema,
-} from "@openmonetis/validators/mobile-pairing";
+} from "@conti/validators/mobile-pairing";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { MobilePairingService } from "../services/mobile-pairing.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as errorSchema, validationHook } from "../utils/openapi";

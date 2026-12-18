@@ -1,4 +1,4 @@
-import type { BudgetOverviewOutput } from "@openmonetis/validators/budgets";
+import type { BudgetOverviewOutput } from "@conti/validators/budgets";
 import { CalendarClock, ReceiptText, TriangleAlert, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
 import {

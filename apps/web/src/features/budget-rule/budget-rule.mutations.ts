@@ -1,9 +1,9 @@
-import type { BudgetBucket } from "@openmonetis/domain/budget-rule";
+import type { BudgetBucket } from "@conti/domain/budget-rule";
 import type {
   BudgetRuleItemOutput,
   ClassifyBudgetRuleItemInput,
   UpdateBudgetRuleSettingsInput,
-} from "@openmonetis/validators/budget-rule";
+} from "@conti/validators/budget-rule";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { refreshFinancialQueries } from "@/lib/financial-query-invalidation";
 import {

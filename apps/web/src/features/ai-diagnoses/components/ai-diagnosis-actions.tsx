@@ -1,5 +1,5 @@
-import type { AiDiagnosisActionKind } from "@openmonetis/domain/ai-diagnoses";
-import type { AiDiagnosisResultOutput } from "@openmonetis/validators/ai-diagnoses";
+import type { AiDiagnosisActionKind } from "@conti/domain/ai-diagnoses";
+import type { AiDiagnosisResultOutput } from "@conti/validators/ai-diagnoses";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,

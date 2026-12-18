@@ -3,7 +3,7 @@ import {
   getIdempotencyKeyExpiration,
   hasValidIdempotencyKeyFormat,
   normalizeIdempotencyKey,
-} from "@openmonetis/domain/idempotency";
+} from "@conti/domain/idempotency";
 import { badRequest, conflict } from "../utils/errors";
 
 type IdempotencyKeyRecord = {

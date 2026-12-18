@@ -1,4 +1,4 @@
-import type { ListAttachmentsQuery } from "@openmonetis/validators/attachments";
+import type { ListAttachmentsQuery } from "@conti/validators/attachments";
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import {
   getAttachments,

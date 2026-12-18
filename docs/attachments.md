@@ -1,6 +1,6 @@
 # Anexos e storage S3
 
-O OpenMonetis aceita anexos (comprovantes, notas fiscais e imagens) vinculados a lançamentos e
+O Conti aceita anexos (comprovantes, notas fiscais e imagens) vinculados a lançamentos e
 anotações quando um bucket S3 privado está configurado. Os arquivos são enviados diretamente do
 navegador ao storage por URL assinada e validados pela API antes de serem promovidos para uso
 definitivo.

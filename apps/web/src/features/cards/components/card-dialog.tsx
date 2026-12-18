@@ -1,5 +1,5 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CardOutput, CreateCardInput, ReplaceCardInput } from "@openmonetis/validators/cards";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CardOutput, CreateCardInput, ReplaceCardInput } from "@conti/validators/cards";
 import { MobileFormContent as DialogContent } from "@/components/forms/mobile-form-content";
 import { MobileFormDialog as Dialog } from "@/components/forms/mobile-form-dialog";
 import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";

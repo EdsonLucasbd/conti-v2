@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   DueDateRuleHolidaysQuerySchema,
   DueDateRuleHolidaysSchema,
@@ -8,7 +7,8 @@ import {
   DueDateRulesPreviewSchema,
   SaveDueDateRulesInputSchema,
   SetDueDateExceptionInputSchema,
-} from "@openmonetis/validators/due-date-rules";
+} from "@conti/validators/due-date-rules";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { DueDateRulesService } from "../services/due-date-rules.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema, validationHook } from "../utils/openapi";

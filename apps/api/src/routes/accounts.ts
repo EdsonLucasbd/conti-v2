@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   AccountBalanceAdjustmentOutputSchema,
   AccountBalanceAdjustmentPreviewSchema,
@@ -12,7 +11,8 @@ import {
   CreateAccountInputSchema,
   ReplaceAccountInputSchema,
   UpdateAccountInputSchema,
-} from "@openmonetis/validators/accounts";
+} from "@conti/validators/accounts";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { AccountsService } from "../services/accounts.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

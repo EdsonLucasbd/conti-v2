@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   CompanionDeviceAuthenticationErrorSchema,
   CompanionDeviceVerificationOutputSchema,
@@ -7,7 +6,8 @@ import {
   CreatedDeviceTokenOutputSchema,
   DeviceTokenOutputSchema,
   DeviceTokenParamsSchema,
-} from "@openmonetis/validators/device-tokens";
+} from "@conti/validators/device-tokens";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { DeviceTokensService } from "../services/device-tokens.service";
 import type { ApiVariables } from "../types/context";
 import {

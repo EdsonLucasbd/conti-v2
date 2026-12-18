@@ -1,4 +1,4 @@
-import type { PersonReportOutput } from "@openmonetis/validators/person-reports";
+import type { PersonReportOutput } from "@conti/validators/person-reports";
 import ExcelJS from "exceljs";
 import { getReportGroupLabel, getReportLineAmount } from "./person-report-format";
 

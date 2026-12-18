@@ -4,7 +4,7 @@ import { AppShell } from "@/components/navigation/app-shell";
 import { TransactionImportContainer } from "@/features/transactions/components/transaction-import-container";
 
 export const Route = createFileRoute("/transactions_/import")({
-  head: () => ({ meta: [{ title: "Importar lançamentos · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Importar lançamentos · Conti" }] }),
   component: TransactionImportRoute,
 });
 

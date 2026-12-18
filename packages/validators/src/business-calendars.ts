@@ -1,9 +1,9 @@
-import { z } from "@hono/zod-openapi";
-import { recurringHolidayMaximumCount } from "@openmonetis/domain/business-calendars";
+import { recurringHolidayMaximumCount } from "@conti/domain/business-calendars";
 import {
   assertDueDateCalendarHasBusinessDays,
   DueDateRuleError,
-} from "@openmonetis/domain/due-date-rules";
+} from "@conti/domain/due-date-rules";
+import { z } from "@hono/zod-openapi";
 
 const MonthDaySchema = z
   .string()

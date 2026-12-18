@@ -8,10 +8,7 @@ import {
 test("device token QR value uses the versioned Companion protocol", () => {
   const token = `opm_${"a".repeat(43)}`;
 
-  assert.equal(
-    formatDeviceTokenQrCodeValue(token),
-    `openmonetis://companion/token?v=1&token=${token}`,
-  );
+  assert.equal(formatDeviceTokenQrCodeValue(token), `conti://companion/token?v=1&token=${token}`);
 });
 
 test("device token activity names the capture window", () => {

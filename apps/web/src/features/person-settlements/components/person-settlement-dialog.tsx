@@ -1,8 +1,8 @@
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import {
   type CreatePersonSettlementInput,
   CreatePersonSettlementInputSchema,
-} from "@openmonetis/validators/person-settlements";
+} from "@conti/validators/person-settlements";
 import { useForm } from "@tanstack/react-form";
 import { useId, useState } from "react";
 import { MobileDatePicker as DatePicker } from "@/components/forms/mobile-date-picker";

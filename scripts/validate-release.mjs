@@ -67,9 +67,9 @@ if (!readme.includes(`version-${readmeBadgeVersion}-`)) {
   fail(`O badge de versão do README.md não usa ${version}.`);
 }
 
-const exampleVersion = environmentExample.match(/^OPENMONETIS_VERSION=(.*)$/m)?.[1];
+const exampleVersion = environmentExample.match(/^CONTI_VERSION=(.*)$/m)?.[1];
 if (exampleVersion !== version) {
-  fail(`.env.example usa OPENMONETIS_VERSION=${exampleVersion ?? ""}; esperado ${version}.`);
+  fail(`.env.example usa CONTI_VERSION=${exampleVersion ?? ""}; esperado ${version}.`);
 }
 
 if (tag !== undefined) {

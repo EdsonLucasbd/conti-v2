@@ -1,9 +1,9 @@
-import { formatDateInBrazil, periodToSafeInstant } from "@openmonetis/shared/date-time";
+import { formatDateInBrazil, periodToSafeInstant } from "@conti/shared/date-time";
 import {
   maximumPersonAvatarDataUrlLength,
   type PersonFinancialSummaryOutput,
   type PersonOutput,
-} from "@openmonetis/validators/people";
+} from "@conti/validators/people";
 
 export type PersonPaymentMethod =
   PersonFinancialSummaryOutput["paymentMethods"][number]["paymentMethod"];

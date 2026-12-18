@@ -1,10 +1,10 @@
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import type { CategoryOutput } from "@conti/validators/categories";
 import type {
   CreateInboxRuleInput,
   InboxRuleOutput,
   ReplaceInboxRuleInput,
-} from "@openmonetis/validators/inbox-rules";
-import type { PersonOutput } from "@openmonetis/validators/people";
+} from "@conti/validators/inbox-rules";
+import type { PersonOutput } from "@conti/validators/people";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Plus, RefreshCw, Workflow } from "lucide-react";
 import { useState } from "react";

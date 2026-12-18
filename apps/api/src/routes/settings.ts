@@ -1,12 +1,12 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   DeleteSettingsAccountInputSchema,
   DeleteSettingsAccountOutputSchema,
   ResetSettingsInputSchema,
   ResetSettingsOutputSchema,
   SettingsSecurityOutputSchema,
-} from "@openmonetis/validators/settings";
+} from "@conti/validators/settings";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { SettingsService } from "../services/settings.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

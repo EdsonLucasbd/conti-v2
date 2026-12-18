@@ -1,4 +1,4 @@
-import { aiProviderLoginMethodByProvider } from "@openmonetis/domain/ai-providers";
+import { aiProviderLoginMethodByProvider } from "@conti/domain/ai-providers";
 import { createCliEnvironment } from "../utils/env";
 import { runCommand } from "../utils/process";
 import {

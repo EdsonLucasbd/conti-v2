@@ -7,12 +7,12 @@ import {
   hasDeviceTokenFormat,
   isDeviceTokenExpiringSoon,
   normalizeDeviceTokenName,
-} from "@openmonetis/domain/device-tokens";
+} from "@conti/domain/device-tokens";
 import type {
   CreateDeviceTokenInput,
   CreatedDeviceTokenOutput,
   DeviceTokenOutput,
-} from "@openmonetis/validators/device-tokens";
+} from "@conti/validators/device-tokens";
 import { conflict, notFound } from "../utils/errors";
 
 type DeviceTokenRecord = {

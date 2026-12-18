@@ -2,7 +2,7 @@ import type {
   StopBudgetRuleInput,
   UpdateBudgetInput,
   UpdateBudgetRuleInput,
-} from "@openmonetis/validators/budgets";
+} from "@conti/validators/budgets";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { refreshFinancialQueries } from "@/lib/financial-query-invalidation";
 import {

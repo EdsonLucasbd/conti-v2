@@ -1,11 +1,11 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   AiDiagnosesOutputSchema,
   AiDiagnosisOutputSchema,
   AiDiagnosisParamsSchema,
   CreateAiDiagnosisInputSchema,
-} from "@openmonetis/validators/ai-diagnoses";
+} from "@conti/validators/ai-diagnoses";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { AiDiagnosesService } from "../services/ai-diagnoses.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

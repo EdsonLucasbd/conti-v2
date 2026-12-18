@@ -11,7 +11,7 @@ Preferências, no menu de tema do cabeçalho ou na busca (Ctrl K).
 | --- | --- |
 | Lista de temas válidos por modo | `lightPalettes` e `darkPalettes` em `packages/domain/src/preferences.ts` |
 | Contrato da API (`lightPalette`, `darkPalette`) | `packages/validators/src/preferences.ts` |
-| Colunas `light_palette` e `dark_palette` | `user_preferences`, como `text` com padrão `openmonetis` |
+| Colunas `light_palette` e `dark_palette` | `user_preferences`, como `text` com padrão `conti` |
 | Cores de cada tema | `apps/web/src/styles/palettes/<família>.css`, importado em `palettes.css` |
 | Aplicação na página | `apps/web/src/components/theme-provider.tsx` |
 | Nomes exibidos | `apps/web/src/features/preferences/preferences.presentation.ts` |
@@ -29,7 +29,7 @@ com a raiz em `.dark` e troca `--background` por preto e as superfícies (`--car
 tema escuro. No modo claro a opção não muda nada.
 
 As colunas são texto, não enum do PostgreSQL: o domínio é a única lista. Adicionar ou retirar um
-tema não exige migration, e um tema retirado que ainda esteja salvo volta ao padrão `openmonetis`
+tema não exige migration, e um tema retirado que ainda esteja salvo volta ao padrão `conti`
 na leitura (`normalizeUserPreferences`). A API recusa com 400 um tema fora da lista do seu modo.
 
 No navegador, a página raiz recebe a classe do modo e `data-palette="<tema>-<modo>"`, por exemplo
@@ -60,7 +60,7 @@ falhar, a página volta ao tema salvo e mostra um aviso.
 2. **Cores.** Crie ou edite `apps/web/src/styles/palettes/<família>.css` (kebab-case) e importe o
    arquivo em `palettes.css`. Cada tema declara suas próprias cores no escopo
    `[data-palette="<tema>-<modo>"]`. Os tokens derivados (material, destaque, foco) vêm de
-   `palettes/openmonetis.css` e não precisam ser repetidos.
+   `palettes/conti.css` e não precisam ser repetidos.
 3. **Menus de um tema claro.** Menus e listas abertas usam sempre as cores escuras. Um tema claro
    também declara `[data-palette="<tema>-light"] .dark`, normalmente no mesmo bloco da versão
    escura da família.
@@ -100,7 +100,7 @@ Todo tema precisa manter, medido como no WCAG 2.2:
 Cores que o tema original reserva para destaques de terminal costumam precisar de ajuste para virar
 texto. Prefira `color-mix(in oklch, <cor> N%, <foreground>)` a uma cor nova, para manter o tom da
 paleta. Exceções ficam em `exceptions`, no teste de contraste, sempre com o motivo; hoje só a
-primeira série do OpenMonetis claro, o coral da marca.
+primeira série do Conti claro, o coral da marca.
 
 ## Verificação
 

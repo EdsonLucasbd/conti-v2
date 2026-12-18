@@ -1,4 +1,4 @@
-import type { BudgetBucket } from "@openmonetis/domain/budget-rule";
+import type { BudgetBucket } from "@conti/domain/budget-rule";
 import { PiggyBank, ShieldCheck, Sparkles } from "lucide-react";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { cn } from "@/lib/utils";

@@ -2,12 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PublicOnlyRoute } from "@/components/auth/public-only-route";
 import { SignupForm } from "@/components/auth/signup-form";
-import { OpenMonetisLogo } from "@/components/openmonetis-logo";
+import { ContiLogo } from "@/components/conti-logo";
 import { Button } from "@/components/ui/button";
 import { authConfigQueryOptions } from "@/features/auth-config/auth-config.queries";
 
 export const Route = createFileRoute("/signup")({
-  head: () => ({ meta: [{ title: "Criar conta · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Criar conta · Conti" }] }),
   component: SignupPage,
 });
 
@@ -21,7 +21,7 @@ function SignupPage() {
           className="atmospheric-wash absolute top-1/2 left-1/2 -z-10 size-[min(42rem,90vw)] -translate-x-1/2 -translate-y-1/2 opacity-55"
         />
         <Link to="/">
-          <OpenMonetisLogo />
+          <ContiLogo />
         </Link>
         <section className="w-full max-w-md rounded-card border border-border bg-background/85 p-6 backdrop-blur-md sm:p-8">
           <h1 className="mt-3 font-heading text-4xl font-normal">

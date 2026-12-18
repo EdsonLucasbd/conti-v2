@@ -1,8 +1,8 @@
-import type { RecurrenceFrequency } from "@openmonetis/domain/transactions";
+import type { RecurrenceFrequency } from "@conti/domain/transactions";
 import {
   type RecurringTransactionsSearch,
   RecurringTransactionsSearchSchema,
-} from "@openmonetis/validators/recurring-transactions";
+} from "@conti/validators/recurring-transactions";
 
 export const recurringStatusLabels = {
   active: "Ativa",

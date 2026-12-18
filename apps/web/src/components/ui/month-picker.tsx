@@ -1,4 +1,4 @@
-import { getCurrentYearInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentYearInBrazil } from "@conti/shared/date-time";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";

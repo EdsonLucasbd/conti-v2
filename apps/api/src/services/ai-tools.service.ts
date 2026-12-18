@@ -1,9 +1,9 @@
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
+import type { AiProvider } from "@conti/domain/ai-providers";
 import type {
   AiToolEventAction,
   AiToolEventStatus,
   AiToolFailureCode,
-} from "@openmonetis/domain/ai-tools";
+} from "@conti/domain/ai-tools";
 import type {
   ActivateAiToolInput,
   AiToolEventOutput,
@@ -12,7 +12,7 @@ import type {
   AiToolOutput,
   AiToolsOutput,
   InstallAiToolInput,
-} from "@openmonetis/validators/ai-tools";
+} from "@conti/validators/ai-tools";
 import { conflict, forbidden, notFound, serviceUnavailable } from "../utils/errors";
 
 /** The AI service, which keeps the CLI builds; `canaryUserId` names whose sign-in tests one. */

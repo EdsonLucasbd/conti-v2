@@ -1,4 +1,4 @@
-import type { EstablishmentLogoSearchResult } from "@openmonetis/validators/establishments";
+import type { EstablishmentLogoSearchResult } from "@conti/validators/establishments";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Image } from "@unpic/react";
 import { LoaderCircle } from "lucide-react";

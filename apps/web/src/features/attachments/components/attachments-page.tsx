@@ -1,7 +1,4 @@
-import type {
-  AttachmentListItemOutput,
-  ListAttachmentsQuery,
-} from "@openmonetis/validators/attachments";
+import type { AttachmentListItemOutput, ListAttachmentsQuery } from "@conti/validators/attachments";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { FileSearch, Loader2, Paperclip, RefreshCw, Trash2, TriangleAlert } from "lucide-react";

@@ -1,14 +1,14 @@
 /*
- * OpenMonetis service worker.
+ * Conti service worker.
  *
  * Caches only the static shell (hashed build assets, fonts, icons and brand images) so the
  * installed app opens instantly and shows a branded screen without network. Pages and API
  * responses are never stored: they carry private financial data (`Cache-Control: private,
  * no-store`) and always go to the network.
  */
-const SHELL_CACHE = "openmonetis-shell-v1";
-const ASSET_CACHE = "openmonetis-assets-v1";
-const STATIC_CACHE = "openmonetis-static-v1";
+const SHELL_CACHE = "conti-shell-v1";
+const ASSET_CACHE = "conti-assets-v1";
+const STATIC_CACHE = "conti-static-v1";
 const KNOWN_CACHES = [SHELL_CACHE, ASSET_CACHE, STATIC_CACHE];
 const OFFLINE_URL = "/offline.html";
 const SHELL_FILES = [
@@ -16,7 +16,7 @@ const SHELL_FILES = [
   "/manifest.json",
   "/favicon.svg",
   "/icon-192.png",
-  "/images/openmonetis-mark.svg",
+  "/images/conti-mark.svg",
 ];
 /** Hashed files never change; older builds are trimmed past this many entries. */
 const MAX_ASSET_ENTRIES = 160;
@@ -43,7 +43,7 @@ self.addEventListener("activate", (event) => {
       const names = await caches.keys();
       await Promise.all(
         names
-          .filter((name) => name.startsWith("openmonetis-") && !KNOWN_CACHES.includes(name))
+          .filter((name) => name.startsWith("conti-") && !KNOWN_CACHES.includes(name))
           .map((name) => caches.delete(name)),
       );
       if (self.registration.navigationPreload) await self.registration.navigationPreload.enable();

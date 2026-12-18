@@ -1,7 +1,7 @@
 import type {
   NotificationsOutput,
   UpdateNotificationStateInput,
-} from "@openmonetis/validators/notifications";
+} from "@conti/validators/notifications";
 import { requestApi } from "@/lib/api-client";
 
 export function getNotifications() {

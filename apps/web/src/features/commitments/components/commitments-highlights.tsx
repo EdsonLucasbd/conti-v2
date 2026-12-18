@@ -1,4 +1,4 @@
-import type { CommitmentsOutput } from "@openmonetis/validators/commitments";
+import type { CommitmentsOutput } from "@conti/validators/commitments";
 import { CalendarCheck, Gauge, Lock, TrendingDown, TrendingUp, Wallet } from "lucide-react";
 import { MoneyValue } from "@/components/money-value";
 import { StatCard } from "@/components/stat-card";

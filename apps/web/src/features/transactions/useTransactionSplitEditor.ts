@@ -6,7 +6,7 @@ import {
   rebalanceTwoAmountShares,
   rebalanceTwoPercentageShares,
   splitAmountEqually,
-} from "@openmonetis/domain/transactions";
+} from "@conti/domain/transactions";
 import { useQuery } from "@tanstack/react-query";
 
 import { useState } from "react";

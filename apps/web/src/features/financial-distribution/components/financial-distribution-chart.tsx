@@ -1,4 +1,4 @@
-import type { FinancialDistributionOutput } from "@openmonetis/validators/financial-distribution";
+import type { FinancialDistributionOutput } from "@conti/validators/financial-distribution";
 import { Link } from "@tanstack/react-router";
 import { Download, Workflow } from "lucide-react";
 import { useRef, useState } from "react";

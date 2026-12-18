@@ -1,4 +1,4 @@
-import type { DashboardWidgetId } from "@openmonetis/domain/dashboard";
+import type { DashboardWidgetId } from "@conti/domain/dashboard";
 import { ChevronDown, ChevronUp, PanelsTopLeft } from "lucide-react";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";

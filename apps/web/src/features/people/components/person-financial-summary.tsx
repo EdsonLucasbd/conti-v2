@@ -1,4 +1,4 @@
-import type { PersonFinancialSummaryOutput } from "@openmonetis/validators/people";
+import type { PersonFinancialSummaryOutput } from "@conti/validators/people";
 import {
   Banknote,
   Barcode,

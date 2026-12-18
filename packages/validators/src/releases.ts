@@ -1,5 +1,5 @@
+import { releaseSectionTypes } from "@conti/domain/releases";
 import { z } from "@hono/zod-openapi";
-import { releaseSectionTypes } from "@openmonetis/domain/releases";
 
 export const SemanticVersionSchema = z
   .string()

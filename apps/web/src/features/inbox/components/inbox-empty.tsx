@@ -1,4 +1,4 @@
-import type { InboxItemStatus } from "@openmonetis/domain/inbox";
+import type { InboxItemStatus } from "@conti/domain/inbox";
 
 import { CircleCheck } from "lucide-react";
 import type { CSSProperties } from "react";

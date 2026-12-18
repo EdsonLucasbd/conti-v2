@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaultAdminPersonAvatarUrl } from "@openmonetis/domain/people";
+import { defaultAdminPersonAvatarUrl } from "@conti/domain/people";
 import {
   createSettingsService,
   type SettingsRepository,

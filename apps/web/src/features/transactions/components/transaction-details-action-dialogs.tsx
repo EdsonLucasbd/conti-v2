@@ -1,4 +1,4 @@
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import type { Dispatch, SetStateAction } from "react";
 import {
   AlertDialog,

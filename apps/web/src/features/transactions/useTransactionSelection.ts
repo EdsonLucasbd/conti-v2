@@ -1,8 +1,8 @@
 import {
   isTransactionSelectionItemSelectable,
   summarizeTransactionSelection,
-} from "@openmonetis/domain/transactions";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/domain/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { useEffect, useRef, useState } from "react";
 
 function visibleAmount(transaction: TransactionOutput) {

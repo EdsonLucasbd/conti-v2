@@ -5,19 +5,19 @@ import {
   createAdminPersonDraft,
   createExternalPersonDraft,
   PersonStatusRuleError,
-} from "@openmonetis/domain/people";
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
+} from "@conti/domain/people";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
 import type {
   CreatePersonInput,
   PersonFinancialSummaryOutput,
   PersonOutput,
   ReplacePersonInput,
   UpdatePersonInput,
-} from "@openmonetis/validators/people";
+} from "@conti/validators/people";
 import type {
   ListTransactionsQuery,
   PaginatedTransactionsOutput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import { badRequest, notFound } from "../utils/errors";
 
 export type PersonRecord = {

@@ -1,7 +1,4 @@
-import type {
-  ReplaceInboxRuleInput,
-  SetInboxRuleActiveInput,
-} from "@openmonetis/validators/inbox-rules";
+import type { ReplaceInboxRuleInput, SetInboxRuleActiveInput } from "@conti/validators/inbox-rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { inboxKeys } from "@/features/inbox/inbox.queries";
 import {

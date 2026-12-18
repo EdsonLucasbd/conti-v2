@@ -1,4 +1,4 @@
-import type { ReleaseSectionType } from "@openmonetis/domain/releases";
+import type { ReleaseSectionType } from "@conti/domain/releases";
 import type { ReleaseCatalogEntry } from "../services/releases.service";
 
 const sectionTypesByHeading: Record<string, ReleaseSectionType> = {

@@ -1,4 +1,4 @@
-import type { PersonBalanceOutput } from "@openmonetis/validators/person-settlements";
+import type { PersonBalanceOutput } from "@conti/validators/person-settlements";
 import { CircleCheck, Clock, PiggyBank } from "lucide-react";
 
 const personBalanceIcons = {

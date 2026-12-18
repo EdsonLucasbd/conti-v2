@@ -1,9 +1,9 @@
-import { z } from "@hono/zod-openapi";
 import {
   paymentMethods,
   recurrenceFrequencies,
   validateTransactionSplits,
-} from "@openmonetis/domain/transactions";
+} from "@conti/domain/transactions";
+import { z } from "@hono/zod-openapi";
 
 const periodSchema = z.string().regex(/^[1-9]\d{3}-(0[1-9]|1[0-2])$/);
 const dateSchema = z.iso.date().regex(/^[1-9]\d{3}-/);

@@ -1,7 +1,7 @@
 import type {
   UpdateUserPreferencesInput,
   UserPreferencesOutput,
-} from "@openmonetis/validators/preferences";
+} from "@conti/validators/preferences";
 import { ApiClientError, requestApi } from "@/lib/api-client";
 
 export class PreferencesApiError extends ApiClientError {

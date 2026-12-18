@@ -70,6 +70,6 @@ test("each unknown stored value falls back to its own default, keeping the valid
 test("palettes only exist in their own mode", () => {
   const result = normalizeUserPreferences({ lightPalette: "nord", darkPalette: "githubDimmed" });
 
-  assert.equal(result.lightPalette, "openmonetis", "nord is a dark-only palette");
+  assert.equal(result.lightPalette, "conti", "nord is a dark-only palette");
   assert.equal(result.darkPalette, "githubDimmed");
 });

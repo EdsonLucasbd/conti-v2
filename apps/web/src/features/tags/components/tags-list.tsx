@@ -1,4 +1,4 @@
-import type { TagOutput, TagsReportOutput } from "@openmonetis/validators/tags";
+import type { TagOutput, TagsReportOutput } from "@conti/validators/tags";
 import { Link } from "@tanstack/react-router";
 import { Archive, ArchiveRestore, ArrowUpRight, Pencil, Trash2 } from "lucide-react";
 import { MoneyValue } from "@/components/money-value";

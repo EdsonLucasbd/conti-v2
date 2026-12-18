@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="apps/web/public/images/openmonetis-mark.svg" width="112" alt="Símbolo do OpenMonetis" />
+  <img src="apps/web/public/images/conti-mark.svg" width="112" alt="Símbolo do Conti" />
 </p>
 
-<h1 align="center">OpenMonetis</h1>
+<h1 align="center">Conti</h1>
 
 <p align="center">
   Gerenciador de finanças pessoais self-hosted, feito para acompanhar sua vida financeira com
@@ -13,7 +13,6 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-Sustainable%20Use%201.0-f97316" alt="Licença Sustainable Use 1.0" /></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.24.0-f97316" alt="Versão 0.24.0" /></a>
   <img src="https://img.shields.io/badge/Docker-self--hosted-2496ED?logo=docker&logoColor=white" alt="Aplicação self-hosted com Docker" />
-  <a href="https://github.com/sponsors/felipegcoutinho"><img src="https://img.shields.io/badge/apoie-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="Apoie pelo GitHub Sponsors" /></a>
 </p>
 
 <p align="center">
@@ -25,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="apps/web/public/images/dashboard.png" width="1000" alt="Dashboard mensal do OpenMonetis" />
+  <img src="apps/web/public/images/dashboard.png" width="1000" alt="Dashboard mensal do Conti" />
 </p>
 
 ## O que você encontra
@@ -63,7 +62,7 @@ Tenha Git e Docker com o plugin Compose instalados.
 ### Linux e macOS
 
 ```bash
-curl -fsSL https://github.com/felipegcoutinho/openmonetis-v2/raw/refs/heads/main/install.sh | bash
+curl -fsSL https://github.com/EdsonLucasbd/conti-v2/raw/refs/heads/main/install.sh | bash
 ```
 
 ### Windows
@@ -71,15 +70,21 @@ curl -fsSL https://github.com/felipegcoutinho/openmonetis-v2/raw/refs/heads/main
 No PowerShell, com o Docker Desktop em execução:
 
 ```powershell
-irm https://github.com/felipegcoutinho/openmonetis-v2/raw/refs/heads/main/install.ps1 | iex
+irm https://github.com/EdsonLucasbd/conti-v2/raw/refs/heads/main/install.ps1 | iex
 ```
 
 Abra [http://localhost:7002](http://localhost:7002) e crie sua conta. Antes de executar um script
 remoto, você pode revisar o [`install.sh`](install.sh) ou o [`install.ps1`](install.ps1).
 
+Para reutilizar uma instalação existente, configure `CONTI_DB_VOLUME` no `.env` com o nome
+do volume PostgreSQL já existente. Os volumes opcionais de IA podem ser reaproveitados com
+`CONTI_AI_HOMES_VOLUME` e `CONTI_AI_TOOLS_VOLUME`. Faça um backup antes de atualizar.
+As imagens e versões deste fork precisam estar publicadas no GitHub para a instalação rápida
+funcionar com Conti.
+
 Os instaladores usam a versão publicada mais recente e fixam a tag do checkout e das imagens. Para
-escolher outra versão publicada, troque `| bash` por `| OPENMONETIS_VERSION=0.12.0 bash` no
-comando acima (no Windows, defina `$env:OPENMONETIS_VERSION` antes). Atualizações seguem o guia de produção
+escolher outra versão publicada, troque `| bash` por `| CONTI_VERSION=0.12.0 bash` no
+comando acima (no Windows, defina `$env:CONTI_VERSION` antes). Atualizações seguem o guia de produção
 abaixo. Após criar a primeira conta, configure `DISABLE_SIGNUP=true`
 para fechar novos cadastros por senha e Google, mantendo o login das contas existentes.
 
@@ -88,7 +93,7 @@ Para publicar a aplicação com HTTPS, storage privado e segredos próprios, con
 
 ## Antes de usar
 
-- O OpenMonetis é self-hosted: banco, storage, HTTPS, atualizações e backups são responsabilidade de
+- O Conti é self-hosted: banco, storage, HTTPS, atualizações e backups são responsabilidade de
   quem mantém a instalação.
 - Não existe integração com Open Finance. Os dados são inseridos manualmente, por planilha/OFX ou
   pelo fluxo de revisão do Companion.
@@ -106,8 +111,8 @@ Para publicar a aplicação com HTTPS, storage privado e segredos próprios, con
 Tenha Node.js 22.12 ou superior, preferencialmente uma versão LTS, Git e Docker com o plugin Compose instalados.
 
 ```bash
-git clone https://github.com/felipegcoutinho/openmonetis-v2.git
-cd openmonetis-v2
+git clone https://github.com/EdsonLucasbd/conti-v2.git
+cd conti-v2
 
 corepack enable
 corepack prepare pnpm@11.25.0 --activate
@@ -123,7 +128,7 @@ A aplicação web fica em `http://localhost:7002`, a API em `http://localhost:70
 opcional em `http://localhost:7003` e o PostgreSQL em `127.0.0.1:7000`.
 
 Para explorar a aplicação com dados, `pnpm db:test-user` cria no banco local o usuário de teste
-`teste@openmonetis.local` (senha `openmonetis-teste`) com seis meses de dados demonstrativos; veja o
+`teste@conti.local` (senha `conti-teste`) com seis meses de dados demonstrativos; veja o
 [guia de testes](docs/testing.md).
 
 Comandos de validação:
@@ -220,16 +225,15 @@ detalhes e as convenções no [`guia de arquitetura`](docs/architecture.md).
   pareamento por QR Code e `Idempotency-Key`;
 - [`docs/device-token-secret.md`](docs/device-token-secret.md): geração e rotação do segredo do Companion;
 - [`docs/ai-diagnoses.md`](docs/ai-diagnoses.md): assistente de IA, permissões de dados, serviço
-  `openmonetis-ai` e atualização das CLIs;
+  `conti-ai` e atualização das CLIs;
 - [`docs/themes.md`](docs/themes.md): modo, temas de cada modo, como adicionar um tema e regras de contraste.
 
-## Apoie o projeto
+## Origem
 
-O OpenMonetis é desenvolvido de forma independente. Se ele é útil para você, considere apoiar pelo
-[GitHub Sponsors](https://github.com/sponsors/felipegcoutinho). O apoio ajuda a manter o
-desenvolvimento e não muda nada no que o aplicativo oferece.
+O Conti é um fork do [OpenMonetis](https://github.com/felipegcoutinho/openmonetis-v2),
+criado por Felipe Coutinho. Os créditos e termos originais permanecem na licença.
 
 ## Licença
 
-O OpenMonetis usa a [Sustainable Use License 1.0](LICENSE). O uso pessoal, não comercial e interno é
+O Conti usa a [Sustainable Use License 1.0](LICENSE). O uso pessoal, não comercial e interno é
 permitido; exploração comercial exige autorização separada do titular.

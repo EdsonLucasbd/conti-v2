@@ -3,7 +3,7 @@ import {
   noteItemsMaximumCount,
   noteItemTextMaximumLength,
   ReplaceNoteInputSchema,
-} from "@openmonetis/validators/notes";
+} from "@conti/validators/notes";
 import { useForm } from "@tanstack/react-form";
 
 import { useId, useImperativeHandle, useState } from "react";

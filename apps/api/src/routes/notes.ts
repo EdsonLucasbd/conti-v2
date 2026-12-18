@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   ArchiveNoteInputSchema,
   CreateNoteInputSchema,
@@ -12,7 +11,8 @@ import {
   ReplaceNoteInputSchema,
   SetNoteItemCompletionInputSchema,
   SetTaskCompletionInputSchema,
-} from "@openmonetis/validators/notes";
+} from "@conti/validators/notes";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { NotesService } from "../services/notes.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

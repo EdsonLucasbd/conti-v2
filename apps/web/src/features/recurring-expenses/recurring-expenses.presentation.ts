@@ -1,5 +1,5 @@
-import type { RecurrenceFrequency } from "@openmonetis/domain/transactions";
-import { dateOnlyToSafeInstant, formatDateInBrazil } from "@openmonetis/shared/date-time";
+import type { RecurrenceFrequency } from "@conti/domain/transactions";
+import { dateOnlyToSafeInstant, formatDateInBrazil } from "@conti/shared/date-time";
 
 export const recurringFrequencyLabels: Record<RecurrenceFrequency, string> = {
   weekly: "Semanal",

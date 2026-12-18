@@ -1,4 +1,4 @@
-import type { AdjustAccountBalanceInput } from "@openmonetis/validators/accounts";
+import type { AdjustAccountBalanceInput } from "@conti/validators/accounts";
 import { queryOptions } from "@tanstack/react-query";
 import { keepPreviousDataForRecord } from "@/lib/query-placeholder";
 import {

@@ -1,11 +1,11 @@
-import { type DebtPaymentMethod, debtPaymentMethods } from "@openmonetis/domain/debts";
-import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import { type DebtPaymentMethod, debtPaymentMethods } from "@conti/domain/debts";
+import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@conti/shared/date-time";
+import type { CategoryOutput } from "@conti/validators/categories";
 import {
   DebtInstallmentPaymentInputSchema,
   type DebtOutput,
   DebtPaymentInputSchema,
-} from "@openmonetis/validators/debts";
+} from "@conti/validators/debts";
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "@unpic/react";

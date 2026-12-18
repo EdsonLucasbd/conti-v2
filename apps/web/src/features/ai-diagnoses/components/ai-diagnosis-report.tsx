@@ -1,5 +1,5 @@
-import type { AiDiagnosisSectionTone } from "@openmonetis/domain/ai-diagnoses";
-import type { AiDiagnosisOutput } from "@openmonetis/validators/ai-diagnoses";
+import type { AiDiagnosisSectionTone } from "@conti/domain/ai-diagnoses";
+import type { AiDiagnosisOutput } from "@conti/validators/ai-diagnoses";
 import {
   ChartNoAxesCombined,
   CircleAlert,
@@ -161,8 +161,8 @@ export function AiDiagnosisReport({
                   <span className="font-medium font-mono text-foreground">{modelLabel}</span> em{" "}
                   {formatDiagnosisDate(diagnosis.completedAt ?? diagnosis.createdAt)}, no estilo{" "}
                   {aiDiagnosisVoiceLabels[diagnosis.voice]}. Dados enviados:{" "}
-                  {formatSharedScopes(diagnosis.sharedScopes)}. Os números vêm do OpenMonetis; o
-                  texto é uma interpretação e não substitui orientação profissional.
+                  {formatSharedScopes(diagnosis.sharedScopes)}. Os números vêm do Conti; o texto é
+                  uma interpretação e não substitui orientação profissional.
                 </p>
               </div>
             </CardContent>

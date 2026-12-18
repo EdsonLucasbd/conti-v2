@@ -5,7 +5,7 @@ import {
   darkPalettes,
   type LightPalette,
   lightPalettes,
-} from "@openmonetis/domain/preferences";
+} from "@conti/domain/preferences";
 import { ScriptOnce } from "@tanstack/react-router";
 import {
   createContext,
@@ -49,18 +49,18 @@ const ThemeProviderContext = createContext<ThemeProviderState | undefined>(undef
 
 const defaultAppearance: Appearance = {
   theme: "system",
-  lightPalette: "openmonetis",
-  darkPalette: "openmonetis",
+  lightPalette: "conti",
+  darkPalette: "conti",
   dashboardAtmosphere: true,
   amoledDark: false,
 };
 
 const storageKeys = {
-  theme: "openmonetis-theme",
-  lightPalette: "openmonetis-light-palette",
-  darkPalette: "openmonetis-dark-palette",
-  dashboardAtmosphere: "openmonetis-dashboard-atmosphere",
-  amoledDark: "openmonetis-amoled-dark",
+  theme: "conti-theme",
+  lightPalette: "conti-light-palette",
+  darkPalette: "conti-dark-palette",
+  dashboardAtmosphere: "conti-dashboard-atmosphere",
+  amoledDark: "conti-amoled-dark",
 } as const satisfies Record<keyof Appearance, string>;
 
 function readStoredAppearance(): Appearance {

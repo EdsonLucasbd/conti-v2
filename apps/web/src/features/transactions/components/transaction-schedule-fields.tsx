@@ -1,8 +1,5 @@
-import { recurrenceFrequencies } from "@openmonetis/domain/transactions";
-import {
-  maximumInstallmentCount,
-  minimumInstallmentCount,
-} from "@openmonetis/validators/transactions";
+import { recurrenceFrequencies } from "@conti/domain/transactions";
+import { maximumInstallmentCount, minimumInstallmentCount } from "@conti/validators/transactions";
 import { useQuery } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import { useState } from "react";

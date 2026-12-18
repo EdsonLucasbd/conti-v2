@@ -1,4 +1,4 @@
-import type { ExternalExpenseOutput } from "@openmonetis/validators/external-expenses";
+import type { ExternalExpenseOutput } from "@conti/validators/external-expenses";
 
 export function createDefaultsFor(item: ExternalExpenseOutput) {
   const snapshot = item.snapshot;

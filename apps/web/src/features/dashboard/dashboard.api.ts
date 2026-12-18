@@ -4,7 +4,7 @@ import type {
   DashboardSnapshotOutput,
   DashboardWidgetPreferencesInput,
   DashboardWidgetPreferencesOutput,
-} from "@openmonetis/validators/dashboard";
+} from "@conti/validators/dashboard";
 import { requestApi } from "@/lib/api-client";
 
 export async function getDashboardSnapshot(period: string) {

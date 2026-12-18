@@ -1,5 +1,5 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
-import type { PersonOutput, ReplacePersonInput } from "@openmonetis/validators/people";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
+import type { PersonOutput, ReplacePersonInput } from "@conti/validators/people";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "@unpic/react";
 import { CalendarDays, type LucideIcon, Mail, MessageSquareText, Pencil } from "lucide-react";

@@ -1,10 +1,10 @@
-import { type DebtPaymentMethod, debtPaymentMethods } from "@openmonetis/domain/debts";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+import { type DebtPaymentMethod, debtPaymentMethods } from "@conti/domain/debts";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import {
   CreateBillPaymentInputSchema,
   type DashboardBill,
   type DashboardBillsOutput,
-} from "@openmonetis/validators/bills";
+} from "@conti/validators/bills";
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "@unpic/react";

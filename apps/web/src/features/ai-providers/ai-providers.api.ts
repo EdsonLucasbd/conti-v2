@@ -1,10 +1,10 @@
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
+import type { AiProvider } from "@conti/domain/ai-providers";
 import type {
   AiProviderLoginOutput,
   AiProviderOutput,
   AiProvidersOutput,
   UpdateAiProviderInput,
-} from "@openmonetis/validators/ai-providers";
+} from "@conti/validators/ai-providers";
 import { ApiClientError, requestApi } from "@/lib/api-client";
 
 export class AiProvidersApiError extends ApiClientError {

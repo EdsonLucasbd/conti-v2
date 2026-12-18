@@ -1,7 +1,7 @@
 import type {
   RecurringExpensesOutput,
   UpdateRecurringExpenseInput,
-} from "@openmonetis/validators/recurring-expenses";
+} from "@conti/validators/recurring-expenses";
 import { requestApi } from "@/lib/api-client";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {

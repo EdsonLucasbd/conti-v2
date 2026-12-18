@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ChangePasswordInputSchema, SignupFormInputSchema } from "@openmonetis/validators/auth";
+import { ChangePasswordInputSchema, SignupFormInputSchema } from "@conti/validators/auth";
 
 test("accepts matching signup passwords", () => {
   assert.equal(

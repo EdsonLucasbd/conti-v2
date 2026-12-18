@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import type { CategoryOutput } from "@conti/validators/categories";
 import {
   applyImportMatch,
   changeRowType,

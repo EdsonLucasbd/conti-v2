@@ -11,11 +11,11 @@ import {
   recurringTransactionSplits,
   transactionSplits,
   transactions,
-} from "@openmonetis/db";
+} from "@conti/db";
 import {
   invoiceAdjustmentCategoryName,
   invoicePaymentCategoryName,
-} from "@openmonetis/domain/categories";
+} from "@conti/domain/categories";
 import { and, asc, desc, eq, inArray, isNotNull, isNull, lte, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { InvoicesRepository } from "../services/invoices.service";

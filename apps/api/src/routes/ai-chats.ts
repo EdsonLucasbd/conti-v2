@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   AiChatOutputSchema,
   AiChatParamsSchema,
@@ -10,7 +9,8 @@ import {
   RegenerateAiChatReplyInputSchema,
   SendAiChatMessageInputSchema,
   UpdateAiChatInputSchema,
-} from "@openmonetis/validators/ai-chats";
+} from "@conti/validators/ai-chats";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { Context } from "hono";
 import { streamSSE } from "hono/streaming";
 import type { AiChatsService } from "../services/ai-chats.service";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SettlementError } from "@openmonetis/domain/settlements";
+import { SettlementError } from "@conti/domain/settlements";
 import { type BillsRepository, createBillsService } from "./bills.service";
 
 const owner = "owner";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CreateCardInputSchema, UpdateCardInputSchema } from "@openmonetis/validators/cards";
+import { CreateCardInputSchema, UpdateCardInputSchema } from "@conti/validators/cards";
 import { type CardsRepository, createCardsService } from "./cards.service";
 
 test("card option is validated and partial updates do not reset an omitted option", () => {

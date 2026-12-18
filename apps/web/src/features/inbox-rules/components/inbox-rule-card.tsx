@@ -1,4 +1,4 @@
-import type { InboxRuleOutput } from "@openmonetis/validators/inbox-rules";
+import type { InboxRuleOutput } from "@conti/validators/inbox-rules";
 import { Pencil, Tag, Trash2, User } from "lucide-react";
 import { Fragment } from "react";
 import { Badge } from "@/components/ui/badge";

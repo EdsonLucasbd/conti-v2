@@ -2,7 +2,7 @@ import type {
   ExportTransactionsQuery,
   TransactionExportOutput,
   TransactionOutput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import ExcelJS from "exceljs";
 
 const typeLabels = { income: "Receita", expense: "Despesa", transfer: "Transferência" };

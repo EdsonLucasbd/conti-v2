@@ -1,5 +1,5 @@
-import type { BudgetOutput } from "@openmonetis/validators/budgets";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import type { BudgetOutput } from "@conti/validators/budgets";
+import type { CategoryOutput } from "@conti/validators/categories";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Plus, RefreshCw, Tags, Target } from "lucide-react";

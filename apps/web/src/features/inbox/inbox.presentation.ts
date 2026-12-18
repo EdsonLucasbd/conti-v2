@@ -1,22 +1,22 @@
 import {
   getInboxSourceNameMatchScore,
   type InboxSuggestedConfirmationSkipReason,
-} from "@openmonetis/domain/inbox";
+} from "@conti/domain/inbox";
 import {
   dateOnlyToSafeInstant,
   differenceInCalendarDaysFromTodayInBrazil,
   formatDateInBrazil,
   getBrazilDateParts,
   getCurrentDateInBrazil,
-} from "@openmonetis/shared/date-time";
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CardOutput } from "@openmonetis/validators/cards";
+} from "@conti/shared/date-time";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CardOutput } from "@conti/validators/cards";
 import type {
   ConfirmSuggestedInboxItemsOutput,
   InboxItemSummaryOutput,
   InboxMatchesOutput,
   InboxMatchStatusOutput,
-} from "@openmonetis/validators/inbox";
+} from "@conti/validators/inbox";
 import { formatCurrency } from "../../lib/money-presentation";
 
 export type InboxSourceMatch = {

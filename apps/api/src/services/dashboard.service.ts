@@ -1,5 +1,5 @@
-import { getAttentionDueThroughDate } from "@openmonetis/domain/attention";
-import type { CardClosingRule } from "@openmonetis/domain/cards";
+import { getAttentionDueThroughDate } from "@conti/domain/attention";
+import type { CardClosingRule } from "@conti/domain/cards";
 import {
   applyInvoicePaymentsToDashboardForecast,
   buildDashboardAttentionItems,
@@ -22,11 +22,11 @@ import {
   type DashboardTransactionOrigin,
   dashboardAttentionKinds,
   normalizeDashboardWidgetPreferences,
-} from "@openmonetis/domain/dashboard";
-import { getDebtPaymentOrigin } from "@openmonetis/domain/debts";
-import { createDefaultUserPreferences } from "@openmonetis/domain/preferences";
-import { getRecurringDueDate } from "@openmonetis/domain/recurring-expenses";
-import { getOccurrenceAmount, type SettlementAwareRule } from "@openmonetis/domain/settlements";
+} from "@conti/domain/dashboard";
+import { getDebtPaymentOrigin } from "@conti/domain/debts";
+import { createDefaultUserPreferences } from "@conti/domain/preferences";
+import { getRecurringDueDate } from "@conti/domain/recurring-expenses";
+import { getOccurrenceAmount, type SettlementAwareRule } from "@conti/domain/settlements";
 import {
   addMonthsToPeriod,
   buildTransferPostings,
@@ -40,9 +40,9 @@ import {
   type PaymentMethod,
   type RecurrenceFrequency,
   type TransactionType,
-} from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
-import type { AccountOutput } from "@openmonetis/validators/accounts";
+} from "@conti/domain/transactions";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
+import type { AccountOutput } from "@conti/validators/accounts";
 import type {
   DashboardAccountsOutput,
   DashboardAttentionOutput,
@@ -54,7 +54,7 @@ import type {
   DashboardSnapshotOutput,
   DashboardWidgetPreferencesInput,
   DashboardWidgetPreferencesOutput,
-} from "@openmonetis/validators/dashboard";
+} from "@conti/validators/dashboard";
 
 export type DashboardTransactionRecord = SettlementAwareRule & {
   id: string;

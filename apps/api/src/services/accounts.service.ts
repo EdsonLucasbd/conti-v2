@@ -7,9 +7,9 @@ import {
   createAccountBalanceAdjustmentDraft,
   createAccountDraft,
   createAccountYieldDraft,
-} from "@openmonetis/domain/accounts";
-import { getRecurringDueDate } from "@openmonetis/domain/recurring-expenses";
-import { getOccurrenceAmount, type SettlementAwareRule } from "@openmonetis/domain/settlements";
+} from "@conti/domain/accounts";
+import { getRecurringDueDate } from "@conti/domain/recurring-expenses";
+import { getOccurrenceAmount, type SettlementAwareRule } from "@conti/domain/settlements";
 import {
   addMonthsToPeriod,
   buildTransferPostings,
@@ -21,8 +21,8 @@ import {
   type PaymentMethod,
   type RecurrenceFrequency,
   type TransactionType,
-} from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/transactions";
+import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import type {
   AccountOutput,
   AddAccountYieldInput,
@@ -30,7 +30,7 @@ import type {
   CreateAccountInput,
   ReplaceAccountInput,
   UpdateAccountInput,
-} from "@openmonetis/validators/accounts";
+} from "@conti/validators/accounts";
 import { formatCurrency } from "../utils/currency";
 import { badRequest, conflict, notFound } from "../utils/errors";
 

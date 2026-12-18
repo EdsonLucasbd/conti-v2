@@ -1,4 +1,4 @@
-import type { CategoryOutput, CreateCategoryInput } from "@openmonetis/validators/categories";
+import type { CategoryOutput, CreateCategoryInput } from "@conti/validators/categories";
 import { Link } from "@tanstack/react-router";
 import { LockKeyhole, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";

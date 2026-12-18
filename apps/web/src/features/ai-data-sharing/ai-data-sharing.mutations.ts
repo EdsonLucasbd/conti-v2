@@ -1,7 +1,7 @@
 import type {
   UpdateAiDataRetentionInput,
   UpdateAiDataSharingInput,
-} from "@openmonetis/validators/ai-data-sharing";
+} from "@conti/validators/ai-data-sharing";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { aiChatKeys } from "@/features/ai-chats/ai-chats.queries";
 import { aiDiagnosisKeys } from "@/features/ai-diagnoses/ai-diagnoses.queries";

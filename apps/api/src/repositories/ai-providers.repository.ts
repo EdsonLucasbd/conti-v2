@@ -1,4 +1,4 @@
-import { aiProviderConnections, db } from "@openmonetis/db";
+import { aiProviderConnections, db } from "@conti/db";
 import { and, eq } from "drizzle-orm";
 import type { AiProvidersRepository } from "../services/ai-providers.service";
 

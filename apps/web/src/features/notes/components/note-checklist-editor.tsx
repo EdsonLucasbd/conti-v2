@@ -2,7 +2,7 @@ import {
   CreateNoteInputSchema,
   noteItemsMaximumCount,
   noteItemTextMaximumLength,
-} from "@openmonetis/validators/notes";
+} from "@conti/validators/notes";
 import { Check, ListChecks, Plus, Trash2 } from "lucide-react";
 import { FieldError } from "@/components/forms/field-error";
 import { Button } from "@/components/ui/button";

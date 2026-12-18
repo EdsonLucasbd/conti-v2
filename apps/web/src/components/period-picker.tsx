@@ -1,4 +1,4 @@
-import { getCurrentPeriodInBrazil, periodToSafeInstant } from "@openmonetis/shared/date-time";
+import { getCurrentPeriodInBrazil, periodToSafeInstant } from "@conti/shared/date-time";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import {

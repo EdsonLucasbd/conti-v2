@@ -1,4 +1,4 @@
-import type { CategoryTrendsOutput } from "@openmonetis/validators/category-trends";
+import type { CategoryTrendsOutput } from "@conti/validators/category-trends";
 import { useMutation } from "@tanstack/react-query";
 import { downloadCategoryTrendsCsv } from "./category-trends.presentation";
 

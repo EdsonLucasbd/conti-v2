@@ -36,8 +36,8 @@ const chartTokens = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"];
  * fixes its colours instead of adding an entry here.
  */
 const exceptions: Record<string, string[]> = {
-  // The first series is the coral of the OpenMonetis brand; charts also label every series.
-  "openmonetis-light": ["chart-1 on card"],
+  // The first series is the coral of the Conti brand; charts also label every series.
+  "conti-light": ["chart-1 on card"],
 };
 
 const variants = [

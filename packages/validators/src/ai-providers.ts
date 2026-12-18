@@ -1,4 +1,3 @@
-import { z } from "@hono/zod-openapi";
 import {
   aiProviderLoginCodeMaximumLength,
   aiProviderLoginMethods,
@@ -7,7 +6,8 @@ import {
   aiProviderModelNameMaximumLength,
   aiProviderStatuses,
   aiProviders,
-} from "@openmonetis/domain/ai-providers";
+} from "@conti/domain/ai-providers";
+import { z } from "@hono/zod-openapi";
 
 export const AiProviderSchema = z.enum(aiProviders);
 
@@ -57,7 +57,7 @@ export const AiProviderOutputSchema = z
     status: z.enum(aiProviderStatuses),
     consentedAt: z.iso.datetime().nullable(),
     preferredModel: AiProviderModelIdSchema.nullable(),
-    /** The vendor account signed in, when its CLI reports it; never stored by OpenMonetis. */
+    /** The vendor account signed in, when its CLI reports it; never stored by Conti. */
     accountEmail: z.email().nullable(),
     /** Models this account can use; empty while disconnected or when the catalog is unknown. */
     models: z.array(AiProviderModelSchema),

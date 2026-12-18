@@ -7,9 +7,9 @@ import {
   invoices,
   people,
   transactions,
-} from "@openmonetis/db";
-import type { InboxItemStatus } from "@openmonetis/domain/inbox";
-import { inboxReconcilableOrigins } from "@openmonetis/domain/reconciliation";
+} from "@conti/db";
+import type { InboxItemStatus } from "@conti/domain/inbox";
+import { inboxReconcilableOrigins } from "@conti/domain/reconciliation";
 import {
   and,
   asc,

@@ -3,7 +3,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 const html = (page: Page) => page.locator("html");
 
-/** The installed app's manifest keeps the OpenMonetis primary, whatever the theme on screen. */
+/** The installed app's manifest keeps the Conti primary, whatever the theme on screen. */
 const manifestThemeColor = "#fc941d";
 
 /** Every `theme-color` tag on the page; there must be exactly one, with the theme's primary. */
@@ -76,7 +76,7 @@ test("the theme is saved to the account, applied before the first frame and rest
     await modes.getByRole("button", { name: "Escuro" }).click();
     expect((await saved).ok()).toBeTruthy();
     await expect(html(page)).toHaveClass(/\bdark\b/);
-    await expect(html(page)).toHaveAttribute("data-palette", "openmonetis-dark");
+    await expect(html(page)).toHaveAttribute("data-palette", "conti-dark");
 
     saved = waitForPreferencesSave(page);
     await chooseDarkPalette(page, /Nord/);

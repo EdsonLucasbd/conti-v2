@@ -1,4 +1,4 @@
-import type { CardOutput } from "@openmonetis/validators/cards";
+import type { CardOutput } from "@conti/validators/cards";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import { Archive, CalendarDays, FileText, Info, Pencil, Trash2 } from "lucide-react";

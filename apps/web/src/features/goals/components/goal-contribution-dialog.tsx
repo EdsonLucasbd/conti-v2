@@ -2,9 +2,9 @@ import {
   type GoalContributionMovement,
   goalContributionMovements,
   hasReachedGoal,
-} from "@openmonetis/domain/goals";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
-import { CreateGoalContributionInputSchema, type GoalOutput } from "@openmonetis/validators/goals";
+} from "@conti/domain/goals";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
+import { CreateGoalContributionInputSchema, type GoalOutput } from "@conti/validators/goals";
 import { useForm } from "@tanstack/react-form";
 import { useId, useState } from "react";
 import { toast } from "sonner";

@@ -86,7 +86,7 @@ test("authenticated users cannot read or mutate foreign financial resources", {
         },
       );
     await t.test("person reports and their email deliveries stay private", async () => {
-      const { db, personReportDeliveries } = await import("@openmonetis/db");
+      const { db, personReportDeliveries } = await import("@conti/db");
       const person = await api.data<{ id: string }>(
         await api.request("/people", owner, "POST", {
           name: "Report guest",
@@ -245,9 +245,9 @@ test("authenticated users cannot read or mutate foreign financial resources", {
       "AI diagnoses, chats, data sharing and tools stay private to their owner",
       async () => {
         const { db, aiChatMessages, aiChats, aiDataSharing, aiDiagnoses } = await import(
-          "@openmonetis/db"
+          "@conti/db"
         );
-        const { calculateFinancialHealth } = await import("@openmonetis/domain/ai-diagnoses");
+        const { calculateFinancialHealth } = await import("@conti/domain/ai-diagnoses");
         const { eq } = await import("drizzle-orm");
         const health = calculateFinancialHealth({
           history: [{ period: "2020-01", income: 1_000, expenses: 700 }],

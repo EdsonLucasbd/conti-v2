@@ -1,11 +1,11 @@
-import { z } from "@hono/zod-openapi";
 import {
   aiToolEventActions,
   aiToolEventStatuses,
   aiToolFailureCodes,
   aiToolInstallSteps,
   aiToolVersionPattern,
-} from "@openmonetis/domain/ai-tools";
+} from "@conti/domain/ai-tools";
+import { z } from "@hono/zod-openapi";
 import { AiProviderSchema } from "./ai-providers";
 
 export const AiToolVersionSchema = z.string().regex(aiToolVersionPattern);

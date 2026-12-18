@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { OpenAPIHono } from "@hono/zod-openapi";
 import {
   CreateTagInputSchema,
   TagIdsSchema,
   TagsReportOutputSchema,
   UpdateTagInputSchema,
-} from "@openmonetis/validators/tags";
+} from "@conti/validators/tags";
+import { OpenAPIHono } from "@hono/zod-openapi";
 import { errorHandler } from "../middlewares/errors";
 import { createTagsRoute } from "../routes/tags";
 import type { ApiVariables } from "../types/context";

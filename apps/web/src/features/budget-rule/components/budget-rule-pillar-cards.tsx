@@ -1,5 +1,5 @@
-import type { BudgetBucket } from "@openmonetis/domain/budget-rule";
-import type { BudgetRuleBucketSummaryOutput } from "@openmonetis/validators/budget-rule";
+import type { BudgetBucket } from "@conti/domain/budget-rule";
+import type { BudgetRuleBucketSummaryOutput } from "@conti/validators/budget-rule";
 import { InfoTip } from "@/components/info-tip";
 import { MoneyValue } from "@/components/money-value";
 import { Progress } from "@/components/ui/progress";

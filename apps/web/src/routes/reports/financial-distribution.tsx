@@ -6,7 +6,7 @@ import {
 } from "@/features/financial-distribution/financial-distribution.presentation";
 
 export const Route = createFileRoute("/reports/financial-distribution")({
-  head: () => ({ meta: [{ title: "Distribuição financeira · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Distribuição financeira · Conti" }] }),
   validateSearch: validateFinancialDistributionSearch,
   component: FinancialDistributionRoute,
 });

@@ -1,4 +1,4 @@
-import type { CreateTagInput, TagOutput } from "@openmonetis/validators/tags";
+import type { CreateTagInput, TagOutput } from "@conti/validators/tags";
 import { MobileFormContent } from "@/components/forms/mobile-form-content";
 import { MobileFormDialog } from "@/components/forms/mobile-form-dialog";
 import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";

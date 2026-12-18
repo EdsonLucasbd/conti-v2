@@ -2,20 +2,17 @@ import {
   balanceAdjustmentCategoryName,
   invoicePaymentCategoryName,
   lateChargeCategoryName,
-} from "@openmonetis/domain/categories";
-import type { BulkTransactionTarget } from "@openmonetis/domain/transactions";
-import { dateOnlyToSafeInstant, formatDateInBrazil } from "@openmonetis/shared/date-time";
-import {
-  type BudgetBucketFilter,
-  budgetBucketFilterValues,
-} from "@openmonetis/validators/budget-rule";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+} from "@conti/domain/categories";
+import type { BulkTransactionTarget } from "@conti/domain/transactions";
+import { dateOnlyToSafeInstant, formatDateInBrazil } from "@conti/shared/date-time";
+import { type BudgetBucketFilter, budgetBucketFilterValues } from "@conti/validators/budget-rule";
+import type { CategoryOutput } from "@conti/validators/categories";
 import type {
   InstallmentOptionOutput,
   TransactionImportResult,
   TransactionInput,
   TransactionOutput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import {
   Banknote,
   Barcode,

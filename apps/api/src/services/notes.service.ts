@@ -6,7 +6,7 @@ import {
   NoteRuleError,
   replaceNoteAggregateDraft,
   sortNoteItemsByCompletion,
-} from "@openmonetis/domain/notes";
+} from "@conti/domain/notes";
 import type {
   ArchiveNoteInput,
   CreateNoteInput,
@@ -15,7 +15,7 @@ import type {
   ReplaceNoteInput,
   SetNoteItemCompletionInput,
   SetTaskCompletionInput,
-} from "@openmonetis/validators/notes";
+} from "@conti/validators/notes";
 import { badRequest, conflict, notFound } from "../utils/errors";
 
 export type NoteRecord = {

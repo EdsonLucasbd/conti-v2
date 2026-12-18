@@ -1,6 +1,6 @@
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { aiProviderLoginMethodByProvider } from "@openmonetis/domain/ai-providers";
+import { aiProviderLoginMethodByProvider } from "@conti/domain/ai-providers";
 import { createCliEnvironment } from "../utils/env";
 import { runCommand } from "../utils/process";
 import {
@@ -31,7 +31,7 @@ const terminalControlPattern = new RegExp(`${String.fromCharCode(27)}\\[[0-9;?]*
 
 /** The CLI signs in only while a prompt runs, so the sign-in asks for the smallest answer. */
 const connectionPrompt = "Responda apenas: ok";
-const agentName = "openmonetis";
+const agentName = "conti";
 const runPrompt = "Siga as instruções e produza a resposta pedida.";
 const jsonAnswerInstruction =
   "Responda somente com um objeto JSON válido, sem texto nem blocos de código ao redor, que siga este JSON Schema:";

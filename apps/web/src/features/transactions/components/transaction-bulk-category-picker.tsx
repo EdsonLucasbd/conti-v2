@@ -1,4 +1,4 @@
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import type { CategoryOutput } from "@conti/validators/categories";
 import { Loader2, Shapes } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";

@@ -1,9 +1,6 @@
+import { ok } from "@conti/shared/api";
+import { CommitmentsOutputSchema, ListCommitmentsQuerySchema } from "@conti/validators/commitments";
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
-import {
-  CommitmentsOutputSchema,
-  ListCommitmentsQuerySchema,
-} from "@openmonetis/validators/commitments";
 import type { CommitmentsService } from "../services/commitments.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

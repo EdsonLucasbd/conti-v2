@@ -1,5 +1,5 @@
-import { getPreviousBudgetPeriod } from "@openmonetis/domain/budgets";
-import type { BudgetOutput, CopyPreviousBudgetsOutput } from "@openmonetis/validators/budgets";
+import { getPreviousBudgetPeriod } from "@conti/domain/budgets";
+import type { BudgetOutput, CopyPreviousBudgetsOutput } from "@conti/validators/budgets";
 import { useQuery } from "@tanstack/react-query";
 import { Copy, RefreshCw } from "lucide-react";
 import { useState } from "react";

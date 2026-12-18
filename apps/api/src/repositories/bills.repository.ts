@@ -1,8 +1,8 @@
-import { db, financialAccounts, people } from "@openmonetis/db";
-import { isPayable } from "@openmonetis/domain/bills";
-import type { PaymentMethod } from "@openmonetis/domain/transactions";
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
-import { getPeriodEndDateString } from "@openmonetis/shared/date-time";
+import { db, financialAccounts, people } from "@conti/db";
+import { isPayable } from "@conti/domain/bills";
+import type { PaymentMethod } from "@conti/domain/transactions";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
+import { getPeriodEndDateString } from "@conti/shared/date-time";
 import { and, asc, eq } from "drizzle-orm";
 import type { BillsRepository } from "../services/bills.service";
 import { listDebtAgreementInstallmentsForUser } from "./debts.repository";

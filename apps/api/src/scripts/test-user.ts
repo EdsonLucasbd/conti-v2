@@ -11,14 +11,14 @@
 
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { resolveDatabaseUrl } from "@openmonetis/db/database-url";
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+import { resolveDatabaseUrl } from "@conti/db/database-url";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 
 export const testUser = {
   name: "Pumita Rodriguez",
-  email: "teste@openmonetis.local",
-  password: "openmonetis-teste",
+  email: "teste@conti.local",
+  password: "conti-teste",
 } as const;
 
 /** Months of demo data, ending in the current month. */
@@ -58,7 +58,7 @@ async function recreateTestUser() {
   assertLocalDevelopment(process.env);
 
   // Loaded only after the checks: both connect to the database and read the auth settings.
-  const { db, user } = await import("@openmonetis/db");
+  const { db, user } = await import("@conti/db");
   const { eq } = await import("drizzle-orm");
   const { auth } = await import("../auth");
   const { seedMockData } = await import("./mock-data");
@@ -100,7 +100,7 @@ if (isDirectExecution()) {
       console.error(error instanceof Error ? error.message : "Erro ao criar o usuário de teste.");
       process.exitCode = 1;
     } finally {
-      const { pool } = await import("@openmonetis/db");
+      const { pool } = await import("@conti/db");
       await pool.end();
     }
   })();

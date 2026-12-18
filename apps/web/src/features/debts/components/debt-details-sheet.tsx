@@ -1,6 +1,6 @@
-import { debtAgreementDownPaymentNumber } from "@openmonetis/domain/debts";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
-import type { DebtOutput } from "@openmonetis/validators/debts";
+import { debtAgreementDownPaymentNumber } from "@conti/domain/debts";
+import type { CategoryOutput } from "@conti/validators/categories";
+import type { DebtOutput } from "@conti/validators/debts";
 import { CircleCheck, Clock, Pencil, Undo2, Wallet } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";

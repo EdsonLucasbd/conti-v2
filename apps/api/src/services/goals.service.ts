@@ -13,8 +13,8 @@ import {
   shouldFreezeLinkedGoalBalance,
   shouldReadLinkedGoalBalance,
   snapshotLinkedGoalBalance,
-} from "@openmonetis/domain/goals";
-import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/goals";
+import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import type {
   CreatedGoalContributionOutput,
   CreateGoalContributionInput,
@@ -24,7 +24,7 @@ import type {
   GoalOutput,
   RemovedGoalContributionOutput,
   UpdateGoalInput,
-} from "@openmonetis/validators/goals";
+} from "@conti/validators/goals";
 import { badRequest, notFound } from "../utils/errors";
 
 export type GoalRecord = {

@@ -1,4 +1,4 @@
-import type { FinancialDistributionOutput } from "@openmonetis/validators/financial-distribution";
+import type { FinancialDistributionOutput } from "@conti/validators/financial-distribution";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {

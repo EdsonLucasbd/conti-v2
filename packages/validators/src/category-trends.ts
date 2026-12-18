@@ -1,5 +1,5 @@
+import { categoryTrendChangeKinds } from "@conti/domain/category-trends";
 import { z } from "@hono/zod-openapi";
-import { categoryTrendChangeKinds } from "@openmonetis/domain/category-trends";
 
 const periodSchema = z.string().regex(/^[1-9]\d{3}-(0[1-9]|1[0-2])$/);
 const categoryIdsSchema = z

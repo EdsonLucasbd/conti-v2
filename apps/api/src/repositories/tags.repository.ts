@@ -1,4 +1,4 @@
-import { db, recurringTransactionRuleTags, tags, transactionTags } from "@openmonetis/db";
+import { db, recurringTransactionRuleTags, tags, transactionTags } from "@conti/db";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import type { TagsRepository } from "../services/tags.service";
 

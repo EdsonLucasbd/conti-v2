@@ -1,4 +1,4 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
+import type { AccountOutput } from "@conti/validators/accounts";
 
 import { Image } from "@unpic/react";
 

@@ -1,4 +1,4 @@
-import { dateOnlyToSafeInstant, formatDateInBrazil } from "@openmonetis/shared/date-time";
+import { dateOnlyToSafeInstant, formatDateInBrazil } from "@conti/shared/date-time";
 import { formatDueDateLabel, formatRecordedPaymentDate } from "@/lib/payment-presentation";
 
 export function invoiceDueLabel(value: string) {

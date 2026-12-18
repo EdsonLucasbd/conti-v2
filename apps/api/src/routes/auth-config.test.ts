@@ -28,7 +28,7 @@ test("auth configuration remains public in OpenAPI when the application requires
   );
   const document = app.getOpenAPIDocument({
     openapi: "3.0.0",
-    info: { title: "OpenMonetis API", version: "0.10.2" },
+    info: { title: "Conti API", version: "0.10.2" },
     security: [{ sessionCookie: [] }],
   });
 

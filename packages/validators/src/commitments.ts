@@ -1,10 +1,10 @@
-import { z } from "@hono/zod-openapi";
 import {
   commitmentStatuses,
   countCommitmentMonths,
   defaultCommitmentMonths,
   maxCommitmentMonths,
-} from "@openmonetis/domain/commitments";
+} from "@conti/domain/commitments";
+import { z } from "@hono/zod-openapi";
 
 export { defaultCommitmentMonths, maxCommitmentMonths };
 

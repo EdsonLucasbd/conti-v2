@@ -1,4 +1,4 @@
-import { aiChats, aiDataSharing, aiDiagnoses, db } from "@openmonetis/db";
+import { aiChats, aiDataSharing, aiDiagnoses, db } from "@conti/db";
 import { and, eq, inArray, lt, notInArray, type SQL } from "drizzle-orm";
 import type {
   AiDataRetentionGroup,

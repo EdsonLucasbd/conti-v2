@@ -1,4 +1,4 @@
-import type { TransactionInput, TransactionOutput } from "@openmonetis/validators/transactions";
+import type { TransactionInput, TransactionOutput } from "@conti/validators/transactions";
 
 import { useState } from "react";
 

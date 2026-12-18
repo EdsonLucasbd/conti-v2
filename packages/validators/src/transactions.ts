@@ -1,6 +1,5 @@
-import { z } from "@hono/zod-openapi";
-import { importRowResolutions, reconciliationStatuses } from "@openmonetis/domain/reconciliation";
-import { recurringActions } from "@openmonetis/domain/recurring-transactions";
+import { importRowResolutions, reconciliationStatuses } from "@conti/domain/reconciliation";
+import { recurringActions } from "@conti/domain/recurring-transactions";
 import {
   importRowTypes,
   importTransferDirections,
@@ -15,7 +14,8 @@ import {
   transactionTypes,
   transferLegs,
   validateTransactionSplits,
-} from "@openmonetis/domain/transactions";
+} from "@conti/domain/transactions";
+import { z } from "@hono/zod-openapi";
 import { BudgetBucketFilterSchema, BudgetBucketSchema } from "./budget-rule";
 import { DueDateAdjustmentDetailsSchema } from "./due-date-rules";
 import { TagIdsSchema } from "./tags";

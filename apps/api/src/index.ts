@@ -9,7 +9,7 @@ serve(
     port,
   },
   (info) => {
-    console.log(`OpenMonetis API listening on http://localhost:${info.port}`);
+    console.log(`Conti API listening on http://localhost:${info.port}`);
   },
 );
 

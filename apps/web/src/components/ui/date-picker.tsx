@@ -3,7 +3,7 @@ import {
   formatDateInBrazil,
   getCurrentDateInBrazil,
   getCurrentYearInBrazil,
-} from "@openmonetis/shared/date-time";
+} from "@conti/shared/date-time";
 import { ptBR } from "date-fns/locale";
 import { CalendarDays } from "lucide-react";
 import { useState } from "react";

@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   CreatePersonReportDeliveryInputSchema,
   PersonReportDeliveriesOutputSchema,
@@ -10,7 +9,8 @@ import {
   PersonReportQuerySchema,
   PersonReportScheduleStateOutputSchema,
   UpdatePersonReportScheduleInputSchema,
-} from "@openmonetis/validators/person-reports";
+} from "@conti/validators/person-reports";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { PersonReportsService } from "../services/person-reports.service";
 import type { ApiVariables } from "../types/context";
 import { errorResponse as error, validationHook } from "../utils/openapi";

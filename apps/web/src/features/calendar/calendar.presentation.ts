@@ -1,9 +1,9 @@
-import { dateOnlyToSafeInstant, formatDateInBrazil } from "@openmonetis/shared/date-time";
+import { dateOnlyToSafeInstant, formatDateInBrazil } from "@conti/shared/date-time";
 import type {
   CalendarDayOutput,
   CalendarEntryOutput,
   CalendarOutput,
-} from "@openmonetis/validators/calendar";
+} from "@conti/validators/calendar";
 
 export const calendarWeekdayLabels = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"] as const;
 

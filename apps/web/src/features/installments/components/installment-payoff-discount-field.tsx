@@ -1,7 +1,7 @@
 import type {
   InstallmentPayoffSimulationOutput,
   installmentDiscountTypes,
-} from "@openmonetis/validators/installments";
+} from "@conti/validators/installments";
 import { useId } from "react";
 import { MoneyValue } from "@/components/money-value";
 import { CurrencyInput } from "@/components/ui/currency-input";

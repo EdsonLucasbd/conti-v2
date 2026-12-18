@@ -11,7 +11,7 @@ uma conta paga com atraso ficam na baixa da conta, descrita em
 Uma dívida tem credor ou descrição, valor original, vencimento original (hoje ou antes) e,
 opcionalmente, o valor cobrado hoje. A diferença entre o valor cobrado e o original fica no
 histórico como juros e correções. O cadastro pergunta se o gasto já está registrado no
-OpenMonetis:
+Conti:
 
 - **Ainda não está registrada**: um acordo, multa ou cobrança antiga que nunca virou lançamento.
   Os pagamentos contam como despesa na categoria escolhida e aparecem em orçamentos e relatórios.

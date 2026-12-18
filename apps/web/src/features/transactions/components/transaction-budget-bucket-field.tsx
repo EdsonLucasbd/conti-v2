@@ -1,7 +1,7 @@
-import { suggestBudgetBucket } from "@openmonetis/domain/budget-rule";
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
-import type { PersonOutput } from "@openmonetis/validators/people";
+import { suggestBudgetBucket } from "@conti/domain/budget-rule";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CategoryOutput } from "@conti/validators/categories";
+import type { PersonOutput } from "@conti/validators/people";
 import { InfoTip } from "@/components/info-tip";
 import { BudgetBucketSelector } from "@/features/budget-rule/components/budget-bucket-selector";
 import type { useTransactionForm } from "../useTransactionForm";

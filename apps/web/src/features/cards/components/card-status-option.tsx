@@ -1,4 +1,4 @@
-import type { CardOutput } from "@openmonetis/validators/cards";
+import type { CardOutput } from "@conti/validators/cards";
 
 export function CardStatusOption({ status }: { status: CardOutput["status"] }) {
   return (

@@ -1,5 +1,5 @@
+import { fail } from "@conti/shared/api";
 import { type Hook, z } from "@hono/zod-openapi";
-import { fail } from "@openmonetis/shared/api";
 import type { ApiVariables } from "../types/context";
 
 export const ErrorResponseSchema = z.object({

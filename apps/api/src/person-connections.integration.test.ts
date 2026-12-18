@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { createHash, createHmac, randomUUID } from "node:crypto";
 import test from "node:test";
-import { personConnectionConfirmationMaximumAttempts } from "@openmonetis/domain/person-connections";
+import { personConnectionConfirmationMaximumAttempts } from "@conti/domain/person-connections";
 import type {
   ClaimedPersonConnectionInvitationOutput,
   CreatedPersonConnectionInvitationOutput,
   PersonConnectionOutput,
-} from "@openmonetis/validators/person-connections";
+} from "@conti/validators/person-connections";
 import { createTestApiClient } from "./test-support/api-client";
 import { withIntegrationDatabase } from "./test-support/integration-database";
 
@@ -15,7 +15,7 @@ test("connection persistence protects one-time credentials, expiration, attempts
 }, async (t) => {
   await withIntegrationDatabase(async () => {
     const api = await createTestApiClient();
-    const { db, personConnectionInvitations, personConnections } = await import("@openmonetis/db");
+    const { db, personConnectionInvitations, personConnections } = await import("@conti/db");
     const { eq } = await import("drizzle-orm");
     const { personConnectionsRepository } = await import(
       "./repositories/person-connections.repository"

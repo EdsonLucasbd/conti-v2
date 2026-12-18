@@ -5,8 +5,8 @@ import {
   db,
   recurringTransactionRules,
   transactions,
-} from "@openmonetis/db";
-import { CategoryConstraintError, expandCategoryIds } from "@openmonetis/domain/categories";
+} from "@conti/db";
+import { CategoryConstraintError, expandCategoryIds } from "@conti/domain/categories";
 import { and, asc, eq, inArray, type SQLWrapper, sql } from "drizzle-orm";
 import type { CategoriesRepository } from "../services/categories.service";
 

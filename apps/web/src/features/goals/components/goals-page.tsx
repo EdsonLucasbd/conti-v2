@@ -1,5 +1,5 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
-import type { CreateGoalInput, GoalOutput, UpdateGoalInput } from "@openmonetis/validators/goals";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
+import type { CreateGoalInput, GoalOutput, UpdateGoalInput } from "@conti/validators/goals";
 import { useQuery } from "@tanstack/react-query";
 import { CircleCheck, Flag, Goal, Plus, RefreshCw } from "lucide-react";
 import { useState } from "react";

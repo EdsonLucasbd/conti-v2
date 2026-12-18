@@ -19,7 +19,7 @@ web /reports/ai-diagnoses e Ajustes › Integrações
   -> API (/ai-providers, /ai-diagnoses, /ai-chats, /ai-data-sharing, /ai-tools)
        ├─ domain calcula pontuação, indicadores e dados dos gráficos
        ├─ PostgreSQL guarda consentimento, permissões, diagnósticos, conversas e eventos das CLIs
-       └─> serviço openmonetis-ai (rede interna, segredo compartilhado)
+       └─> serviço conti-ai (rede interna, segredo compartilhado)
              ├─ Claude Code CLI  (CLAUDE_CONFIG_DIR por pessoa)
              ├─ Codex CLI        (CODEX_HOME por pessoa)
              └─ Antigravity CLI  (HOME por pessoa)
@@ -77,7 +77,7 @@ A aba **Conversar** abre um chat com o assistente e o modelo escolhidos sobre os
 (o mês vale para a conversa inteira e aparece no cabeçalho).
 
 ```text
-web (AI Elements) --SSE--> API /ai-chats/{id}/messages --NDJSON--> openmonetis-ai /chats
+web (AI Elements) --SSE--> API /ai-chats/{id}/messages --NDJSON--> conti-ai /chats
                                                                      ├─ claude --output-format stream-json
                                                                      ├─ codex app-server (thread efêmera)
                                                                      └─ agy --output-format stream-json
@@ -135,7 +135,7 @@ compras no cartão pertencem ao mês da fatura, mesmo com data de compra anterio
 diagnóstico ou uma conversa daquele mês enviaria agora, com as permissões salvas e os nomes já
 trocados quando for o caso. A web mostra essa prévia em **Ver dados enviados**, em Ajustes (mês
 atual) e no Diagnóstico com IA (mês selecionado), com o tamanho aproximado e um botão para
-copiar. Além desse objeto, seguem apenas as instruções do OpenMonetis e, no chat, as mensagens da
+copiar. Além desse objeto, seguem apenas as instruções do Conti e, no chat, as mensagens da
 conversa.
 
 ### Histórico e retenção
@@ -185,7 +185,7 @@ IA guarda essa lista em cache por dez minutos e a limpa no login e no logout.
 ## Login nas assinaturas
 
 O login acontece sempre no fluxo oficial de cada fornecedor, executado pela CLI dentro do
-container `openmonetis-ai`:
+container `conti-ai`:
 
 | Provedor | Comando | O que a pessoa faz |
 | --- | --- | --- |
@@ -197,7 +197,7 @@ O `agy` não tem comando de login nem de logout: ele pede o login quando roda um
 o código colado num terminal. Por isso o login roda sob `script`, e a conexão consome uma resposta
 mínima da conta. Desconectar apaga a pasta, onde a CLI guarda as credenciais.
 
-As credenciais ficam somente no volume `OMv2_ai_homes`, em uma pasta por pessoa e provedor. O
+As credenciais ficam somente no volume `Conti_ai_homes`, em uma pasta por pessoa e provedor. O
 nome da pasta é um HMAC do id do usuário (`AI_HOME_SECRET`); o serviço de IA nunca recebe o id
 real, e a API nunca lê as credenciais. Desconectar executa o logout da CLI e apaga a pasta.
 
@@ -232,7 +232,7 @@ login ChatGPT.
    diagnósticos em **Relatórios › Diagnóstico com IA**.
 
 Alterar `AI_HOME_SECRET` desvincula todas as pessoas dos logins existentes; elas precisarão
-conectar novamente. Trate o volume `OMv2_ai_homes` como dado sensível: ele contém os logins das
+conectar novamente. Trate o volume `Conti_ai_homes` como dado sensível: ele contém os logins das
 assinaturas. Não o inclua em backups sem criptografia.
 
 ### Desenvolvimento local
@@ -274,7 +274,7 @@ Uma versão só é ativada se passar por todas as etapas:
    opções que os adaptadores usam. Opcionalmente, um diagnóstico curto com a conta de quem
    administra, sem dados financeiros, confirma que o formato da resposta não mudou.
 
-As versões ficam em `/data/tools/<provedor>/<versão>/` (volume `OMv2_ai_tools`), **somente
+As versões ficam em `/data/tools/<provedor>/<versão>/` (volume `Conti_ai_tools`), **somente
 leitura** depois de instaladas, para que nenhuma CLI se atualize sozinha. O arquivo `state.json`
 guarda qual está ativa. Ficam guardadas a versão ativa e a anterior, além da versão da imagem, que
 é sempre o último recurso. Uma versão só é apagada quando nenhum diagnóstico, conversa ou login
@@ -296,7 +296,7 @@ Este recurso foi desenhado para ficar do lado permitido: binários oficiais com 
 apenas pelo fluxo do fornecedor, uma conta por pessoa e execução sempre disparada pela própria
 pessoa. Nunca conecte a assinatura de uma pessoa para uso de outra.
 
-## Serviço `openmonetis-ai`
+## Serviço `conti-ai`
 
 API interna, autenticada por `Authorization: Bearer <AI_SERVICE_SECRET>`:
 
@@ -320,7 +320,7 @@ API interna, autenticada por `Authorization: Bearer <AI_SERVICE_SECRET>`:
 As gerações rodam sem ferramentas, sem MCP, sem configurações do usuário e em diretório temporário
 vazio: `claude --print --tools "" --json-schema ...`,
 `codex exec --sandbox read-only --ephemeral --json --output-schema ...` e
-`agy --print ... --agent openmonetis --output-format stream-json`.
+`agy --print ... --agent conti --output-format stream-json`.
 
 No Codex, o sandbox `read-only` só bloqueia escrita e rede: a leitura de arquivos continua
 liberada, e todas as homes pertencem ao mesmo usuário do sistema. Por isso o chat e o diagnóstico
@@ -330,7 +330,7 @@ acompanham o stream de eventos: qualquer item que não seja mensagem, raciocíni
 (`commandExecution`, `fileChange`, `mcpToolCall`, `webSearch` e outros) interrompe a resposta como
 falha, antes que o resultado chegue ao texto.
 
-No Antigravity, cada execução grava um agente próprio em `.agents/agents/openmonetis.md`, sem
+No Antigravity, cada execução grava um agente próprio em `.agents/agents/conti.md`, sem
 ferramentas, MCP nem customizações (`tools: []`, `excludeDefaultComponents: true`). Na prática o
 agente fica só com `manage_task`, sem acesso a arquivos, terminal, navegador ou web. As
 instruções e os dados vão no corpo desse arquivo, nunca como argumento de linha de comando.
@@ -352,6 +352,6 @@ instruções e os dados vão no corpo desse arquivo, nunca como argumento de lin
 
 As versões da imagem são fixadas pelos argumentos `CLAUDE_CODE_VERSION`, `CODEX_VERSION` e
 `ANTIGRAVITY_CLI_RELEASE` do `Dockerfile` (o binário do Antigravity é baixado do bucket público do
-Google e conferido por SHA-256 por arquitetura) e mudam com uma nova versão do OpenMonetis. Entre
+Google e conferido por SHA-256 por arquitetura) e mudam com uma nova versão do Conti. Entre
 versões, quem administra pode instalar uma CLI mais nova pela interface, como descrito em
 [Atualizar as ferramentas](#atualizar-as-ferramentas). Nenhuma CLI se atualiza sozinha.

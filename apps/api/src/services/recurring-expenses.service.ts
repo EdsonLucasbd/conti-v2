@@ -1,23 +1,23 @@
-import { type CardClosingRule, resolveCardClosingRule } from "@openmonetis/domain/cards";
+import { type CardClosingRule, resolveCardClosingRule } from "@conti/domain/cards";
 import {
   getNextRecurringOccurrenceDate,
   getRecurringDueDate,
   isValidRecurringExpenseOccurrence,
   projectRecurringExpenseOccurrences,
-} from "@openmonetis/domain/recurring-expenses";
-import { RecurringTransitionError } from "@openmonetis/domain/recurring-transactions";
+} from "@conti/domain/recurring-expenses";
+import { RecurringTransitionError } from "@conti/domain/recurring-transactions";
 import {
   addMonthsToPeriod,
   deriveTransactionPeriod,
   listRecurrenceDatesInPeriod,
   validateTransactionSplits,
-} from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/transactions";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import type {
   RecurringExpensesOutput,
   RecurringExpensesReportOutput,
   UpdateRecurringExpenseInput,
-} from "@openmonetis/validators/recurring-expenses";
+} from "@conti/validators/recurring-expenses";
 import { badRequest, notFound } from "../utils/errors";
 import type { RecurringRuleReportRecord } from "./recurring-transactions.service";
 

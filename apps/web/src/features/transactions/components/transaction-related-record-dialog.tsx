@@ -1,7 +1,7 @@
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CreateCardInput } from "@openmonetis/validators/cards";
-import type { CreateCategoryInput } from "@openmonetis/validators/categories";
-import type { CreatePersonInput } from "@openmonetis/validators/people";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CreateCardInput } from "@conti/validators/cards";
+import type { CreateCategoryInput } from "@conti/validators/categories";
+import type { CreatePersonInput } from "@conti/validators/people";
 import { useCreateAccountMutation } from "@/features/accounts/accounts.mutations";
 import { AccountDialog } from "@/features/accounts/components/account-dialog";
 import { useCreateCardMutation } from "@/features/cards/cards.mutations";

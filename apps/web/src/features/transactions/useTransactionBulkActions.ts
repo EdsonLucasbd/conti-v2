@@ -3,8 +3,8 @@ import {
   type BulkTransactionTarget,
   canApplyBulkTransactionAction,
   canAssignBulkCategory,
-} from "@openmonetis/domain/transactions";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/domain/transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { useState } from "react";
 import { toast } from "sonner";
 import {

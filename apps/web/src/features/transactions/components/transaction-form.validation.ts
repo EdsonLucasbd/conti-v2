@@ -1,14 +1,14 @@
-import type { BudgetBucket } from "@openmonetis/domain/budget-rule";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CardOutput } from "@openmonetis/validators/cards";
-import type { PersonOutput } from "@openmonetis/validators/people";
+import type { BudgetBucket } from "@conti/domain/budget-rule";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CardOutput } from "@conti/validators/cards";
+import type { PersonOutput } from "@conti/validators/people";
 import {
   type TransactionInput,
   TransactionInputSchema,
   type TransactionOutput,
   type UpdateTransactionInput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 
 export type TransactionFormValues = {
   type: TransactionInput["type"];

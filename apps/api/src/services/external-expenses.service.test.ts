@@ -7,14 +7,14 @@ import {
   externalExpenseSourceKinds,
   preserveExternalExpenseInstallmentBoundary,
   selectNewExternalExpenseAssignmentKeys,
-} from "@openmonetis/domain/external-expenses";
-import { buildNotifications } from "@openmonetis/domain/notifications";
+} from "@conti/domain/external-expenses";
+import { buildNotifications } from "@conti/domain/notifications";
 import {
   allocateInstallmentShares,
   buildTrackedInstallmentSchedule,
-} from "@openmonetis/domain/transactions";
-import { ExternalExpenseOutputSchema } from "@openmonetis/validators/external-expenses";
-import type { TransactionInput, TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/domain/transactions";
+import { ExternalExpenseOutputSchema } from "@conti/validators/external-expenses";
+import type { TransactionInput, TransactionOutput } from "@conti/validators/transactions";
 import {
   createExternalExpensesService,
   type ExternalExpenseRecord,

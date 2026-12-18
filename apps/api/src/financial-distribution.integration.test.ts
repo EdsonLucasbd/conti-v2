@@ -3,8 +3,8 @@ import test from "node:test";
 import {
   type FinancialDistributionOutput,
   FinancialDistributionOutputSchema,
-} from "@openmonetis/validators/financial-distribution";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/validators/financial-distribution";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { createTestApiClient } from "./test-support/api-client";
 import { withIntegrationDatabase } from "./test-support/integration-database";
 
@@ -89,7 +89,7 @@ test("financial distribution isolates ownership, honors splits and settlements, 
     );
     assert.equal((await read()).expenseAmount, 123);
     assert.equal((await read("admin", "forecast")).expenseAmount, 123);
-    const { db, transactions } = await import("@openmonetis/db");
+    const { db, transactions } = await import("@conti/db");
     const { and, eq } = await import("drizzle-orm");
     await db
       .update(transactions)

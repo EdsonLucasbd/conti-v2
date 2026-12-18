@@ -1,5 +1,5 @@
-import type { ImportTransferDirection } from "@openmonetis/domain/transactions";
-import type { AccountOutput } from "@openmonetis/validators/accounts";
+import type { ImportTransferDirection } from "@conti/domain/transactions";
+import type { AccountOutput } from "@conti/validators/accounts";
 import { Image } from "@unpic/react";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";
 import { MobileSelectContent as SelectContent } from "@/components/forms/mobile-select-content";

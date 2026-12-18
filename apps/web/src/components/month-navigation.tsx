@@ -1,10 +1,10 @@
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
 import {
   formatDateInBrazil,
   getCurrentPeriodInBrazil,
   isCalendarPeriod,
   periodToSafeInstant,
-} from "@openmonetis/shared/date-time";
+} from "@conti/shared/date-time";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import {

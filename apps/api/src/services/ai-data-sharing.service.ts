@@ -6,15 +6,15 @@ import {
   defaultAiDataRetentionDays,
   isFullAiDataSharing,
   normalizeAiDataScopes,
-} from "@openmonetis/domain/ai-data-sharing";
-import { calculateFinancialHealth } from "@openmonetis/domain/ai-diagnoses";
+} from "@conti/domain/ai-data-sharing";
+import { calculateFinancialHealth } from "@conti/domain/ai-diagnoses";
 import type {
   AiDataHistoryDeletedOutput,
   AiDataPreviewOutput,
   AiDataSharingOutput,
   UpdateAiDataRetentionInput,
   UpdateAiDataSharingInput,
-} from "@openmonetis/validators/ai-data-sharing";
+} from "@conti/validators/ai-data-sharing";
 import type { AiFinancialContextReader } from "./ai-context.service";
 
 export type AiDataSharingRecord = {

@@ -2,8 +2,8 @@ import {
   aiChatFailureCodes,
   aiChatMessageRoles,
   aiChatMessageStatuses,
-} from "@openmonetis/domain/ai-chats";
-import { aiDataScopes, defaultAiDataRetentionDays } from "@openmonetis/domain/ai-data-sharing";
+} from "@conti/domain/ai-chats";
+import { aiDataScopes, defaultAiDataRetentionDays } from "@conti/domain/ai-data-sharing";
 import {
   type AiDiagnosisActionKind,
   type AiDiagnosisChartKind,
@@ -12,26 +12,23 @@ import {
   aiDiagnosisStatuses,
   aiDiagnosisVoices,
   type FinancialHealth,
-} from "@openmonetis/domain/ai-diagnoses";
-import { aiProviders } from "@openmonetis/domain/ai-providers";
+} from "@conti/domain/ai-diagnoses";
+import { aiProviders } from "@conti/domain/ai-providers";
 import {
   aiToolEventActions,
   aiToolEventStatuses,
   aiToolFailureCodes,
-} from "@openmonetis/domain/ai-tools";
-import { budgetBuckets } from "@openmonetis/domain/budget-rule";
-import { debtEntryKinds } from "@openmonetis/domain/debts";
-import type {
-  DueDateAdjustmentDetails,
-  DueDateRuleVersion,
-} from "@openmonetis/domain/due-date-rules";
+} from "@conti/domain/ai-tools";
+import { budgetBuckets } from "@conti/domain/budget-rule";
+import { debtEntryKinds } from "@conti/domain/debts";
+import type { DueDateAdjustmentDetails, DueDateRuleVersion } from "@conti/domain/due-date-rules";
 import {
   personReportDeliveryStatuses,
   personReportDeliveryTriggers,
   personReportScheduleFrequencies,
   personReportSchedulePeriods,
-} from "@openmonetis/domain/person-reports";
-import { tagColors, tagStatuses } from "@openmonetis/domain/tags";
+} from "@conti/domain/person-reports";
+import { tagColors, tagStatuses } from "@conti/domain/tags";
 import { relations, sql } from "drizzle-orm";
 import {
   boolean,
@@ -577,8 +574,8 @@ export const userPreferences = pgTable(
     theme: applicationTheme("theme").notNull().default("system"),
     // Palettes are plain text, not enums: the domain owns the list, so adding or retiring a palette
     // needs no migration, and a retired palette reads back as the default.
-    lightPalette: text("light_palette").notNull().default("openmonetis"),
-    darkPalette: text("dark_palette").notNull().default("openmonetis"),
+    lightPalette: text("light_palette").notNull().default("conti"),
+    darkPalette: text("dark_palette").notNull().default("conti"),
     dashboardAtmosphere: boolean("dashboard_atmosphere").notNull().default(true),
     amoledDark: boolean("amoled_dark").notNull().default(false),
     dashboardQuickActionsExpanded: boolean("dashboard_quick_actions_expanded")

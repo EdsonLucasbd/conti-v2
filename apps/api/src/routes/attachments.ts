@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   AttachmentOutputSchema,
   AttachmentParamsSchema,
@@ -16,7 +15,8 @@ import {
   PrepareNoteAttachmentInputSchema,
   TransactionAttachmentItemParamsSchema,
   TransactionAttachmentParamsSchema,
-} from "@openmonetis/validators/attachments";
+} from "@conti/validators/attachments";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { AttachmentsService } from "../services/attachments.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

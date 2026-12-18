@@ -1,5 +1,5 @@
+import { paymentMethods } from "@conti/domain/transactions";
 import { z } from "@hono/zod-openapi";
-import { paymentMethods } from "@openmonetis/domain/transactions";
 import { RecurringExpenseOutputSchema } from "./recurring-expenses";
 
 const periodSchema = z.string().regex(/^[1-9]\d{3}-(0[1-9]|1[0-2])$/);

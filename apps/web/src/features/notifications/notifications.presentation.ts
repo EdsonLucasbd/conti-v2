@@ -1,10 +1,10 @@
-import { getBudgetAttentionAmount } from "@openmonetis/domain/attention";
+import { getBudgetAttentionAmount } from "@conti/domain/attention";
 import {
   dateOnlyToSafeInstant,
   differenceInCalendarDaysFromTodayInBrazil,
   formatDateInBrazil,
-} from "@openmonetis/shared/date-time";
-import type { NotificationOutput } from "@openmonetis/validators/notifications";
+} from "@conti/shared/date-time";
+import type { NotificationOutput } from "@conti/validators/notifications";
 
 /** Same wording as the dashboard "Precisa de atenção" panel. */
 const budgetStatusLabels = {

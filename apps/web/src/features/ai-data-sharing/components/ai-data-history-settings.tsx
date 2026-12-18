@@ -1,4 +1,4 @@
-import type { AiDataSharingOutput } from "@openmonetis/validators/ai-data-sharing";
+import type { AiDataSharingOutput } from "@conti/validators/ai-data-sharing";
 import { History, Trash2 } from "lucide-react";
 import { useId, useState } from "react";
 import { toast } from "sonner";
@@ -29,7 +29,7 @@ import {
   formatAiDataHistoryDeleted,
 } from "../ai-data-sharing.presentation";
 
-/** How long AI chats and diagnoses stay in OpenMonetis, and a way to delete them all now. */
+/** How long AI chats and diagnoses stay in Conti, and a way to delete them all now. */
 export function AiDataHistorySettings({ sharing }: { sharing: AiDataSharingOutput }) {
   const retentionMutation = useUpdateAiDataRetentionMutation();
   const deleteMutation = useDeleteAiDataHistoryMutation();
@@ -64,7 +64,7 @@ export function AiDataHistorySettings({ sharing }: { sharing: AiDataSharingOutpu
 
   return (
     <SettingsSection
-      description="Conversas e diagnósticos ficam no OpenMonetis pelo prazo escolhido, contado desde a última atividade, e depois são apagados automaticamente."
+      description="Conversas e diagnósticos ficam no Conti pelo prazo escolhido, contado desde a última atividade, e depois são apagados automaticamente."
       icon={History}
       title="Histórico de IA"
     >
@@ -125,9 +125,9 @@ export function AiDataHistorySettings({ sharing }: { sharing: AiDataSharingOutpu
           <AlertDialogHeader>
             <AlertDialogTitle>Apagar todo o histórico de IA?</AlertDialogTitle>
             <AlertDialogDescription>
-              Todas as conversas e todos os diagnósticos serão apagados do OpenMonetis. Isso não
-              pode ser desfeito. Permissões e assistentes conectados continuam como estão, e o que
-              já foi enviado segue a política de privacidade de cada provedor.
+              Todas as conversas e todos os diagnósticos serão apagados do Conti. Isso não pode ser
+              desfeito. Permissões e assistentes conectados continuam como estão, e o que já foi
+              enviado segue a política de privacidade de cada provedor.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

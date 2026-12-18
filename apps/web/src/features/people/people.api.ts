@@ -3,7 +3,7 @@ import type {
   PersonFinancialSummaryOutput,
   PersonOutput,
   ReplacePersonInput,
-} from "@openmonetis/validators/people";
+} from "@conti/validators/people";
 import { requestApi as request } from "@/lib/api-client";
 
 export const getPeople = () => request<PersonOutput[]>("/people");

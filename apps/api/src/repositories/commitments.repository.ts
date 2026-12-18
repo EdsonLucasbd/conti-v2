@@ -1,12 +1,5 @@
-import {
-  cards,
-  db,
-  financialAccounts,
-  people,
-  transactionSplits,
-  transactions,
-} from "@openmonetis/db";
-import type { CommitmentDebtAgreement } from "@openmonetis/domain/commitments";
+import { cards, db, financialAccounts, people, transactionSplits, transactions } from "@conti/db";
+import type { CommitmentDebtAgreement } from "@conti/domain/commitments";
 import { and, eq, gte, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { CommitmentsRepository } from "../services/commitments.service";

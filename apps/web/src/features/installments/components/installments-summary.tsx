@@ -1,4 +1,4 @@
-import type { InstallmentsReportOutput } from "@openmonetis/validators/installments";
+import type { InstallmentsReportOutput } from "@conti/validators/installments";
 import {
   AlertTriangle,
   CalendarCheck,

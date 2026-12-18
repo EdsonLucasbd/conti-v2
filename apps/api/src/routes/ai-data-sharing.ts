@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   AiDataHistoryDeletedOutputSchema,
   AiDataPreviewOutputSchema,
@@ -7,7 +6,8 @@ import {
   AiDataSharingOutputSchema,
   UpdateAiDataRetentionInputSchema,
   UpdateAiDataSharingInputSchema,
-} from "@openmonetis/validators/ai-data-sharing";
+} from "@conti/validators/ai-data-sharing";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { AiDataSharingService } from "../services/ai-data-sharing.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

@@ -1,4 +1,4 @@
-import type { InboxClearableStatus } from "@openmonetis/domain/inbox";
+import type { InboxClearableStatus } from "@conti/domain/inbox";
 import type {
   ClearInboxItemsOutput,
   ConfirmSuggestedInboxItemsOutput,
@@ -10,8 +10,8 @@ import type {
   InboxPageOutput,
   InboxSnapshotOutput,
   InboxSuggestedConfirmationsOutput,
-} from "@openmonetis/validators/inbox";
-import type { TransactionInput, TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/validators/inbox";
+import type { TransactionInput, TransactionOutput } from "@conti/validators/transactions";
 import { requestApi } from "@/lib/api-client";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {

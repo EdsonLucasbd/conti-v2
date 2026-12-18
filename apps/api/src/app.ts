@@ -1,8 +1,8 @@
+import { aiDiagnosisTransactionsLimit } from "@conti/domain/ai-data-sharing";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
+import { ok } from "@conti/shared/api";
+import { ListTransactionsQuerySchema } from "@conti/validators/transactions";
 import { OpenAPIHono, z } from "@hono/zod-openapi";
-import { aiDiagnosisTransactionsLimit } from "@openmonetis/domain/ai-data-sharing";
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
-import { ok } from "@openmonetis/shared/api";
-import { ListTransactionsQuerySchema } from "@openmonetis/validators/transactions";
 import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
 import { auth, authConfiguration, createMobileSession } from "./auth";
@@ -182,8 +182,8 @@ const app = new OpenAPIHono<{ Variables: ApiVariables }>({ defaultHook: validati
 app.openAPIRegistry.registerComponent("securitySchemes", "deviceBearer", {
   type: "http",
   scheme: "bearer",
-  bearerFormat: "OpenMonetis device token",
-  description: "Revocable credential created by an authenticated OpenMonetis web session.",
+  bearerFormat: "Conti device token",
+  description: "Revocable credential created by an authenticated Conti web session.",
 });
 app.openAPIRegistry.registerComponent("securitySchemes", "sessionBearer", {
   type: "http",
@@ -1061,7 +1061,7 @@ app.openapi(
     context.json(
       {
         status: "ok" as const,
-        name: "OpenMonetis",
+        name: "Conti",
         version: applicationVersion,
         timestamp: new Date().toISOString(),
       },
@@ -1072,18 +1072,18 @@ app.openapi(
 app.doc("/openapi.json", {
   openapi: "3.0.0",
   info: {
-    title: "OpenMonetis API",
+    title: "Conti API",
     version: applicationVersion,
-    description: "API-first financial core for OpenMonetis V2 clients.",
+    description: "API-first financial core for Conti V2 clients.",
   },
   servers: [
     {
       url: "/api/v1",
-      description: "Versioned public OpenMonetis API",
+      description: "Versioned public Conti API",
     },
     {
       url: "/api-proxy",
-      description: "Same-origin OpenMonetis web API proxy",
+      description: "Same-origin Conti web API proxy",
     },
   ],
   security: [{ sessionBearer: [] }, { secureSessionCookie: [] }, { sessionCookie: [] }],

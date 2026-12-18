@@ -1,5 +1,5 @@
+import { categoryTypes } from "@conti/domain/categories";
 import { z } from "@hono/zod-openapi";
-import { categoryTypes } from "@openmonetis/domain/categories";
 
 export const CreateCategoryInputSchema = z
   .object({

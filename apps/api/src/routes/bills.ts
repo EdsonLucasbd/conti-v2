@@ -1,11 +1,11 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   BillPaymentParamsSchema,
   CreateBillPaymentInputSchema,
   DashboardBillsOutputSchema,
   ListBillsQuerySchema,
-} from "@openmonetis/validators/bills";
+} from "@conti/validators/bills";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { BillsService } from "../services/bills.service";
 import type { ApiVariables } from "../types/context";
 import { errorResponse as error, validationHook } from "../utils/openapi";

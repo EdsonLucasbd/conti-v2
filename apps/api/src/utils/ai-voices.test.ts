@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { aiDiagnosisVoices } from "@openmonetis/domain/ai-diagnoses";
+import { aiDiagnosisVoices } from "@conti/domain/ai-diagnoses";
 import { aiVoiceInstructions } from "./ai-voices";
 
 test("every voice covers the whole text, critical points included", () => {

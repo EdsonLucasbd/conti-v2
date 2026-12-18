@@ -1,7 +1,7 @@
 import type {
   CategoryTrendsOutput,
   ListCategoryTrendsQuery,
-} from "@openmonetis/validators/category-trends";
+} from "@conti/validators/category-trends";
 import { requestApi } from "@/lib/api-client";
 
 async function request<T>(path: string): Promise<T> {

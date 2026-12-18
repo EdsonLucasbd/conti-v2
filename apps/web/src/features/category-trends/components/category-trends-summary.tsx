@@ -1,4 +1,4 @@
-import type { CategoryTrendsOutput } from "@openmonetis/validators/category-trends";
+import type { CategoryTrendsOutput } from "@conti/validators/category-trends";
 import { ArrowDownLeft, ArrowUpRight, TrendingUp } from "lucide-react";
 import { MoneyValue } from "@/components/money-value";
 import { StatCard } from "@/components/stat-card";

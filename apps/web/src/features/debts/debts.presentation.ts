@@ -4,9 +4,9 @@ import {
   type DebtStatus,
   debtAgreementDownPaymentNumber,
   planDebtUndo,
-} from "@openmonetis/domain/debts";
-import { dateOnlyToSafeInstant, formatDateInBrazil } from "@openmonetis/shared/date-time";
-import type { DebtEntryOutput, DebtOutput } from "@openmonetis/validators/debts";
+} from "@conti/domain/debts";
+import { dateOnlyToSafeInstant, formatDateInBrazil } from "@conti/shared/date-time";
+import type { DebtEntryOutput, DebtOutput } from "@conti/validators/debts";
 import { ApiClientError } from "@/lib/api-client";
 
 export const debtStatusLabels: Record<DebtStatus, string> = {

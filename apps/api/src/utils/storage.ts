@@ -7,7 +7,7 @@ import {
   S3Client,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { normalizeAttachmentFileName } from "@openmonetis/domain/attachments";
+import { normalizeAttachmentFileName } from "@conti/domain/attachments";
 
 const uploadUrlTtlSeconds = 5 * 60;
 const downloadUrlTtlSeconds = 5 * 60;

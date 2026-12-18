@@ -1,7 +1,7 @@
 import {
   CreateDeviceTokenInputSchema,
   type CreatedDeviceTokenOutput,
-} from "@openmonetis/validators/device-tokens";
+} from "@conti/validators/device-tokens";
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { CircleCheck, LoaderCircle, Plus, Smartphone } from "lucide-react";

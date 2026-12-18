@@ -11,7 +11,7 @@ test("reset and account deletion preserve other users and clean owned financial 
     const api = await createTestApiClient();
     const owner = await api.register();
     const stranger = await api.register();
-    const { db, pool, ...schema } = await import("@openmonetis/db");
+    const { db, pool, ...schema } = await import("@conti/db");
     const { eq } = await import("drizzle-orm");
     async function seed(identity: typeof owner) {
       const expense = await api.expense(identity, {

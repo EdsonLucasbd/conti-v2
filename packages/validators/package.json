@@ -1,5 +1,5 @@
 {
-  "name": "@openmonetis/validators",
+  "name": "@conti/validators",
   "version": "0.24.0",
   "private": true,
   "type": "module",
@@ -54,7 +54,7 @@
   },
   "dependencies": {
     "@hono/zod-openapi": "^1.6.3",
-    "@openmonetis/domain": "workspace:*",
+    "@conti/domain": "workspace:*",
     "zod": "^4.6.7"
   },
   "devDependencies": {

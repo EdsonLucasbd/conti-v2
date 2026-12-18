@@ -1,11 +1,11 @@
-import { z } from "@hono/zod-openapi";
-import { accountTypes } from "@openmonetis/domain/accounts";
+import { accountTypes } from "@conti/domain/accounts";
 import {
   dashboardAttentionKinds,
   dashboardAttentionSeverities,
   dashboardWidgetIds,
-} from "@openmonetis/domain/dashboard";
-import { paymentMethods, transactionConditions } from "@openmonetis/domain/transactions";
+} from "@conti/domain/dashboard";
+import { paymentMethods, transactionConditions } from "@conti/domain/transactions";
+import { z } from "@hono/zod-openapi";
 
 const periodSchema = z.string().regex(/^[1-9]\d{3}-(0[1-9]|1[0-2])$/);
 const metricPairSchema = z.object({

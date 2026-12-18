@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   BudgetOutputSchema,
   BudgetOverviewOutputSchema,
@@ -13,7 +12,8 @@ import {
   StoppedBudgetRuleOutputSchema,
   UpdateBudgetInputSchema,
   UpdateBudgetRuleInputSchema,
-} from "@openmonetis/validators/budgets";
+} from "@conti/validators/budgets";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { BudgetsService } from "../services/budgets.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

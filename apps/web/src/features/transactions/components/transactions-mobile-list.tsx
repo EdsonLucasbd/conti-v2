@@ -2,13 +2,13 @@ import {
   balanceAdjustmentCategoryName,
   invoicePaymentCategoryName,
   yieldCategoryName,
-} from "@openmonetis/domain/categories";
+} from "@conti/domain/categories";
 import {
   dateOnlyToSafeInstant,
   formatDateInBrazil,
   getCurrentDateInBrazil,
-} from "@openmonetis/shared/date-time";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+} from "@conti/shared/date-time";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import {

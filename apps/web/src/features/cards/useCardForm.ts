@@ -1,4 +1,4 @@
-import { CreateCardInputSchema, ReplaceCardInputSchema } from "@openmonetis/validators/cards";
+import { CreateCardInputSchema, ReplaceCardInputSchema } from "@conti/validators/cards";
 import { useForm } from "@tanstack/react-form";
 import { useId, useState } from "react";
 import { toast } from "sonner";

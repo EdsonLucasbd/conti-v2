@@ -2,8 +2,8 @@ import {
   maximumDebtAgreementInstallments,
   minimumDebtAgreementInstallments,
   previewDebtAgreementInstallments,
-} from "@openmonetis/domain/debts";
-import { DebtAgreementInputSchema, type DebtOutput } from "@openmonetis/validators/debts";
+} from "@conti/domain/debts";
+import { DebtAgreementInputSchema, type DebtOutput } from "@conti/validators/debts";
 import { useForm } from "@tanstack/react-form";
 import { useId, useState } from "react";
 import { toast } from "sonner";

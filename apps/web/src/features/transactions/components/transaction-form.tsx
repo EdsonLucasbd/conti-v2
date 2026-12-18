@@ -1,4 +1,4 @@
-import { invoicePaymentCategoryName } from "@openmonetis/domain/categories";
+import { invoicePaymentCategoryName } from "@conti/domain/categories";
 import { MobileFormState } from "@/components/forms/mobile-form-state";
 import { sortCategoryOptions } from "@/features/categories/categories.presentation";
 import { useTransactionForm } from "../useTransactionForm";

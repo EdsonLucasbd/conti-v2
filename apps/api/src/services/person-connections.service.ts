@@ -9,15 +9,15 @@ import {
   personConnectionConfirmationLifetimeMinutes,
   personConnectionConfirmationMaximumAttempts,
   personConnectionInvitationLifetimeHours,
-} from "@openmonetis/domain/person-connections";
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/person-connections";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import type {
   ClaimedPersonConnectionInvitationOutput,
   ConfirmPersonConnectionInput,
   CreatedPersonConnectionInvitationOutput,
   PersonConnectionInvitationOutput,
   PersonConnectionOutput,
-} from "@openmonetis/validators/person-connections";
+} from "@conti/validators/person-connections";
 import { badRequest, conflict, notFound } from "../utils/errors";
 
 export type PersonConnectionInvitationRecord = {

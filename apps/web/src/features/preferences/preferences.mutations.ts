@@ -1,7 +1,7 @@
 import type {
   UpdateUserPreferencesInput,
   UserPreferencesOutput,
-} from "@openmonetis/validators/preferences";
+} from "@conti/validators/preferences";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { dashboardKeys } from "@/features/dashboard/dashboard.queries";
 import { notificationKeys } from "@/features/notifications/notifications.queries";

@@ -4,7 +4,7 @@ import {
   hasAllowedAttachmentSignature,
   isAllowedAttachment,
   normalizeAttachmentFileName,
-} from "@openmonetis/domain/attachments";
+} from "@conti/domain/attachments";
 import type {
   AttachmentListItemOutput,
   AttachmentOutput,
@@ -14,7 +14,7 @@ import type {
   PaginatedAttachmentsOutput,
   PrepareAttachmentInput,
   PrepareNoteAttachmentInput,
-} from "@openmonetis/validators/attachments";
+} from "@conti/validators/attachments";
 import { badRequest, notFound, serviceUnavailable } from "../utils/errors";
 import type { AttachmentStorage } from "../utils/storage";
 

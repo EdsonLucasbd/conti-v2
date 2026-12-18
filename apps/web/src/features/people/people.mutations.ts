@@ -1,4 +1,4 @@
-import type { ReplacePersonInput } from "@openmonetis/validators/people";
+import type { ReplacePersonInput } from "@conti/validators/people";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authClient } from "@/lib/auth-client";
 import { refreshFinancialQueries } from "@/lib/financial-query-invalidation";

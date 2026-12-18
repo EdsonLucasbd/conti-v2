@@ -19,7 +19,7 @@ export async function withIntegrationDatabase(
     require("drizzle-orm/node-postgres/migrator") as typeof import("drizzle-orm/node-postgres/migrator");
   const { resolveDatabaseUrl } = await import("../../../../packages/db/src/database-url");
   const connectionUrl = new URL(process.env.TEST_DATABASE_URL ?? resolveDatabaseUrl());
-  const databaseName = `openmonetis_api_test_${randomUUID().replaceAll("-", "")}`;
+  const databaseName = `conti_api_test_${randomUUID().replaceAll("-", "")}`;
   const admin = new Pool({ connectionString: connectionUrl.toString() });
   connectionUrl.pathname = `/${databaseName}`;
   const environment: Record<string, string | undefined> = {
@@ -27,7 +27,7 @@ export async function withIntegrationDatabase(
     DATABASE_URL: connectionUrl.toString(),
     EXTERNAL_DATABASE_URL: connectionUrl.toString(),
     BETTER_AUTH_URL: "http://localhost:7001",
-    BETTER_AUTH_SECRET: "openmonetis-integration-secret-at-least-32-characters",
+    BETTER_AUTH_SECRET: "conti-integration-secret-at-least-32-characters",
     WEB_URL: "http://localhost:7002",
     CORS_ORIGIN: "http://localhost:7002",
     DISABLE_SIGNUP: "false",
@@ -52,7 +52,7 @@ export async function withIntegrationDatabase(
       if (value === undefined) delete process.env[key];
       else process.env[key] = value;
     }
-    const { db, pool } = await import("@openmonetis/db");
+    const { db, pool } = await import("@conti/db");
     applicationPool = pool;
     await migrate(db, {
       migrationsFolder:

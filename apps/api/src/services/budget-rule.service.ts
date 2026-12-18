@@ -8,19 +8,19 @@ import {
   canAssignBudgetBucket,
   defaultBudgetRuleTargets,
   isValidBudgetRuleTargets,
-} from "@openmonetis/domain/budget-rule";
+} from "@conti/domain/budget-rule";
 import {
   addMonthsToPeriod,
   getPeriodEndDate,
   type TransactionOrigin,
   type TransactionType,
-} from "@openmonetis/domain/transactions";
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/transactions";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import type {
   ClassifyBudgetRuleItemInput,
   GetBudgetRuleReportQuery,
   UpdateBudgetRuleSettingsInput,
-} from "@openmonetis/validators/budget-rule";
+} from "@conti/validators/budget-rule";
 import { badRequest, notFound } from "../utils/errors";
 
 export type BudgetRuleRepository = {

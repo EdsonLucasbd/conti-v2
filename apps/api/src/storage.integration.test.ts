@@ -8,7 +8,7 @@ import {
   ListObjectsV2Command,
   S3Client,
 } from "@aws-sdk/client-s3";
-import type { AttachmentOutput } from "@openmonetis/validators/attachments";
+import type { AttachmentOutput } from "@conti/validators/attachments";
 import { createTestApiClient } from "./test-support/api-client";
 import { withIntegrationDatabase } from "./test-support/integration-database";
 
@@ -16,7 +16,7 @@ test("S3 uploads validate real objects and preserve database ownership and delet
   skip: process.env.STORAGE_INTEGRATION_TEST !== "1",
 }, async (t) => {
   const endpoint = process.env.TEST_S3_ENDPOINT ?? "http://127.0.0.1:19000";
-  const bucket = `openmonetis-test-${randomUUID()}`;
+  const bucket = `conti-test-${randomUUID()}`;
   const credentials = { accessKeyId: "test-access-key", secretAccessKey: "test-secret-key" };
   const s3 = new S3Client({
     endpoint,
@@ -34,7 +34,7 @@ test("S3 uploads validate real objects and preserve database ownership and delet
         const stranger = await api.register();
         const first = await api.expense(owner);
         const second = await api.expense(owner);
-        const { db, attachments } = await import("@openmonetis/db");
+        const { db, attachments } = await import("@conti/db");
         const { eq } = await import("drizzle-orm");
         const bytes = new TextEncoder().encode("%PDF-1.4\nfixture");
         async function upload(content: Uint8Array = bytes, declaredSize = content.length) {

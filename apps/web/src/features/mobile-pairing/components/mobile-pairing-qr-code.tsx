@@ -24,7 +24,7 @@ export function MobilePairingQrCode({ serverOrigin, code }: MobilePairingQrCodeP
         />
       </div>
       <p className="text-muted-foreground text-xs">
-        No aplicativo OpenMonetis para Android, toque em Escanear QR Code e aponte a câmera.
+        No aplicativo Conti para Android, toque em Escanear QR Code e aponte a câmera.
       </p>
     </div>
   );

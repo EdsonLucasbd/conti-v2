@@ -1,8 +1,5 @@
-import {
-  compareDashboardMetric,
-  type DashboardMetricComparison,
-} from "@openmonetis/domain/dashboard";
-import type { DashboardMetricsOutput } from "@openmonetis/validators/dashboard";
+import { compareDashboardMetric, type DashboardMetricComparison } from "@conti/domain/dashboard";
+import type { DashboardMetricsOutput } from "@conti/validators/dashboard";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowDownLeft,

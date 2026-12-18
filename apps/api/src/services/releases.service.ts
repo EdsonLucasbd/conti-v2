@@ -5,12 +5,12 @@ import {
   isSemanticVersion,
   isUpdateAvailable,
   type ReleaseSectionType,
-} from "@openmonetis/domain/releases";
+} from "@conti/domain/releases";
 import type {
   MarkReleaseSeenInput,
   MarkReleaseSeenOutput,
   ReleasesOutput,
-} from "@openmonetis/validators/releases";
+} from "@conti/validators/releases";
 import { badRequest, notFound } from "../utils/errors";
 
 export type ReleaseCatalogEntry = {

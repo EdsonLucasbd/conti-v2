@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { sortNoteItemsByCompletion } from "@openmonetis/domain/notes";
-import { buildNotifications } from "@openmonetis/domain/notifications";
+import { sortNoteItemsByCompletion } from "@conti/domain/notes";
+import { buildNotifications } from "@conti/domain/notifications";
 import {
   createNotesService,
   type NoteAggregateRecord,

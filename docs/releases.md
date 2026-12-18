@@ -1,9 +1,9 @@
 # Versionamento e publicação
 
-O OpenMonetis usa versões estáveis no formato `MAJOR.MINOR.PATCH` na `main` e pré-releases beta no
+O Conti usa versões estáveis no formato `MAJOR.MINOR.PATCH` na `main` e pré-releases beta no
 formato `MAJOR.MINOR.PATCH-beta.N` na branch `beta`. A versão raiz é a referência da release e deve
 permanecer igual em todos os `package.json` do workspace, no badge do `README.md` (escapando `-`
-como `--` no shields.io em pré-releases), em `OPENMONETIS_VERSION` no `.env.example` e na entrada
+como `--` no shields.io em pré-releases), em `CONTI_VERSION` no `.env.example` e na entrada
 correspondente do `CHANGELOG.md`.
 
 ## Concluir cada mudança
@@ -58,7 +58,7 @@ alterações pendentes antes de preparar a release; não as misture ao commit de
      `X.Y.Z-beta.N` trazidas da `beta` em uma única entrada `## [X.Y.Z] - YYYY-MM-DD`, removendo as
      seções beta intermediárias e correções de bugs que existiram somente durante o ciclo beta.
 4. Atualize o badge de versão do README (usando `--` no lugar de `-` na URL do badge em betas) e
-   `OPENMONETIS_VERSION` no `.env.example`.
+   `CONTI_VERSION` no `.env.example`.
 5. Valide o conjunto final com `pnpm release:check`, `pnpm check`, `pnpm test:coverage`,
    `pnpm build`, `pnpm test:integration` e `pnpm test:e2e`. `test:coverage` executa a suíte de
    `pnpm test` e verifica os limites de cobertura. Prepare os ambientes isolados conforme
@@ -111,8 +111,8 @@ Antes de publicar, confira os quatro assuntos mesmo que só parte deles exija a�
 sem essa seção continuam sendo aceitas; o leitor retorna uma lista vazia de notas.
 
 Os instaladores clonam a tag publicada da versão instalada e gravam a mesma versão em
-`OPENMONETIS_VERSION`. Por padrão, eles escolhem sempre a última versão estável `vX.Y.Z`; para
-instalar pré-releases, use `OPENMONETIS_VERSION=X.Y.Z-beta.N` ou `OPENMONETIS_CHANNEL=beta`. Por
+`CONTI_VERSION`. Por padrão, eles escolhem sempre a última versão estável `vX.Y.Z`; para
+instalar pré-releases, use `CONTI_VERSION=X.Y.Z-beta.N` ou `CONTI_CHANNEL=beta`. Por
 isso, uma versão só fica disponível para novas instalações depois que a tag é publicada, e o
 `.env.example` de cada tag precisa apontar para a própria versão; `pnpm release:check` recusa a
 divergência.
@@ -125,7 +125,7 @@ tag anotada, confirma que o commit pertence à história da branch esperada e co
 novamente. Se a CI (`ci.yml`) de um push já passou nesse mesmo commit, o workflow a reaproveita; caso
 contrário, executa a CI completa antes dos builds. Cada imagem é compilada separadamente em runners
 nativos `ubuntu-24.04` (AMD64) e `ubuntu-24.04-arm` (ARM64), sem QEMU. O cache de build fica no GHCR
-(`openmonetis-buildcache`), com uma entrada por imagem e arquitetura, para que uma release reaproveite
+(`conti-buildcache`), com uma entrada por imagem e arquitetura, para que uma release reaproveite
 o que a anterior compilou; o cache do GitHub Actions não serve aqui porque fica isolado em cada tag.
 
 Os oito builds (API, web, migrator e `ai`, em duas arquiteturas) enviam imagens ao GHCR somente por
@@ -144,7 +144,7 @@ de atualizar uma instalação. A GitHub Release só é criada após os quatro ma
 e verificados, com as notas extraídas do changelog.
 
 ```bash
-git tag -a v0.22.0 -m "OpenMonetis 0.22.0"
+git tag -a v0.22.0 -m "Conti 0.22.0"
 git push origin v0.22.0
 ```
 

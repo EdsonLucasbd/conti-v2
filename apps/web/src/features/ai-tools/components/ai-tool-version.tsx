@@ -1,6 +1,6 @@
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
-import { type AiToolInstallStep, aiToolInstallSteps } from "@openmonetis/domain/ai-tools";
-import type { AiToolOutput } from "@openmonetis/validators/ai-tools";
+import type { AiProvider } from "@conti/domain/ai-providers";
+import { type AiToolInstallStep, aiToolInstallSteps } from "@conti/domain/ai-tools";
+import type { AiToolOutput } from "@conti/validators/ai-tools";
 import { useForm } from "@tanstack/react-form";
 import { CircleAlert, LoaderCircle, PackageCheck, RotateCcw } from "lucide-react";
 import { useId, useState } from "react";

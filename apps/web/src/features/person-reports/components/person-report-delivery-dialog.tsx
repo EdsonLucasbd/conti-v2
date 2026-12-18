@@ -1,7 +1,7 @@
 import {
   CreatePersonReportDeliveryInputSchema,
   maximumPersonReportMessageLength,
-} from "@openmonetis/validators/person-reports";
+} from "@conti/validators/person-reports";
 import { useForm } from "@tanstack/react-form";
 import { Mail } from "lucide-react";
 import { useId, useState } from "react";

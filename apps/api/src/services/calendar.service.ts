@@ -1,10 +1,10 @@
-import type { BusinessCalendar } from "@openmonetis/domain/business-calendars";
-import { buildCalendarMonth, type CalendarEntryInput } from "@openmonetis/domain/calendar";
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil, getPeriodEndDateString } from "@openmonetis/shared/date-time";
-import type { DashboardBillsOutput } from "@openmonetis/validators/bills";
-import type { CalendarOutput } from "@openmonetis/validators/calendar";
-import type { DashboardInvoicesOutput } from "@openmonetis/validators/invoices";
+import type { BusinessCalendar } from "@conti/domain/business-calendars";
+import { buildCalendarMonth, type CalendarEntryInput } from "@conti/domain/calendar";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
+import { getCurrentDateInBrazil, getPeriodEndDateString } from "@conti/shared/date-time";
+import type { DashboardBillsOutput } from "@conti/validators/bills";
+import type { CalendarOutput } from "@conti/validators/calendar";
+import type { DashboardInvoicesOutput } from "@conti/validators/invoices";
 
 export type CalendarSources = {
   bills: { get(period: string, userId: string): Promise<DashboardBillsOutput> };

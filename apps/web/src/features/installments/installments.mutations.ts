@@ -1,7 +1,7 @@
 import type {
   CreateInstallmentAnticipationInput,
   UndoInstallmentAnticipationInput,
-} from "@openmonetis/validators/installments";
+} from "@conti/validators/installments";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { refreshFinancialQueries } from "@/lib/financial-query-invalidation";
 import {

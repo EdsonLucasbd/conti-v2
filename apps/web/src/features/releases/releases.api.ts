@@ -1,4 +1,4 @@
-import type { MarkReleaseSeenOutput, ReleasesOutput } from "@openmonetis/validators/releases";
+import type { MarkReleaseSeenOutput, ReleasesOutput } from "@conti/validators/releases";
 import { requestApi } from "@/lib/api-client";
 
 export function getReleases() {

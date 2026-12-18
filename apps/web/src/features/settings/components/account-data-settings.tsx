@@ -2,7 +2,7 @@ import {
   DeleteSettingsAccountInputSchema,
   ResetSettingsInputSchema,
   settingsConfirmation,
-} from "@openmonetis/validators/settings";
+} from "@conti/validators/settings";
 import { useForm } from "@tanstack/react-form";
 import { RotateCcw, TriangleAlert, UserX } from "lucide-react";
 import { useId, useState } from "react";
@@ -63,7 +63,7 @@ const actionContent = {
     title: "Excluir minha conta de acesso",
     dialogTitle: "Excluir sua conta de acesso?",
     description:
-      "Encerre seu acesso ao OpenMonetis de forma permanente. Para voltar, será necessário um novo cadastro.",
+      "Encerre seu acesso ao Conti de forma permanente. Para voltar, será necessário um novo cadastro.",
     dialogDescription:
       "Seu acesso, credenciais, lançamentos, pendências externas e arquivos serão removidos permanentemente. Lançamentos já importados por outra pessoa permanecem na conta dela.",
     confirmation: settingsConfirmation.delete,

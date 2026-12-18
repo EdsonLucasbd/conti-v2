@@ -1,4 +1,4 @@
-import type { InboxItemSummaryOutput, InboxMatchesOutput } from "@openmonetis/validators/inbox";
+import type { InboxItemSummaryOutput, InboxMatchesOutput } from "@conti/validators/inbox";
 import { useForm } from "@tanstack/react-form";
 import { Link2, Plus } from "lucide-react";
 import { useId } from "react";

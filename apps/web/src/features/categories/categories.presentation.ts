@@ -1,5 +1,5 @@
-import type { BudgetOutput } from "@openmonetis/validators/budgets";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import type { BudgetOutput } from "@conti/validators/budgets";
+import type { CategoryOutput } from "@conti/validators/categories";
 import { ApiClientError } from "../../lib/api-client";
 
 export function getCategoryLabel(category: Pick<CategoryOutput, "name" | "parentName">) {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { darkPalettes, lightPalettes } from "@openmonetis/domain/preferences";
+import { darkPalettes, lightPalettes } from "@conti/domain/preferences";
 
 /**
  * Every palette the account can choose must exist in CSS, or choosing it leaves the screen in the
@@ -34,7 +34,7 @@ for (const file of paletteFiles) {
   }
 }
 
-/** The colours every palette declares itself; derived tokens come from the OpenMonetis file. */
+/** The colours every palette declares itself; derived tokens come from the Conti file. */
 const requiredProperties = [
   "--background",
   "--foreground",

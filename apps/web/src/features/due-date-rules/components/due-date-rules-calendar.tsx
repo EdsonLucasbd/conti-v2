@@ -1,4 +1,4 @@
-import { recurringHolidayMaximumCount } from "@openmonetis/domain/business-calendars";
+import { recurringHolidayMaximumCount } from "@conti/domain/business-calendars";
 import { CalendarDays, X } from "lucide-react";
 import { useId, useState } from "react";
 import { MobileDatePicker } from "@/components/forms/mobile-date-picker";

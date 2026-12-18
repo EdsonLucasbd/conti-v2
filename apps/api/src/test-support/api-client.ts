@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { otherExpenseCategoryName, otherIncomeCategoryName } from "@openmonetis/domain/categories";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import { otherExpenseCategoryName, otherIncomeCategoryName } from "@conti/domain/categories";
+import type { TransactionOutput } from "@conti/validators/transactions";
 
 export type TestIdentity = {
   id: string;
@@ -13,7 +13,7 @@ export type TestIdentity = {
 
 export async function createTestApiClient() {
   const { app } = await import("../app");
-  const { db, people, categories } = await import("@openmonetis/db");
+  const { db, people, categories } = await import("@conti/db");
   const { and, eq } = await import("drizzle-orm");
   function request(
     path: string,

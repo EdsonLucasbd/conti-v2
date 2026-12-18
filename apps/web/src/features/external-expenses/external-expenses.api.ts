@@ -3,8 +3,8 @@ import type {
   ExternalExpensePageOutput,
   ImportExternalExpenseOutput,
   ListExternalExpensesQuery,
-} from "@openmonetis/validators/external-expenses";
-import type { TransactionInput } from "@openmonetis/validators/transactions";
+} from "@conti/validators/external-expenses";
+import type { TransactionInput } from "@conti/validators/transactions";
 import { requestApi as request } from "@/lib/api-client";
 
 export type ExternalExpensesListInput = {

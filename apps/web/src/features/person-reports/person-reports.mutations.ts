@@ -1,7 +1,7 @@
 import type {
   CreatePersonReportDeliveryInput,
   UpdatePersonReportScheduleInput,
-} from "@openmonetis/validators/person-reports";
+} from "@conti/validators/person-reports";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createPersonReportDelivery, updatePersonReportSchedule } from "./person-reports.api";
 import { personReportKeys } from "./person-reports.queries";

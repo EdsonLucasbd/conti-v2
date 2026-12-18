@@ -1,6 +1,6 @@
-import type { AiProvider, AiProviderStatus } from "@openmonetis/domain/ai-providers";
-import { formatDateInBrazil } from "@openmonetis/shared/date-time";
-import type { AiProviderModel } from "@openmonetis/validators/ai-providers";
+import type { AiProvider, AiProviderStatus } from "@conti/domain/ai-providers";
+import { formatDateInBrazil } from "@conti/shared/date-time";
+import type { AiProviderModel } from "@conti/validators/ai-providers";
 import { AiProvidersApiError } from "./ai-providers.api";
 
 export const aiProviderLabels: Record<AiProvider, string> = {

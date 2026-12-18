@@ -1,9 +1,9 @@
 /*
- * OpenMonetis light: warm sand canvas, charcoal ink and the coral brand. Cards, dialogs, sheets and
+ * Conti light: warm sand canvas, charcoal ink and the coral brand. Cards, dialogs, sheets and
  * the fields inside them are white sheets laid on the sand, edged by a soft hairline.
  */
 :where(:root),
-[data-palette="openmonetis-light"] {
+[data-palette="conti-light"] {
   --palette-coral: oklch(76.042% 0.16904 61.306);
   --palette-charcoal: oklch(29.182% 0.05685 64.634);
   --palette-blue: oklch(59.101% 0.16978 254.626);
@@ -64,10 +64,10 @@
   --pressed: color-mix(in srgb, var(--foreground) 7%, transparent);
 }
 
-/* OpenMonetis dark. Surfaces climb in lightness with elevation; low chroma keeps the warmth. */
+/* Conti dark. Surfaces climb in lightness with elevation; low chroma keeps the warmth. */
 :where(:root.dark, :root:not(.dark) .dark),
-[data-palette="openmonetis-dark"],
-[data-palette="openmonetis-light"] .dark {
+[data-palette="conti-dark"],
+[data-palette="conti-light"] .dark {
   --background: oklch(21.5% 0.005 65);
   --foreground: oklch(93% 0.008 75);
   --card: oklch(25.5% 0.006 65);

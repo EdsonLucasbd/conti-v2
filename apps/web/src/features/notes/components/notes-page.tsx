@@ -1,4 +1,4 @@
-import type { CreateNoteInput, NoteOutput, ReplaceNoteInput } from "@openmonetis/validators/notes";
+import type { CreateNoteInput, NoteOutput, ReplaceNoteInput } from "@conti/validators/notes";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { Eye, EyeOff, FileSearch, ListChecks, NotebookPen, Plus, RefreshCw } from "lucide-react";
 import { useDeferredValue, useState } from "react";

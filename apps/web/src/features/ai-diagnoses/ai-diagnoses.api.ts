@@ -2,7 +2,7 @@ import type {
   AiDiagnosesOutput,
   AiDiagnosisOutput,
   CreateAiDiagnosisInput,
-} from "@openmonetis/validators/ai-diagnoses";
+} from "@conti/validators/ai-diagnoses";
 import { ApiClientError, requestApi } from "@/lib/api-client";
 
 export class AiDiagnosesApiError extends ApiClientError {

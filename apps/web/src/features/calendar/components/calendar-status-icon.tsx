@@ -1,4 +1,4 @@
-import type { CalendarEntryOutput } from "@openmonetis/validators/calendar";
+import type { CalendarEntryOutput } from "@conti/validators/calendar";
 import { CircleAlert, CircleCheck, Clock, Lock, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 

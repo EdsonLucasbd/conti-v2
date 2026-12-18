@@ -13,8 +13,8 @@ import {
   recurringTransactionSplits,
   transactionSplits,
   transactions,
-} from "@openmonetis/db";
-import { balanceAdjustmentCategoryName, yieldCategoryName } from "@openmonetis/domain/categories";
+} from "@conti/db";
+import { balanceAdjustmentCategoryName, yieldCategoryName } from "@conti/domain/categories";
 import { and, asc, eq, inArray, isNull, lte, ne, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { AccountsRepository } from "../services/accounts.service";

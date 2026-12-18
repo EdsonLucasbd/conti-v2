@@ -6,8 +6,8 @@ import { toast } from "sonner";
 import { CalculatorDialog } from "@/components/calculator/calculator-dialog";
 import { clearCalculatorHistory } from "@/components/calculator/calculator-history";
 import { CommandMenu } from "@/components/command-menu/command-menu";
+import { ContiLogo } from "@/components/conti-logo";
 import { IconSwap } from "@/components/icon-swap";
-import { OpenMonetisLogo } from "@/components/openmonetis-logo";
 import { usePrivacyMode } from "@/components/privacy-provider";
 import { useTheme } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -108,7 +108,7 @@ export function Navbar() {
           {/* On phones the page title takes the logo's place once the large title scrolls away. */}
           <div className="relative flex min-w-0 items-center justify-self-stretch">
             <Link
-              aria-label="OpenMonetis, ir para a visão geral"
+              aria-label="Conti, ir para a visão geral"
               className={cn(
                 "flex min-h-11 min-w-11 items-center gap-2 text-foreground transition-[opacity,translate] duration-(--duration-base) ease-(--ease-out-strong) motion-reduce:transition-none",
                 showCompactTitle && "pointer-events-none -translate-y-1 opacity-0",
@@ -116,7 +116,7 @@ export function Navbar() {
               inert={showCompactTitle}
               to="/dashboard"
             >
-              <OpenMonetisLogo
+              <ContiLogo
                 className="max-md:[&>img:first-child]:h-10"
                 compactOnMobile
                 onPrimary={isDashboardHero}

@@ -1,4 +1,4 @@
-import type { NotificationsOutput } from "@openmonetis/validators/notifications";
+import type { NotificationsOutput } from "@conti/validators/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateNotificationState } from "./notifications.api";
 import { notificationKeys } from "./notifications.queries";

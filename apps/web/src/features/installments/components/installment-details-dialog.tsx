@@ -1,5 +1,5 @@
-import { isInstallmentEligibleForPayoff } from "@openmonetis/domain/installments";
-import type { InstallmentGroupOutput } from "@openmonetis/validators/installments";
+import { isInstallmentEligibleForPayoff } from "@conti/domain/installments";
+import type { InstallmentGroupOutput } from "@conti/validators/installments";
 import { AlertTriangle, CalendarDays, Check, CircleDashed, Clock, CreditCard } from "lucide-react";
 import { MobileFormContent as DialogContent } from "@/components/forms/mobile-form-content";
 import { MoneyValue } from "@/components/money-value";

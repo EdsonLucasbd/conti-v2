@@ -6,13 +6,13 @@ import {
   canChangeCategoryType,
   createCategoryDraft,
   createDefaultCategoryDrafts,
-} from "@openmonetis/domain/categories";
+} from "@conti/domain/categories";
 import type {
   CategoryOutput,
   CreateCategoryInput,
   ReplaceCategoryInput,
   UpdateCategoryInput,
-} from "@openmonetis/validators/categories";
+} from "@conti/validators/categories";
 import { badRequest, conflict, notFound } from "../utils/errors";
 
 export type CategoryRecord = {

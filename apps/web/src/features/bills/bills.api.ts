@@ -1,4 +1,4 @@
-import type { CreateBillPaymentInput, DashboardBillsOutput } from "@openmonetis/validators/bills";
+import type { CreateBillPaymentInput, DashboardBillsOutput } from "@conti/validators/bills";
 import { requestApi as request } from "@/lib/api-client";
 
 export function getBills(period: string) {

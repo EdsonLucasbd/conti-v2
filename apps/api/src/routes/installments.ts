@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   CreateInstallmentAnticipationInputSchema,
   DashboardInstallmentExpensesOutputSchema,
@@ -18,7 +17,8 @@ import {
   SimulateInstallmentPurchaseInputSchema,
   UndoInstallmentAnticipationInputSchema,
   UndoInstallmentAnticipationOutputSchema,
-} from "@openmonetis/validators/installments";
+} from "@conti/validators/installments";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { InstallmentsService } from "../services/installments.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

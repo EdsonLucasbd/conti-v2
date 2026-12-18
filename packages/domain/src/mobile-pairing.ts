@@ -35,5 +35,5 @@ export function formatMobilePairingQrPayload(input: { serverOrigin: string; code
     server: input.serverOrigin,
     code: input.code,
   });
-  return `openmonetis://mobile/pair?${params.toString()}`;
+  return `conti://mobile/pair?${params.toString()}`;
 }

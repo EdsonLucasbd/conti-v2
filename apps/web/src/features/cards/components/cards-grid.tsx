@@ -1,4 +1,4 @@
-import type { CardOutput } from "@openmonetis/validators/cards";
+import type { CardOutput } from "@conti/validators/cards";
 import { CardCard } from "./card-card";
 
 type CardsGridProps = {

@@ -1,4 +1,4 @@
-import { fail } from "@openmonetis/shared/api";
+import { fail } from "@conti/shared/api";
 import type { ErrorHandler, NotFoundHandler } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { ApiError } from "../utils/errors";

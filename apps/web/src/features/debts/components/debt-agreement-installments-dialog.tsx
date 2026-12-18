@@ -1,11 +1,11 @@
 import {
   redistributePendingDebtInstallments,
   summarizeDebtAgreementSchedule,
-} from "@openmonetis/domain/debts";
+} from "@conti/domain/debts";
 import {
   type DebtOutput,
   UpdateDebtAgreementInstallmentsInputSchema,
-} from "@openmonetis/validators/debts";
+} from "@conti/validators/debts";
 import { useForm } from "@tanstack/react-form";
 import { Scale } from "lucide-react";
 import { useId, useState } from "react";

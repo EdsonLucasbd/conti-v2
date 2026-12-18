@@ -1,12 +1,12 @@
-import type { InboxItemStatus } from "@openmonetis/domain/inbox";
-import { inboxSourceAppNameMaximumLength } from "@openmonetis/domain/inbox";
+import type { InboxItemStatus } from "@conti/domain/inbox";
+import { inboxSourceAppNameMaximumLength } from "@conti/domain/inbox";
 import { createFileRoute } from "@tanstack/react-router";
 import { ProtectedRoute } from "@/components/auth/protected-route";
 import { AppShell } from "@/components/navigation/app-shell";
 import { InboxPage } from "@/features/inbox/components/inbox-page";
 
 export const Route = createFileRoute("/inbox")({
-  head: () => ({ meta: [{ title: "Caixa de entrada · OpenMonetis" }] }),
+  head: () => ({ meta: [{ title: "Caixa de entrada · Conti" }] }),
   component: InboxRoute,
   validateSearch: (search: Record<string, unknown>) => ({
     status: ["pending", "processed", "discarded"].includes(String(search.status))

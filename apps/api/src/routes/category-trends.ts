@@ -1,9 +1,9 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   CategoryTrendsOutputSchema,
   ListCategoryTrendsQuerySchema,
-} from "@openmonetis/validators/category-trends";
+} from "@conti/validators/category-trends";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { CategoryTrendsService } from "../services/category-trends.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

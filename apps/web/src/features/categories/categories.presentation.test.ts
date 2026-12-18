@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { BudgetOutput } from "@openmonetis/validators/budgets";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import type { BudgetOutput } from "@conti/validators/budgets";
+import type { CategoryOutput } from "@conti/validators/categories";
 import {
   getCategoryGroups,
   getCategoryLabel,

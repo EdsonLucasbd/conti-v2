@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   DashboardAccountsOutputSchema,
   DashboardAttentionOutputSchema,
@@ -12,7 +11,8 @@ import {
   DashboardSnapshotOutputSchema,
   DashboardWidgetPreferencesInputSchema,
   DashboardWidgetPreferencesOutputSchema,
-} from "@openmonetis/validators/dashboard";
+} from "@conti/validators/dashboard";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { DashboardService } from "../services/dashboard.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as errorSchema, validationHook } from "../utils/openapi";

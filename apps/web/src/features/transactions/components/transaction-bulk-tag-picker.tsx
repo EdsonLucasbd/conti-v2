@@ -1,4 +1,4 @@
-import type { TagOutput } from "@openmonetis/validators/tags";
+import type { TagOutput } from "@conti/validators/tags";
 import { Loader2, Minus, Plus, Tag } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";

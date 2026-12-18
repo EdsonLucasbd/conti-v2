@@ -1,4 +1,4 @@
-import type { ListCategoryTrendsQuery } from "@openmonetis/validators/category-trends";
+import type { ListCategoryTrendsQuery } from "@conti/validators/category-trends";
 import { useQuery } from "@tanstack/react-query";
 import { Download, FileChartColumn, LineChart, RefreshCw, Table2, Tags } from "lucide-react";
 import { ProtectedRoute } from "@/components/auth/protected-route";

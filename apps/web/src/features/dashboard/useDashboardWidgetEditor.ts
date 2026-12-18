@@ -1,7 +1,7 @@
 import {
   createDefaultDashboardWidgetPreferences,
   type DashboardWidgetPreferences,
-} from "@openmonetis/domain/dashboard";
+} from "@conti/domain/dashboard";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useSaveDashboardWidgetPreferencesMutation } from "./dashboard.mutations";

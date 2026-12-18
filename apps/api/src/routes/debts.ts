@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   CreateDebtInputSchema,
   DebtAgreementInputSchema,
@@ -12,7 +11,8 @@ import {
   DebtsOutputSchema,
   UpdateDebtAgreementInstallmentsInputSchema,
   UpdateDebtInputSchema,
-} from "@openmonetis/validators/debts";
+} from "@conti/validators/debts";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { DebtsService } from "../services/debts.service";
 import type { ApiVariables } from "../types/context";
 import { errorResponse, validationHook } from "../utils/openapi";

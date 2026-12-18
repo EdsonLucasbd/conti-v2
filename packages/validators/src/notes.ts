@@ -1,18 +1,18 @@
-import { z } from "@hono/zod-openapi";
 import {
   noteContentMaximumLength,
   noteItemsMaximumCount,
   noteItemTextMaximumLength,
   noteKinds,
   noteTitleMaximumLength,
-} from "@openmonetis/domain/notes";
+} from "@conti/domain/notes";
+import { z } from "@hono/zod-openapi";
 
 export {
   noteContentMaximumLength,
   noteItemsMaximumCount,
   noteItemTextMaximumLength,
   noteTitleMaximumLength,
-} from "@openmonetis/domain/notes";
+} from "@conti/domain/notes";
 
 const NoteTitleSchema = z.string().trim().min(1).max(noteTitleMaximumLength);
 const NoteContentSchema = z.string().trim().min(1).max(noteContentMaximumLength);

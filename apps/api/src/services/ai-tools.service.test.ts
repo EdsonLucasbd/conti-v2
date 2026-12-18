@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { AiToolJobOutput, AiToolOutput } from "@openmonetis/validators/ai-tools";
+import type { AiToolJobOutput, AiToolOutput } from "@conti/validators/ai-tools";
 import { ApiError } from "../utils/errors";
 import {
   type AiToolEventRecord,

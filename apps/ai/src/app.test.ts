@@ -63,7 +63,7 @@ async function withApp(
   provider: ProviderAdapter,
   callback: (app: ReturnType<typeof createAiServiceApp>, homes: string) => Promise<void>,
 ) {
-  const homes = await mkdtemp(path.join(os.tmpdir(), "openmonetis-ai-test-"));
+  const homes = await mkdtemp(path.join(os.tmpdir(), "conti-ai-test-"));
   try {
     await callback(
       createAiServiceApp({
@@ -104,7 +104,7 @@ test("tool routes require the shared secret, and a run holds the build it uses",
       return () => holds.push(`release:${provider}`);
     },
   } as unknown as ToolManager;
-  const homes = await mkdtemp(path.join(os.tmpdir(), "openmonetis-ai-test-"));
+  const homes = await mkdtemp(path.join(os.tmpdir(), "conti-ai-test-"));
   try {
     const app = createAiServiceApp({
       secret,
@@ -489,7 +489,7 @@ async function withFakeCodex(
   stream: string[],
   use: (adapter: ProviderAdapter, workDirectory: string, argsFile: string) => Promise<void>,
 ) {
-  const directory = await mkdtemp(path.join(os.tmpdir(), "openmonetis-codex-"));
+  const directory = await mkdtemp(path.join(os.tmpdir(), "conti-codex-"));
   const command = path.join(directory, "codex");
   const argsFile = path.join(directory, "args.json");
   const workDirectory = path.join(directory, "run");
@@ -685,7 +685,7 @@ async function withFakeAntigravity(
   stream: string[],
   use: (adapter: ProviderAdapter, workDirectory: string, argsFile: string) => Promise<void>,
 ) {
-  const directory = await mkdtemp(path.join(os.tmpdir(), "openmonetis-agy-"));
+  const directory = await mkdtemp(path.join(os.tmpdir(), "conti-agy-"));
   const command = path.join(directory, "agy");
   const argsFile = path.join(directory, "args.json");
   const workDirectory = path.join(directory, "run");
@@ -731,7 +731,7 @@ test("an Antigravity run answers from a tool-less agent that holds the data", as
         model: { id: "gemini-flash", name: "Gemini Flash" },
       });
       const agent = await readFile(
-        path.join(workDirectory, "workspace", ".agents", "agents", "openmonetis.md"),
+        path.join(workDirectory, "workspace", ".agents", "agents", "conti.md"),
         "utf8",
       );
       assert.match(agent, /tools: \[\]/);

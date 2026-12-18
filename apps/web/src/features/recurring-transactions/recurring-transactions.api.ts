@@ -1,5 +1,5 @@
-import type { RecurringTransactionsReportOutput } from "@openmonetis/validators/recurring-transactions";
-import type { TransactionOutput } from "@openmonetis/validators/transactions";
+import type { RecurringTransactionsReportOutput } from "@conti/validators/recurring-transactions";
+import type { TransactionOutput } from "@conti/validators/transactions";
 import { requestApi } from "@/lib/api-client";
 
 export function getRecurringTransactionsReport(type: "income" | "expense") {

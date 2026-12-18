@@ -1,4 +1,4 @@
-import type { NoteOutput } from "@openmonetis/validators/notes";
+import type { NoteOutput } from "@conti/validators/notes";
 import {
   Archive,
   CalendarCheck2,

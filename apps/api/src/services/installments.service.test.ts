@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { InstallmentReportRow } from "@openmonetis/domain/installments";
+import type { InstallmentReportRow } from "@conti/domain/installments";
 import type { InstallmentsRepository } from "./installments.service";
 import { createInstallmentsService } from "./installments.service";
 

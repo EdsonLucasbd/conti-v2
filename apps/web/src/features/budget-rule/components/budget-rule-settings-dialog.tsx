@@ -1,5 +1,5 @@
-import { type BudgetRuleTargets, budgetRulePresets } from "@openmonetis/domain/budget-rule";
-import { UpdateBudgetRuleSettingsInputSchema } from "@openmonetis/validators/budget-rule";
+import { type BudgetRuleTargets, budgetRulePresets } from "@conti/domain/budget-rule";
+import { UpdateBudgetRuleSettingsInputSchema } from "@conti/validators/budget-rule";
 import { useForm } from "@tanstack/react-form";
 import { Check } from "lucide-react";
 import { useId } from "react";

@@ -1,5 +1,5 @@
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
-import { CreateNoteInputSchema, noteContentMaximumLength } from "@openmonetis/validators/notes";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
+import { CreateNoteInputSchema, noteContentMaximumLength } from "@conti/validators/notes";
 import { FieldError } from "@/components/forms/field-error";
 import { MobileDatePicker as DatePicker } from "@/components/forms/mobile-date-picker";
 import { Button } from "@/components/ui/button";

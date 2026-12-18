@@ -1,7 +1,7 @@
 import type {
   DueDateAdjustmentDetails,
   SetDueDateExceptionInput,
-} from "@openmonetis/validators/due-date-rules";
+} from "@conti/validators/due-date-rules";
 import { Link } from "@tanstack/react-router";
 import { CalendarCheck, CalendarClock, Settings2 } from "lucide-react";
 import { type ReactNode, useState } from "react";

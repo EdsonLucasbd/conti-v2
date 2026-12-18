@@ -1,4 +1,4 @@
-import type { ListCategoryTrendsQuery } from "@openmonetis/validators/category-trends";
+import type { ListCategoryTrendsQuery } from "@conti/validators/category-trends";
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { getCategoryTrends } from "./category-trends.api";
 

@@ -1,4 +1,4 @@
-import type { CreateTagInput, TagOutput } from "@openmonetis/validators/tags";
+import type { CreateTagInput, TagOutput } from "@conti/validators/tags";
 import { useQuery } from "@tanstack/react-query";
 import { Plus, Tag } from "lucide-react";
 import { useState } from "react";

@@ -1,4 +1,4 @@
-import type { AiToolEventOutput } from "@openmonetis/validators/ai-tools";
+import type { AiToolEventOutput } from "@conti/validators/ai-tools";
 import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, CircleCheck, LoaderCircle, type LucideIcon } from "lucide-react";
 import { MobileFormContent as DialogContent } from "@/components/forms/mobile-form-content";

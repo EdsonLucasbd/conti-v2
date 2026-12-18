@@ -1,6 +1,6 @@
-import { type AiDiagnosisVoice, defaultAiDiagnosisVoice } from "@openmonetis/domain/ai-diagnoses";
-import type { AiProvider } from "@openmonetis/domain/ai-providers";
-import type { AiProviderOutput } from "@openmonetis/validators/ai-providers";
+import { type AiDiagnosisVoice, defaultAiDiagnosisVoice } from "@conti/domain/ai-diagnoses";
+import type { AiProvider } from "@conti/domain/ai-providers";
+import type { AiProviderOutput } from "@conti/validators/ai-providers";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { MessagesSquare, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
@@ -317,10 +317,7 @@ export function AiChatPanel({
           />
           <p className="mt-2 text-center text-muted-foreground text-xs">
             A IA pode errar.
-            <span className="max-sm:hidden">
-              {" "}
-              Confira os números no OpenMonetis antes de decidir.
-            </span>
+            <span className="max-sm:hidden"> Confira os números no Conti antes de decidir.</span>
           </p>
         </div>
       </section>

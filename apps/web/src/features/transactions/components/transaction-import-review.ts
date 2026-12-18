@@ -1,5 +1,5 @@
-import type { ImportRowType, ImportTransferDirection } from "@openmonetis/domain/transactions";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
+import type { ImportRowType, ImportTransferDirection } from "@conti/domain/transactions";
+import type { CategoryOutput } from "@conti/validators/categories";
 import type { Dispatch, SetStateAction } from "react";
 import { getCategoryLabel } from "../../categories/categories.presentation";
 import type { ImportRowMatch, PreviewRow, ReviewRow } from "./transaction-import-screen.types";

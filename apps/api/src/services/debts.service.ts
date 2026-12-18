@@ -1,4 +1,4 @@
-import { invoicePaymentCategoryName } from "@openmonetis/domain/categories";
+import { invoicePaymentCategoryName } from "@conti/domain/categories";
 import {
   type DebtAgreementScheduleItem,
   type DebtAgreementTerms,
@@ -16,9 +16,9 @@ import {
   planDebtPayment,
   planDebtUndo,
   summarizeDebt,
-} from "@openmonetis/domain/debts";
-import { getPeriodFromDate, type TransactionOrigin } from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+} from "@conti/domain/debts";
+import { getPeriodFromDate, type TransactionOrigin } from "@conti/domain/transactions";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 import type {
   CreateDebtInput,
   DebtAgreementInput,
@@ -29,7 +29,7 @@ import type {
   DebtsOutput,
   UpdateDebtAgreementInstallmentsInput,
   UpdateDebtInput,
-} from "@openmonetis/validators/debts";
+} from "@conti/validators/debts";
 import { badRequest, notFound } from "../utils/errors";
 
 export type DebtAgreementInstallmentRecord = {

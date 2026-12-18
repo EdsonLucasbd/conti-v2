@@ -6,7 +6,7 @@ import type {
   PersonReportOutput,
   PersonReportScheduleStateOutput,
   UpdatePersonReportScheduleInput,
-} from "@openmonetis/validators/person-reports";
+} from "@conti/validators/person-reports";
 import { requestApi } from "@/lib/api-client";
 
 export function getPersonReport(personId: string, period: string) {

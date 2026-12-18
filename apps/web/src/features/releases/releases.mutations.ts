@@ -1,4 +1,4 @@
-import type { ReleasesOutput } from "@openmonetis/validators/releases";
+import type { ReleasesOutput } from "@conti/validators/releases";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { markReleaseSeen } from "./releases.api";
 import { releaseKeys } from "./releases.queries";

@@ -1,13 +1,13 @@
-import type { ImportRowType } from "@openmonetis/domain/transactions";
-import type { AccountOutput } from "@openmonetis/validators/accounts";
-import type { CardOutput } from "@openmonetis/validators/cards";
-import type { CategoryOutput } from "@openmonetis/validators/categories";
-import type { PersonOutput } from "@openmonetis/validators/people";
+import type { ImportRowType } from "@conti/domain/transactions";
+import type { AccountOutput } from "@conti/validators/accounts";
+import type { CardOutput } from "@conti/validators/cards";
+import type { CategoryOutput } from "@conti/validators/categories";
+import type { PersonOutput } from "@conti/validators/people";
 import type {
   TransactionImportMatchesInput,
   TransactionImportMatchesOutput,
   TransactionImportPreview,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 import type { AccountPaymentMethod } from "./transaction-import-screen-options";
 
 export type PreviewRow = TransactionImportPreview["transactions"][number];
@@ -44,7 +44,7 @@ export type Props = {
   onMatch: (input: TransactionImportMatchesInput) => Promise<TransactionImportMatchesOutput>;
   onDownloadTemplate: () => Promise<{ fileName: string; contentBase64: string }>;
   onImport: (
-    input: import("@openmonetis/validators/transactions").ImportTransactionsInput,
+    input: import("@conti/validators/transactions").ImportTransactionsInput,
     onImported: () => void,
   ) => Promise<void>;
 };

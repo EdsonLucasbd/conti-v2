@@ -1,7 +1,7 @@
 import {
   type CreatedMobilePairingCodeOutput,
   CreateMobilePairingCodeInputSchema,
-} from "@openmonetis/validators/mobile-pairing";
+} from "@conti/validators/mobile-pairing";
 import { useForm } from "@tanstack/react-form";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -129,7 +129,7 @@ export function MobilePairingSettings() {
   return (
     <SettingsSection
       contentClassName="grid gap-5"
-      description="Conecte o aplicativo nativo OpenMonetis para Android por QR Code, inclusive em contas que entram com Google ou Passkey."
+      description="Conecte o aplicativo nativo Conti para Android por QR Code, inclusive em contas que entram com Google ou Passkey."
       icon={QrCode}
       title="Aplicativo Android"
     >

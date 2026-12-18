@@ -1,13 +1,13 @@
-# Contribuindo com o OpenMonetis
+# Contribuindo com o Conti
 
-O OpenMonetis é um projeto pessoal guiado pelo uso real do mantenedor. Sugestões e contribuições são
+O Conti é um projeto pessoal guiado pelo uso real do mantenedor. Sugestões e contribuições são
 bem-vindas, mas não formam um roadmap e podem não se encaixar na direção do repositório principal.
 
 ## Antes de implementar
 
 - Explique o problema concreto e o fluxo desejado.
 - Verifique se a proposta preserva o modelo API-first.
-- Não copie automaticamente a modelagem do OpenMonetis V1; ele é somente referência de produto.
+- Não copie automaticamente a modelagem do Conti V1; ele é somente referência de produto.
 - Para mudanças amplas, alinhe o recorte antes de investir em toda a implementação.
 
 As regras obrigatórias estão em [`AGENTS.md`](AGENTS.md) e a visão arquitetural em
@@ -128,4 +128,4 @@ API, ambiente e Compose conforme o modelo em [`docs/releases.md`](docs/releases.
 
 Ao enviar uma contribuição, você declara que possui autorização para disponibilizá-la e concorda
 que ela seja licenciada sob os mesmos termos da [Sustainable Use License 1.0](LICENSE) aplicada ao
-OpenMonetis.
+Conti.

@@ -1,7 +1,7 @@
 import {
   commitmentAttentionThreshold,
   commitmentCriticalThreshold,
-} from "@openmonetis/domain/commitments";
+} from "@conti/domain/commitments";
 import { Info } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 

@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   BulkBudgetBucketTransactionsInputSchema,
   BulkCategorizeTransactionsInputSchema,
@@ -38,7 +37,8 @@ import {
   TransactionRefundOutputSchema,
   UpdateRecurringRuleQuerySchema,
   UpdateTransactionInputSchema,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { IdempotencyService } from "../services/idempotency.service";
 import type { TransactionsService } from "../services/transactions.service";
 import type { ApiVariables } from "../types/context";

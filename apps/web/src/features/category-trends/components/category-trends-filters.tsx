@@ -1,9 +1,9 @@
-import { getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentPeriodInBrazil } from "@conti/shared/date-time";
 import {
   type CategoryTrendsOutput,
   type ListCategoryTrendsQuery,
   ListCategoryTrendsQuerySchema,
-} from "@openmonetis/validators/category-trends";
+} from "@conti/validators/category-trends";
 import type { ReactNode } from "react";
 import { PeriodRangePicker } from "@/components/period-range-picker";
 import { Button } from "@/components/ui/button";

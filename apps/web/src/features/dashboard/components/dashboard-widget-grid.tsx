@@ -1,4 +1,4 @@
-import type { DashboardWidgetId } from "@openmonetis/domain/dashboard";
+import type { DashboardWidgetId } from "@conti/domain/dashboard";
 import { LayoutGrid } from "lucide-react";
 import { useCallback, useState } from "react";
 import { toast } from "sonner";

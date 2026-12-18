@@ -1,5 +1,5 @@
-import { formatDateInBrazil } from "@openmonetis/shared/date-time";
-import type { ReplacePersonInput } from "@openmonetis/validators/people";
+import { formatDateInBrazil } from "@conti/shared/date-time";
+import type { ReplacePersonInput } from "@conti/validators/people";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
@@ -126,7 +126,7 @@ function ProfileAccessSection() {
 
   return (
     <SettingsSection
-      description="Resumo de como você entra no OpenMonetis."
+      description="Resumo de como você entra no Conti."
       icon={KeyRound}
       title="Acesso"
     >

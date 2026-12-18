@@ -1,8 +1,5 @@
-import { aiChatTitleMaximumLength } from "@openmonetis/domain/ai-chats";
-import {
-  type AiChatSummaryOutput,
-  UpdateAiChatInputSchema,
-} from "@openmonetis/validators/ai-chats";
+import { aiChatTitleMaximumLength } from "@conti/domain/ai-chats";
+import { type AiChatSummaryOutput, UpdateAiChatInputSchema } from "@conti/validators/ai-chats";
 import { useForm } from "@tanstack/react-form";
 import { Ellipsis, MessageSquarePlus, Pencil, Trash2 } from "lucide-react";
 import { useId, useState } from "react";
@@ -152,7 +149,7 @@ export function AiChatList({
           <AlertDialogHeader>
             <AlertDialogTitle>Apagar esta conversa?</AlertDialogTitle>
             <AlertDialogDescription>
-              “{deleting?.title}” e todas as mensagens serão apagadas do OpenMonetis.
+              “{deleting?.title}” e todas as mensagens serão apagadas do Conti.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

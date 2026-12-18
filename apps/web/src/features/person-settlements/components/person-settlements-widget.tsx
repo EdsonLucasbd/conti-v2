@@ -1,4 +1,4 @@
-import type { PersonSettlementSummaryItemOutput } from "@openmonetis/validators/person-settlements";
+import type { PersonSettlementSummaryItemOutput } from "@conti/validators/person-settlements";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, HandCoins, RefreshCw } from "lucide-react";

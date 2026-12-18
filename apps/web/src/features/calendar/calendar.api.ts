@@ -1,4 +1,4 @@
-import type { CalendarOutput } from "@openmonetis/validators/calendar";
+import type { CalendarOutput } from "@conti/validators/calendar";
 import { requestApiWithResponseMessage as request } from "@/lib/api-client";
 
 export function getCalendar(period: string) {

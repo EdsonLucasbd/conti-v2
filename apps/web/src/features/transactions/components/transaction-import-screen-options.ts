@@ -1,4 +1,4 @@
-import { dateOnlyToSafeInstant, formatDateInBrazil } from "@openmonetis/shared/date-time";
+import { dateOnlyToSafeInstant, formatDateInBrazil } from "@conti/shared/date-time";
 
 export const acceptedExtensions = ["ofx", "qfx", "xlsx"];
 

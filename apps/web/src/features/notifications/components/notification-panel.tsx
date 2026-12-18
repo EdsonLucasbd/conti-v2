@@ -1,4 +1,4 @@
-import type { NotificationOutput } from "@openmonetis/validators/notifications";
+import type { NotificationOutput } from "@conti/validators/notifications";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Bell } from "lucide-react";

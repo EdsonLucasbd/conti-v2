@@ -1,4 +1,4 @@
-import type { GetBudgetRuleReportQuery } from "@openmonetis/validators/budget-rule";
+import type { GetBudgetRuleReportQuery } from "@conti/validators/budget-rule";
 import { useQuery } from "@tanstack/react-query";
 import { RefreshCw, RotateCcw, Scale, SlidersHorizontal } from "lucide-react";
 import { useRef, useState } from "react";

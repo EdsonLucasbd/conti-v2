@@ -1,12 +1,12 @@
 import { getAuthenticatorName } from "@better-auth/passkey";
-import type { ChangePasswordInput } from "@openmonetis/validators/auth";
+import type { ChangePasswordInput } from "@conti/validators/auth";
 import type {
   DeleteSettingsAccountInput,
   DeleteSettingsAccountOutput,
   ResetSettingsInput,
   ResetSettingsOutput,
   SettingsSecurityOutput,
-} from "@openmonetis/validators/settings";
+} from "@conti/validators/settings";
 import { ApiClientError, requestApi } from "@/lib/api-client";
 import { authClient } from "@/lib/auth-client";
 

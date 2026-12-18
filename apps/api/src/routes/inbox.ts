@@ -1,6 +1,5 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
-import { CompanionDeviceAuthenticationErrorSchema } from "@openmonetis/validators/device-tokens";
+import { ok } from "@conti/shared/api";
+import { CompanionDeviceAuthenticationErrorSchema } from "@conti/validators/device-tokens";
 import {
   ClearInboxItemsOutputSchema,
   ClearInboxItemsQuerySchema,
@@ -26,11 +25,9 @@ import {
   InboxSuggestedConfirmationsQuerySchema,
   ListInboxItemsQuerySchema,
   ProcessInboxItemInputSchema,
-} from "@openmonetis/validators/inbox";
-import {
-  TransactionInputSchema,
-  TransactionOutputSchema,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/inbox";
+import { TransactionInputSchema, TransactionOutputSchema } from "@conti/validators/transactions";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { IdempotencyService } from "../services/idempotency.service";
 import type { InboxService } from "../services/inbox.service";
 import type { ApiVariables } from "../types/context";

@@ -1,4 +1,4 @@
-import type { DashboardPaymentStatusOutput } from "@openmonetis/validators/dashboard";
+import type { DashboardPaymentStatusOutput } from "@conti/validators/dashboard";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowDownLeft, ArrowRight, ArrowUpRight, RefreshCw, WalletCards } from "lucide-react";

@@ -2,7 +2,7 @@ import type {
   RecurringOccurrenceActionInput,
   TransactionActionScope,
   TransactionOutput,
-} from "@openmonetis/validators/transactions";
+} from "@conti/validators/transactions";
 
 export type TransactionsTableProps = {
   accountStatement?: boolean;

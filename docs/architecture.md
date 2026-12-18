@@ -1,8 +1,8 @@
-# Arquitetura do OpenMonetis V2
+# Arquitetura do Conti V2
 
 ## Objetivo
 
-O OpenMonetis V2 separa interface, casos de uso, regras financeiras e persistência. A API é a única
+O Conti V2 separa interface, casos de uso, regras financeiras e persistência. A API é a única
 fonte de verdade; clientes renderizam contratos HTTP e não acessam o banco diretamente.
 
 As regras obrigatórias de implementação estão em [`../AGENTS.md`](../AGENTS.md). Este documento

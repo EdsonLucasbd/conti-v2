@@ -3,7 +3,7 @@ import { BookOpen, ChevronDown, ExternalLink, Inbox, Workflow } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
-const companionHelpUrl = "https://github.com/felipegcoutinho/openmonetis-companion";
+const companionHelpUrl = "https://github.com/EdsonLucasbd/conti-companion";
 
 const connectionSteps = [
   {

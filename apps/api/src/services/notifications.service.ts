@@ -1,23 +1,23 @@
-import { getAttentionDueThroughDate } from "@openmonetis/domain/attention";
+import { getAttentionDueThroughDate } from "@conti/domain/attention";
 import {
   buildNotifications,
   type NotificationState,
   notificationLookaheadMonths,
   notificationLookbackMonths,
   updateNotificationState,
-} from "@openmonetis/domain/notifications";
-import { addMonthsToPeriod } from "@openmonetis/domain/transactions";
-import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@openmonetis/shared/date-time";
-import type { DashboardBillsOutput } from "@openmonetis/validators/bills";
-import type { BudgetOverviewOutput } from "@openmonetis/validators/budgets";
-import type { ExternalExpenseSummaryOutput } from "@openmonetis/validators/external-expenses";
-import type { InboxSnapshotOutput } from "@openmonetis/validators/inbox";
-import type { DashboardInvoicesOutput } from "@openmonetis/validators/invoices";
+} from "@conti/domain/notifications";
+import { addMonthsToPeriod } from "@conti/domain/transactions";
+import { getCurrentDateInBrazil, getCurrentPeriodInBrazil } from "@conti/shared/date-time";
+import type { DashboardBillsOutput } from "@conti/validators/bills";
+import type { BudgetOverviewOutput } from "@conti/validators/budgets";
+import type { ExternalExpenseSummaryOutput } from "@conti/validators/external-expenses";
+import type { InboxSnapshotOutput } from "@conti/validators/inbox";
+import type { DashboardInvoicesOutput } from "@conti/validators/invoices";
 import type {
   NotificationsOutput,
   UpdateNotificationStateInput,
-} from "@openmonetis/validators/notifications";
-import type { UserPreferencesOutput } from "@openmonetis/validators/preferences";
+} from "@conti/validators/notifications";
+import type { UserPreferencesOutput } from "@conti/validators/preferences";
 import { badRequest, conflict, notFound } from "../utils/errors";
 
 export type NotificationsRepository = {

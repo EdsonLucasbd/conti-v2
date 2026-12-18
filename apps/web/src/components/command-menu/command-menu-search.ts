@@ -1,4 +1,4 @@
-import { getCurrentDateInBrazil } from "@openmonetis/shared/date-time";
+import { getCurrentDateInBrazil } from "@conti/shared/date-time";
 
 export const commandMenuMinimumRemoteSearchLength = 2;
 export const commandMenuRemoteSearchDelayMs = 250;

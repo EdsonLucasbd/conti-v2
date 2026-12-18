@@ -1,4 +1,4 @@
-import type { DashboardInvoice } from "@openmonetis/validators/invoices";
+import type { DashboardInvoice } from "@conti/validators/invoices";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";

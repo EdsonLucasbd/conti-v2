@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   CardInvoiceHistoryOutputSchema,
   CardInvoicePeriodOutputSchema,
@@ -10,7 +9,8 @@ import {
   CreateCardInputSchema,
   ReplaceCardInputSchema,
   UpdateCardInputSchema,
-} from "@openmonetis/validators/cards";
+} from "@conti/validators/cards";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { CardsService } from "../services/cards.service";
 import type { ApiVariables } from "../types/context";
 import { ErrorResponseSchema as ErrorSchema, validationHook } from "../utils/openapi";

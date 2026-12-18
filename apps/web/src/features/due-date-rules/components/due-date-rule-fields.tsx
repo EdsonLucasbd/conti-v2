@@ -1,5 +1,5 @@
-import type { DueDateRule } from "@openmonetis/domain/due-date-rules";
-import type { DueDateRuleOptions } from "@openmonetis/validators/due-date-rules";
+import type { DueDateRule } from "@conti/domain/due-date-rules";
+import type { DueDateRuleOptions } from "@conti/validators/due-date-rules";
 import { useId, useState } from "react";
 import { MobileSelect as Select } from "@/components/forms/mobile-select";
 import { MobileSelectContent as SelectContent } from "@/components/forms/mobile-select-content";

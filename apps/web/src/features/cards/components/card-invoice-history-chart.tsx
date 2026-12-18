@@ -1,4 +1,4 @@
-import type { CardInvoiceHistoryOutput } from "@openmonetis/validators/cards";
+import type { CardInvoiceHistoryOutput } from "@conti/validators/cards";
 import { useQuery } from "@tanstack/react-query";
 import { Bar, BarChart, type BarShapeProps, CartesianGrid, Cell, XAxis } from "recharts";
 import { GlossyBar } from "@/components/chart-glossy-bar";

@@ -1,5 +1,4 @@
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { ok } from "@openmonetis/shared/api";
+import { ok } from "@conti/shared/api";
 import {
   CreatePersonInputSchema,
   PersonFinancialSummaryOutputSchema,
@@ -8,7 +7,8 @@ import {
   PersonSummaryQuerySchema,
   ReplacePersonInputSchema,
   UpdatePersonInputSchema,
-} from "@openmonetis/validators/people";
+} from "@conti/validators/people";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import type { PeopleService } from "../services/people.service";
 import type { ApiVariables } from "../types/context";
 import { errorResponse as error, validationHook } from "../utils/openapi";

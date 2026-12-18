@@ -1,5 +1,5 @@
 {
-  "name": "@openmonetis/ai",
+  "name": "@conti/ai",
   "version": "0.24.0",
   "type": "module",
   "private": true,
@@ -13,8 +13,8 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.8",
-    "@openmonetis/domain": "workspace:*",
-    "@openmonetis/shared": "workspace:*",
+    "@conti/domain": "workspace:*",
+    "@conti/shared": "workspace:*",
     "dotenv": "^18.0.10",
     "hono": "^4.13.19",
     "tsx": "^4.23.15",

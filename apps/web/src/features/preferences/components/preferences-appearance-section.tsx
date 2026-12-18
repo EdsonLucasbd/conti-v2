@@ -3,7 +3,7 @@ import {
   applicationThemes,
   darkPalettes,
   lightPalettes,
-} from "@openmonetis/domain/preferences";
+} from "@conti/domain/preferences";
 import { Contrast, Monitor, Moon, Sun } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
 import { SettingsSection } from "@/components/settings-panel";
@@ -255,7 +255,7 @@ function Suggestion({
   );
 }
 
-const contrastSuggestionDismissedKey = "openmonetis-contrast-suggestion-dismissed";
+const contrastSuggestionDismissedKey = "conti-contrast-suggestion-dismissed";
 
 function readContrastSuggestionDismissed() {
   try {

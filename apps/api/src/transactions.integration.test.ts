@@ -1,11 +1,8 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
-import { otherExpenseCategoryName, otherIncomeCategoryName } from "@openmonetis/domain/categories";
-import type {
-  TransactionOutput,
-  TransactionRefundOutput,
-} from "@openmonetis/validators/transactions";
+import { otherExpenseCategoryName, otherIncomeCategoryName } from "@conti/domain/categories";
+import type { TransactionOutput, TransactionRefundOutput } from "@conti/validators/transactions";
 import { withIntegrationDatabase } from "./test-support/integration-database";
 
 type Identity = {
@@ -22,7 +19,7 @@ test("assembled API protects financial endpoints and persists transfers and refu
 }, async (t) => {
   await withIntegrationDatabase(async () => {
     const { app } = await import("./app");
-    const { db, ...schema } = await import("@openmonetis/db");
+    const { db, ...schema } = await import("@conti/db");
     const { and, eq } = await import("drizzle-orm");
     const period = "2020-01";
     const date = "2020-01-10";
