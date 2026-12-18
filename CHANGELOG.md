@@ -7,9 +7,14 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+## [0.24.1] - 2026-12-18
+
+Primeira publicação preparada com a identidade Conti e os artefatos do fork.
+
 ### Alterado
 
 - Identidade visual, pacotes e referências do repositório atualizados para Conti.
+- A publicação executa a CI completa para validar a versão.
 
 ## [0.24.0] - 2026-12-16
 
