@@ -7,6 +7,14 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+### Alterado
+
+- Ícone do aplicativo e mascote atualizados com as imagens da marca Conti.
+
+### Corrigido
+
+- Os comandos de desenvolvimento da API e do serviço de IA carregam o arquivo `.env` também no Windows.
+
 ## [0.24.1] - 2026-12-18
 
 Primeira publicação preparada com a identidade Conti e os artefatos do fork.

@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoginForm } from "@/components/auth/login-form";
 import { PublicOnlyRoute } from "@/components/auth/public-only-route";
 import { ContiLogo } from "@/components/conti-logo";
+import { ContiMascot } from "@/components/conti-mascot";
 import { Button } from "@/components/ui/button";
 import { authConfigQueryOptions } from "@/features/auth-config/auth-config.queries";
 
@@ -20,7 +21,8 @@ function LoginPage() {
           aria-hidden="true"
           className="atmospheric-wash absolute top-1/2 left-1/2 -z-10 size-[min(42rem,90vw)] -translate-x-1/2 -translate-y-1/2 opacity-55"
         />
-        <Link to="/">
+        <Link className="flex flex-col items-center gap-2" to="/">
+          <ContiMascot />
           <ContiLogo />
         </Link>
         <section className="w-full max-w-md rounded-card border border-border bg-background/85 p-6 backdrop-blur-md sm:p-8">

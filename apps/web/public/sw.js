@@ -6,9 +6,9 @@
  * responses are never stored: they carry private financial data (`Cache-Control: private,
  * no-store`) and always go to the network.
  */
-const SHELL_CACHE = "conti-shell-v1";
-const ASSET_CACHE = "conti-assets-v1";
-const STATIC_CACHE = "conti-static-v1";
+const SHELL_CACHE = "conti-shell-v3";
+const ASSET_CACHE = "conti-assets-v3";
+const STATIC_CACHE = "conti-static-v3";
 const KNOWN_CACHES = [SHELL_CACHE, ASSET_CACHE, STATIC_CACHE];
 const OFFLINE_URL = "/offline.html";
 const SHELL_FILES = [

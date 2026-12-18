@@ -7,7 +7,7 @@
     "src"
   ],
   "scripts": {
-    "dev": "DOTENV_CONFIG_PATH=../../.env tsx watch --import dotenv/config src/index.ts",
+    "dev": "tsx watch --env-file-if-exists=../../.env src/index.ts",
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit"
   },

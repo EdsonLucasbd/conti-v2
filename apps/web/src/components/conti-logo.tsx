@@ -21,20 +21,18 @@ export function ContiLogo({
       <Image
         alt=""
         data-brand-mark=""
-        className={cn(
-          "h-9 w-auto shrink-0 object-contain transition-[filter] duration-(--duration-fast) motion-reduce:transition-none",
-          onPrimary && "brightness-0 saturate-0 dark:brightness-100 dark:saturate-100",
-        )}
+        className={cn("h-9 w-auto shrink-0 rounded-sm object-contain")}
         height={36}
         layout="fixed"
         src="/images/conti-mark.svg"
-        width={35}
+        width={36}
       />
       <Image
         alt=""
         data-brand-wordmark=""
         className={cn(
           "h-[1.3125rem] w-auto shrink-0 object-contain transition-[filter] duration-(--duration-fast) motion-reduce:transition-none dark:invert",
+          onPrimary && "brightness-0 dark:brightness-100",
           compactOnMobile && "hidden sm:block",
         )}
         height={21}
