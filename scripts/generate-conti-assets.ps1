@@ -91,6 +91,19 @@ try {
   $graphics.Dispose()
   $cutout.Save((Join-Path $public "images/conti-mascot.png"), [System.Drawing.Imaging.ImageFormat]::Png)
 
+  $avatar = New-ContiBitmap 256 256
+  $graphics = [System.Drawing.Graphics]::FromImage($avatar)
+  Set-ContiQuality $graphics
+  $avatarWidth = 224
+  $avatarHeight = [int]($avatarWidth * $cutout.Height / $cutout.Width)
+  $destination = [System.Drawing.Rectangle]::new(
+    [int]((256 - $avatarWidth) / 2), [int]((256 - $avatarHeight) / 2), $avatarWidth, $avatarHeight
+  )
+  $graphics.DrawImage($cutout, $destination)
+  $graphics.Dispose()
+  $avatar.Save((Join-Path $public "avatars/default_icon.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+  $avatar.Dispose()
+
   Get-ChildItem (Join-Path $public "images/splash") -Filter "*.png" | ForEach-Object {
     if ($_.Name -notmatch '^splash-(\d+)x(\d+)-(dark|light)\.png$') { return }
     $width = [int]$Matches[1]

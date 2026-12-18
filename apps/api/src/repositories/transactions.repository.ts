@@ -1559,14 +1559,31 @@ export async function listAccountStatementTransactionsForUser(
   dateEnd: Date,
   _hasDateFilter: boolean,
   filters: PersistedTransactionFilters,
+  includePending = false,
 ) {
   const effectiveDate = sql<string>`coalesce(${transactions.settledDate}, case when ${transactions.paymentMethod} = 'boleto' then coalesce(${transactions.boletoPaymentDate}, ${transactions.dueDate}, ${transactions.purchaseDate}) else ${transactions.purchaseDate} end)`;
+  const pendingDate = sql<string>`coalesce(${transactions.dueDate}, ${transactions.purchaseDate})`;
   const startDate = dateStart.toISOString().slice(0, 10);
   const endDate = dateEnd.toISOString().slice(0, 10);
   return listPersistedTransactions(userId, [
-    eq(transactions.isSettled, true),
-    gte(effectiveDate, startDate),
-    lte(effectiveDate, endDate),
+    includePending
+      ? (or(
+          and(
+            eq(transactions.isSettled, true),
+            gte(effectiveDate, startDate),
+            lte(effectiveDate, endDate),
+          ),
+          and(
+            eq(transactions.isSettled, false),
+            gte(pendingDate, startDate),
+            lte(pendingDate, endDate),
+          ),
+        ) as SQL)
+      : (and(
+          eq(transactions.isSettled, true),
+          gte(effectiveDate, startDate),
+          lte(effectiveDate, endDate),
+        ) as SQL),
     ...buildPersistedTransactionFilters(userId, filters),
   ]);
 }

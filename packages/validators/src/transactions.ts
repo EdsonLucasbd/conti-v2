@@ -476,6 +476,10 @@ export const ListTransactionsQuerySchema = z
     paymentMethod: z.enum(paymentMethods).optional(),
     settlement: z.enum(["paid", "unpaid", "invoice"]).optional(),
     view: z.literal("accountStatement").optional(),
+    includePending: z
+      .literal("true")
+      .transform(() => true as const)
+      .optional(),
     payables: z
       .literal("true")
       .transform(() => true as const)

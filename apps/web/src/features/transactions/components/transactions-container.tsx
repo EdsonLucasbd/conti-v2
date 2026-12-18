@@ -57,6 +57,7 @@ type TransactionsScope = {
   createTypes?: readonly TransactionCreateType[];
   adminPersonOnly?: boolean;
   adminSettledOnly?: boolean;
+  includePending?: boolean;
   view?: "accountStatement";
   periodNavigationPlacement?: "afterPageHeader" | "afterSummary";
   contentNavigation?: ReactNode;
@@ -102,6 +103,7 @@ export function TransactionsContainer({
         : resolveFilterIds(search.people, peopleSlugMap.slugToId)),
     settlement: scope?.adminSettledOnly ? ("paid" as const) : search.settlement,
     view: scope?.view,
+    includePending: scope?.includePending,
     tagIds: parseFilterSlugs(search.tags),
     categoryIds:
       scope?.categoryIds ?? resolveFilterIds(search.categories, categoriesSlugMap.slugToId),

@@ -1839,6 +1839,7 @@ export function createTransactionsService(
               periodEnd,
               Boolean(query.dateStart || query.dateEnd),
               persistedFilters,
+              query.includePending,
             )
           : query.dateStart || query.dateEnd
             ? listTransactionsByPurchaseDateRange(
@@ -2161,7 +2162,13 @@ export function createTransactionsService(
         )
           return false;
         if (!accountStatement) return true;
-        if (item.isSettled !== true) return false;
+        if (item.isSettled !== true) {
+          if (!query.includePending || item.isSettled !== false) return false;
+          const pendingDate = item.dueDate ?? item.purchaseDate;
+          return query.dateStart || query.dateEnd
+            ? pendingDate >= toDateString(periodStart) && pendingDate <= toDateString(periodEnd)
+            : pendingDate.slice(0, 7) === period;
+        }
         if (query.dateStart || query.dateEnd) {
           return (
             item.postingDate !== null &&

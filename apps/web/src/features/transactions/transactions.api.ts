@@ -34,6 +34,7 @@ export type TransactionsApiSearch = Omit<
   "people" | "categories" | "accounts" | "cards" | "tags" | "edit"
 > & {
   view?: "accountStatement";
+  includePending?: boolean;
   personIds?: string[];
   categoryIds?: string[];
   tagIds?: string[];
@@ -66,6 +67,7 @@ function transactionsSearchParams(search: TransactionsApiSearch) {
     settlement: search.settlement,
     budgetBucket: search.budgetBucket,
     view: search.view,
+    includePending: search.includePending,
     sort: search.sort,
     minAmount: search.minAmount,
     maxAmount: search.maxAmount,

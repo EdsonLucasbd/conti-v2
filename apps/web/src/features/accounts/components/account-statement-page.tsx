@@ -117,6 +117,7 @@ export function AccountStatementPage({
                 createDefaults: {
                   accountId: accountQuery.data.id,
                   sourceAccountId: accountQuery.data.id,
+                  paymentMethod: "bank_transfer",
                 },
                 header: {
                   breadcrumbs: [
@@ -138,7 +139,8 @@ export function AccountStatementPage({
                     />
                   ),
                 },
-                adminSettledOnly: true,
+                adminPersonOnly: true,
+                includePending: true,
                 view: "accountStatement" as const,
                 hiddenFilters: ["accountCard", "person", "settlement"] as const,
                 contentNavigation: (

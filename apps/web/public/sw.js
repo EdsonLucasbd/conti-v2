@@ -8,7 +8,7 @@
  */
 const SHELL_CACHE = "conti-shell-v3";
 const ASSET_CACHE = "conti-assets-v3";
-const STATIC_CACHE = "conti-static-v3";
+const STATIC_CACHE = "conti-static-v4";
 const KNOWN_CACHES = [SHELL_CACHE, ASSET_CACHE, STATIC_CACHE];
 const OFFLINE_URL = "/offline.html";
 const SHELL_FILES = [

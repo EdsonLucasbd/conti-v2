@@ -1787,6 +1787,59 @@ test("editing a transfer preserves the pair identity in both persistence payload
   assert.equal(stored.transferId, transferId);
 });
 
+test("account statement can include pending entries in their due month", async () => {
+  const accountId = "50000000-0000-4000-8000-000000000005";
+  const pending = transactionFixture({
+    paymentMethod: "pix",
+    dueDate: new Date("2026-09-10T00:00:00.000Z"),
+    isSettled: false,
+  });
+  const dependencies = new Proxy(
+    {
+      listAccountStatementTransactionsForUser: async (
+        _userId: string,
+        _period: string,
+        _start: Date,
+        _end: Date,
+        _hasDateFilter: boolean,
+        _filters: unknown,
+        includePending?: boolean,
+      ) => (includePending ? [pending] : []),
+      listRecurringRulesForPeriod: async () => [],
+      listSettledRecurringBoletoOccurrencesByPaymentDateForUser: async () => [],
+      listRecurringSplitsForUser: async () => [],
+      listRecurringOccurrencesForUser: async () => [],
+      listTransactionSplitsForUser: async () => [],
+      listTransactionIdsWithAttachmentsForUser: async () => [],
+    },
+    {
+      get(target, property) {
+        if (property in target) return target[property as keyof typeof target];
+        return async () => {
+          throw new Error(`Unexpected dependency call: ${String(property)}`);
+        };
+      },
+    },
+  ) as unknown as TransactionsServiceDependencies;
+  const service = createTransactionsService(dependencies, {
+    async cleanupOrphans() {
+      return { deletedCount: 0 };
+    },
+  });
+  const query = (period: string, includePending?: string) =>
+    ListTransactionsQuerySchema.parse({
+      view: "accountStatement",
+      period,
+      accountIds: accountId,
+      includePending,
+    });
+  assert.equal((await service.listTransactions(userId, query("2026-09"))).total, 0);
+  const september = await service.listTransactions(userId, query("2026-09", "true"));
+  assert.equal(september.total, 1);
+  assert.equal(september.items[0]?.isSettled, false);
+  assert.equal((await service.listTransactions(userId, query("2026-08", "true"))).total, 0);
+});
+
 test("account statement lists a paid boleto in its payment month while transactions keep the due month", async () => {
   const accountId = "50000000-0000-4000-8000-000000000005";
   const paidBoleto = transactionFixture({
