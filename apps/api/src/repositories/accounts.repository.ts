@@ -10,25 +10,16 @@ import {
   people,
   recurringTransactionOccurrences,
   recurringTransactionRules,
-  recurringTransactionSplits,
-  transactionSplits,
   transactions,
 } from "@conti/db";
 import { balanceAdjustmentCategoryName, yieldCategoryName } from "@conti/domain/categories";
 import { and, asc, eq, inArray, isNull, lte, ne, or, sql } from "drizzle-orm";
-import { alias } from "drizzle-orm/pg-core";
 import type { AccountsRepository } from "../services/accounts.service";
 import { effectiveRecurringEndDateSql } from "./recurring-transactions.repository";
 import {
-  effectiveSplitAmountSql,
   effectiveTransactionAmountSql,
   recurringOccurrenceOverridesSql,
 } from "./settlements.repository";
-
-const transactionPeople = alias(people, "account_balance_transaction_people");
-const splitPeople = alias(people, "account_balance_split_people");
-const recurringPeople = alias(people, "account_balance_recurring_people");
-const recurringSplitPeople = alias(people, "account_balance_recurring_split_people");
 
 export const accountsRepository = {
   async insert(data) {
@@ -347,30 +338,12 @@ export const accountsRepository = {
         paymentMethod: transactions.paymentMethod,
         boletoPaymentDate: transactions.boletoPaymentDate,
         settledDate: transactions.settledDate,
-        amount:
-          sql<string>`sum(case when ${transactionSplits.id} is not null then ${effectiveSplitAmountSql} else ${effectiveTransactionAmountSql} end)`.as(
-            "amount",
-          ),
+        amount: effectiveTransactionAmountSql.as("amount"),
         includeInSummary: sql<boolean>`${transactions.origin} <> 'accountBalanceAdjustment'`.as(
           "include_in_summary",
         ),
       })
       .from(transactions)
-      .innerJoin(
-        transactionPeople,
-        and(eq(transactions.personId, transactionPeople.id), eq(transactionPeople.userId, userId)),
-      )
-      .leftJoin(
-        transactionSplits,
-        and(
-          eq(transactionSplits.transactionId, transactions.id),
-          eq(transactionSplits.userId, userId),
-        ),
-      )
-      .leftJoin(
-        splitPeople,
-        and(eq(transactionSplits.personId, splitPeople.id), eq(splitPeople.userId, userId)),
-      )
       .where(
         and(
           eq(transactions.userId, userId),
@@ -383,22 +356,8 @@ export const accountsRepository = {
             ),
             and(eq(transactions.paymentMethod, "boleto"), eq(transactions.type, "expense")),
           ),
-          or(
-            and(isNull(transactionSplits.id), eq(transactionPeople.role, "admin")),
-            eq(splitPeople.role, "admin"),
-          ),
           ...(accountId ? [eq(transactions.accountId, accountId)] : []),
         ),
-      )
-      .groupBy(
-        transactions.accountId,
-        transactions.period,
-        transactions.purchaseDate,
-        transactions.dueDate,
-        transactions.origin,
-        transactions.paymentMethod,
-        transactions.boletoPaymentDate,
-        transactions.settledDate,
       );
 
     return postings.map((posting) => ({
@@ -414,144 +373,51 @@ export const accountsRepository = {
   },
 
   async listAccountRecurringRulesThroughPeriod(userId, periodEnd, _accountId) {
-    const [adminRows, billRows] = await Promise.all([
-      db
-        .select({
-          id: recurringTransactionRules.id,
-          seriesId: recurringTransactionRules.seriesId,
-          accountId: recurringTransactionRules.accountId,
-          sourceAccountId: recurringTransactionRules.sourceAccountId,
-          destinationAccountId: recurringTransactionRules.destinationAccountId,
-          amount:
-            sql<string>`case when ${recurringTransactionSplits.id} is not null then ${recurringTransactionSplits.amount} else ${recurringTransactionRules.amount} end`.as(
-              "amount",
+    const rows = await db
+      .select({
+        id: recurringTransactionRules.id,
+        seriesId: recurringTransactionRules.seriesId,
+        accountId: recurringTransactionRules.accountId,
+        sourceAccountId: recurringTransactionRules.sourceAccountId,
+        destinationAccountId: recurringTransactionRules.destinationAccountId,
+        amount: recurringTransactionRules.amount,
+        type: recurringTransactionRules.type,
+        paymentMethod: recurringTransactionRules.paymentMethod,
+        anchorDate: recurringTransactionRules.anchorDate,
+        startDate: recurringTransactionRules.startDate,
+        endDate: effectiveRecurringEndDateSql,
+        configuredEndDate: sql<
+          string | null
+        >`to_char(${recurringTransactionRules.recurrenceEndDate}, 'YYYY-MM-DD')`.as(
+          "configured_end_date",
+        ),
+        occurrenceOverrides: recurringOccurrenceOverridesSql,
+        dueDate: recurringTransactionRules.dueDate,
+        frequency: recurringTransactionRules.frequency,
+        isSettled: recurringTransactionRules.isSettled,
+      })
+      .from(recurringTransactionRules)
+      .where(
+        and(
+          eq(recurringTransactionRules.userId, userId),
+          eq(recurringTransactionRules.status, "active"),
+          or(
+            and(
+              ne(recurringTransactionRules.paymentMethod, "boleto"),
+              or(
+                lte(recurringTransactionRules.startDate, periodEnd),
+                sql`exists(select 1 from recurring_transaction_occurrences o where o.user_id = ${userId} and o.recurring_series_id = ${recurringTransactionRules.seriesId} and o.settled_date <= ${periodEnd})`,
+              ),
             ),
-          type: recurringTransactionRules.type,
-          paymentMethod: recurringTransactionRules.paymentMethod,
-          anchorDate: recurringTransactionRules.anchorDate,
-          startDate: recurringTransactionRules.startDate,
-          endDate: effectiveRecurringEndDateSql,
-
-          configuredEndDate: sql<
-            string | null
-          >`to_char(${recurringTransactionRules.recurrenceEndDate}, 'YYYY-MM-DD')`.as(
-            "configured_end_date",
-          ),
-          occurrenceOverrides: recurringOccurrenceOverridesSql,
-          allocationPersonId:
-            sql<string>`coalesce(${recurringTransactionSplits.personId}, ${recurringTransactionRules.personId})`.as(
-              "allocation_person_id",
-            ),
-          dueDate: recurringTransactionRules.dueDate,
-          frequency: recurringTransactionRules.frequency,
-          isSettled: recurringTransactionRules.isSettled,
-        })
-        .from(recurringTransactionRules)
-        .innerJoin(
-          recurringPeople,
-          and(
-            eq(recurringTransactionRules.personId, recurringPeople.id),
-            eq(recurringPeople.userId, userId),
-          ),
-        )
-        .leftJoin(
-          recurringTransactionSplits,
-          and(
-            eq(recurringTransactionSplits.recurringRuleId, recurringTransactionRules.id),
-            eq(recurringTransactionSplits.userId, userId),
-          ),
-        )
-        .leftJoin(
-          recurringSplitPeople,
-          and(
-            eq(recurringTransactionSplits.personId, recurringSplitPeople.id),
-            eq(recurringSplitPeople.userId, userId),
-          ),
-        )
-        .where(
-          and(
-            eq(recurringTransactionRules.userId, userId),
-            eq(recurringTransactionRules.status, "active"),
-            ne(recurringTransactionRules.paymentMethod, "boleto"),
-            or(
-              lte(recurringTransactionRules.startDate, periodEnd),
-              sql`exists(select 1 from recurring_transaction_occurrences o where o.user_id = ${userId} and o.recurring_series_id = ${recurringTransactionRules.seriesId} and o.settled_date <= ${periodEnd})`,
-            ),
-            or(
-              and(isNull(recurringTransactionSplits.id), eq(recurringPeople.role, "admin")),
-              eq(recurringSplitPeople.role, "admin"),
+            and(
+              eq(recurringTransactionRules.type, "expense"),
+              eq(recurringTransactionRules.paymentMethod, "boleto"),
             ),
           ),
         ),
-      db
-        .select({
-          id: recurringTransactionRules.id,
-          seriesId: recurringTransactionRules.seriesId,
-          accountId: recurringTransactionRules.accountId,
-          sourceAccountId: recurringTransactionRules.sourceAccountId,
-          destinationAccountId: recurringTransactionRules.destinationAccountId,
-          amount:
-            sql<string>`case when ${recurringTransactionSplits.id} is not null then ${recurringTransactionSplits.amount} else ${recurringTransactionRules.amount} end`.as(
-              "amount",
-            ),
-          type: recurringTransactionRules.type,
-          paymentMethod: recurringTransactionRules.paymentMethod,
-          anchorDate: recurringTransactionRules.anchorDate,
-          startDate: recurringTransactionRules.startDate,
-          endDate: effectiveRecurringEndDateSql,
+      );
 
-          configuredEndDate: sql<
-            string | null
-          >`to_char(${recurringTransactionRules.recurrenceEndDate}, 'YYYY-MM-DD')`.as(
-            "configured_end_date",
-          ),
-          occurrenceOverrides: recurringOccurrenceOverridesSql,
-          allocationPersonId:
-            sql<string>`coalesce(${recurringTransactionSplits.personId}, ${recurringTransactionRules.personId})`.as(
-              "allocation_person_id",
-            ),
-          dueDate: recurringTransactionRules.dueDate,
-          frequency: recurringTransactionRules.frequency,
-          isSettled: recurringTransactionRules.isSettled,
-        })
-        .from(recurringTransactionRules)
-        .innerJoin(
-          recurringPeople,
-          and(
-            eq(recurringTransactionRules.personId, recurringPeople.id),
-            eq(recurringPeople.userId, userId),
-          ),
-        )
-        .leftJoin(
-          recurringTransactionSplits,
-          and(
-            eq(recurringTransactionSplits.recurringRuleId, recurringTransactionRules.id),
-            eq(recurringTransactionSplits.userId, userId),
-          ),
-        )
-        .leftJoin(
-          recurringSplitPeople,
-          and(
-            eq(recurringTransactionSplits.personId, recurringSplitPeople.id),
-            eq(recurringSplitPeople.userId, userId),
-          ),
-        )
-        // A boleto occurrence can affect the account before its scheduled month when paid early.
-        .where(
-          and(
-            eq(recurringTransactionRules.userId, userId),
-            eq(recurringTransactionRules.status, "active"),
-            eq(recurringTransactionRules.type, "expense"),
-            eq(recurringTransactionRules.paymentMethod, "boleto"),
-            or(
-              and(isNull(recurringTransactionSplits.id), eq(recurringPeople.role, "admin")),
-              eq(recurringSplitPeople.role, "admin"),
-            ),
-          ),
-        ),
-    ]);
-
-    return [...adminRows, ...billRows].map((row) => ({
+    return rows.map((row) => ({
       ...row,
       anchorDate: row.anchorDate.toISOString().slice(0, 10),
       startDate: row.startDate.toISOString().slice(0, 10),

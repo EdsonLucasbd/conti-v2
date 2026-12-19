@@ -2228,11 +2228,13 @@ test("editing a recurring boleto preserves the rule settlement state", async () 
 });
 
 test("divided transactions become allocation rows linked to the same editable record", async () => {
-  const transaction = transactionFixture();
+  const transaction = transactionFixture({ isSettled: true });
   let listedTransactions = [transaction];
   const dependencies = new Proxy(
     {
       listTransactionsByPeriod: async () => listedTransactions,
+      listAccountStatementTransactionsForUser: async () => listedTransactions,
+      listSettledRecurringBoletoOccurrencesByPaymentDateForUser: async () => [],
       listRecurringRulesForPeriod: async () => [],
       listTransactionSplitsForUser: async () => [
         {
@@ -2309,6 +2311,20 @@ test("divided transactions become allocation rows linked to the same editable re
   assert.equal(filtered.total, 1);
   assert.equal(filtered.items[0]?.allocation?.personId, secondPersonId);
   assert.equal(filtered.items[0]?.allocation?.amount, -50);
+
+  const statement = await service.listTransactions(
+    userId,
+    ListTransactionsQuerySchema.parse({
+      view: "accountStatement",
+      period: "2026-09",
+      accountIds: transaction.accountId,
+    }),
+  );
+  assert.equal(statement.total, 1);
+  assert.equal(statement.items.length, 1);
+  assert.equal(statement.items[0]?.amount, -100);
+  assert.equal(statement.items[0]?.allocation, null);
+  assert.equal(statement.items[0]?.splitShares.length, 2);
 
   // Five purchases fit on a page, even when one has two allocation rows.
   listedTransactions = [

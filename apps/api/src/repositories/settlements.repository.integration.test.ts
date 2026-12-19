@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { invoicePaymentCategoryName } from "@conti/domain/categories";
 import {
   ListTransactionsQuerySchema,
@@ -12,7 +13,7 @@ test("settlements preserve planned values, cash dates, rateios, undo and recurre
 }, async () => {
   const require = createRequire(new URL("../../../../packages/db/package.json", import.meta.url));
   require("dotenv").config({
-    path: new URL("../../../../.env", import.meta.url).pathname,
+    path: fileURLToPath(new URL("../../../../.env", import.meta.url)),
     quiet: true,
   });
   const { Pool } = require("pg");
@@ -33,7 +34,7 @@ test("settlements preserve planned values, cash dates, rateios, undo and recurre
     const { db, pool, ...schema } = await import("@conti/db");
     applicationPool = pool;
     await migrate(db, {
-      migrationsFolder: new URL("../../../../packages/db/drizzle", import.meta.url).pathname,
+      migrationsFolder: fileURLToPath(new URL("../../../../packages/db/drizzle", import.meta.url)),
     });
     const transactions = await import("./transactions.repository");
     const recurring = await import("./recurring-transactions.repository");
@@ -137,7 +138,7 @@ test("settlements preserve planned values, cash dates, rateios, undo and recurre
     const augustAccounts = await accountsService.list(owner.id, "2026-08");
     assert.equal(
       augustAccounts.find((row) => row.id === secondAccount.id)?.summary.balance,
-      540.01,
+      900.01,
     );
     const augustStatement = await service.listTransactions(
       owner.id,
@@ -150,6 +151,8 @@ test("settlements preserve planned values, cash dates, rateios, undo and recurre
     assert.ok(
       augustStatement.items.some((row) => row.recordId === id && row.settledDate === "2026-08-31"),
     );
+    assert.equal(augustStatement.items.filter((row) => row.recordId === id).length, 1);
+    assert.equal(augustStatement.items.find((row) => row.recordId === id)?.amount, 900.01);
     assert.deepEqual(
       await settlements.settlePersistedTransactions({
         ids: [id],

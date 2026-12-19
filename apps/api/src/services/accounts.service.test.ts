@@ -79,7 +79,7 @@ test("paid boleto affects the account in the payment month, not the due month", 
   });
 });
 
-test("paid split boleto uses only the admin allocation returned by the repository", async () => {
+test("paid split boleto uses the full account posting returned by the repository", async () => {
   const service = createAccountsService(
     createRepository({
       listSettledAccountPostingsThroughPeriod: async () => [
@@ -88,7 +88,7 @@ test("paid split boleto uses only the admin allocation returned by the repositor
           period: "2026-09",
           paymentMethod: "boleto",
           boletoPaymentDate: "2026-09-07",
-          amount: "-400.00",
+          amount: "-1000.00",
         },
       ],
     }),
@@ -100,9 +100,9 @@ test("paid split boleto uses only the admin allocation returned by the repositor
     period: "2026-09",
     openingBalance: 0,
     income: 0,
-    expenses: 400,
-    netAmount: -400,
-    balance: -400,
+    expenses: 1000,
+    netAmount: -1000,
+    balance: -1000,
   });
 });
 

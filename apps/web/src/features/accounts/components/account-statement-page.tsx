@@ -139,7 +139,7 @@ export function AccountStatementPage({
                     />
                   ),
                 },
-                adminPersonOnly: true,
+                personIds: [],
                 includePending: true,
                 view: "accountStatement" as const,
                 hiddenFilters: ["accountCard", "person", "settlement"] as const,

@@ -626,6 +626,96 @@ test("assembled API protects financial endpoints and persists transfers and refu
     );
 
     await t.test(
+      "account totals and statement include every person's full settled movements once",
+      async () => {
+        const f = await fixture(owner, 2000);
+        const external = await data<{ id: string }>(
+          await request("/people", owner, "POST", { name: "Pessoa externa" }),
+          201,
+        );
+        const income = {
+          type: "income",
+          paymentMethod: "pix",
+          name: "Recebimento",
+          amount: 3000,
+          purchaseDate: date,
+          personId: external.id,
+          categoryId: owner.incomeCategoryId,
+          accountId: f.source.id,
+          isSettled: true,
+          settledDate: date,
+        };
+        await data(await request("/transactions", owner, "POST", income), 201);
+        const divided = await data<TransactionOutput>(
+          await request("/transactions", owner, "POST", {
+            ...f.expense,
+            amount: 100,
+            splitShares: [
+              { personId: owner.personId, amount: 40 },
+              { personId: external.id, amount: 60 },
+            ],
+          }),
+          201,
+        );
+        const recurring = await data<TransactionOutput>(
+          await request("/transactions", owner, "POST", {
+            ...income,
+            amount: 200,
+            condition: "recurring",
+            recurrenceFrequency: "monthly",
+            splitShares: [
+              { personId: owner.personId, amount: 80 },
+              { personId: external.id, amount: 120 },
+            ],
+            isSettled: false,
+            settledDate: undefined,
+          }),
+          201,
+        );
+        await data(
+          await request("/transactions/recurring-occurrences/settlement", owner, "PATCH", {
+            recurringRuleId: recurring.recurringRuleId,
+            purchaseDate: date,
+            isSettled: true,
+            settledDate: date,
+            settledAmount: 180,
+          }),
+        );
+        const account = await data<{
+          summary: { income: number; expenses: number; balance: number };
+        }>(await request(`/accounts/${f.source.id}?period=${period}`, owner));
+        assert.deepEqual(
+          [account.summary.income, account.summary.expenses, account.summary.balance],
+          [5180, 100, 5080],
+        );
+        const statement = await data<{ items: TransactionOutput[] }>(
+          await request(
+            `/transactions?view=accountStatement&accountIds=${f.source.id}&period=${period}`,
+            owner,
+          ),
+        );
+        const dividedRows = statement.items.filter((item) => item.recordId === divided.recordId);
+        assert.equal(dividedRows.length, 1);
+        assert.equal(dividedRows[0]?.amount, -100);
+        assert.ok(
+          statement.items.some((item) => item.personId === external.id && item.amount === 3000),
+        );
+        assert.ok(
+          statement.items.some(
+            (item) => item.recurringRuleId === recurring.recurringRuleId && item.amount === 180,
+          ),
+        );
+        const flow = await data<{
+          daily: Array<{ income: number; expenses: number; balance: number }>;
+        }>(await request(`/accounts/${f.source.id}/cash-flow?period=${period}`, owner));
+        assert.deepEqual(
+          [flow.daily[9]?.income, flow.daily[9]?.expenses, flow.daily[9]?.balance],
+          [5180, 100, 5080],
+        );
+      },
+    );
+
+    await t.test(
       "refunds persist exact proportional allocations and inherit the purchase tags",
       async () => {
         const f = await fixture();
@@ -670,7 +760,7 @@ test("assembled API protects financial endpoints and persists transfers and refu
           333,
         );
         assert.deepEqual(detail.tagIds, [tag.id]);
-        assert.deepEqual(await balances(owner, f.source.id), [96]);
+        assert.deepEqual(await balances(owner, f.source.id), [93.32]);
       },
     );
 

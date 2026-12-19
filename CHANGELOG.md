@@ -13,6 +13,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 
+- Extratos e indicadores de contas incluem os valores efetivados de todas as pessoas vinculadas,
+  sem duplicar lançamentos divididos.
 - Os comandos de desenvolvimento da API e do serviço de IA carregam o arquivo `.env` também no Windows.
 
 ## [0.24.1] - 2026-12-18

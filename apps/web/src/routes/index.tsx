@@ -1,11 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoginForm } from "@/components/auth/login-form";
 import { PublicOnlyRoute } from "@/components/auth/public-only-route";
 import { ContiLogo } from "@/components/conti-logo";
-import { ContiMascot } from "@/components/conti-mascot";
 import { Button } from "@/components/ui/button";
 import { authConfigQueryOptions } from "@/features/auth-config/auth-config.queries";
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Entrar · Conti" }] }),
@@ -22,7 +21,6 @@ function LoginPage() {
           className="atmospheric-wash absolute top-1/2 left-1/2 -z-10 size-[min(42rem,90vw)] -translate-x-1/2 -translate-y-1/2 opacity-55"
         />
         <Link className="flex flex-col items-center gap-2" to="/">
-          <ContiMascot />
           <ContiLogo />
         </Link>
         <section className="w-full max-w-md rounded-card border border-border bg-background/85 p-6 backdrop-blur-md sm:p-8">
@@ -36,7 +34,10 @@ function LoginPage() {
           {configuration.data?.signupEnabled ? (
             <p className="mt-6 text-center text-muted-foreground text-sm">
               Ainda não tem conta?{" "}
-              <Link className="font-medium text-brand-strong hover:underline" to="/signup">
+              <Link
+                className="font-medium text-brand-strong hover:underline"
+                to="/signup"
+              >
                 Criar conta
               </Link>
             </p>
@@ -46,7 +47,11 @@ function LoginPage() {
               <p className="text-muted-foreground text-sm">
                 Não foi possível verificar as opções de acesso.
               </p>
-              <Button type="button" variant="ghost" onClick={() => void configuration.refetch()}>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => void configuration.refetch()}
+              >
                 Tentar novamente
               </Button>
             </div>

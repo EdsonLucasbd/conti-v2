@@ -2140,16 +2140,21 @@ export function createTransactionsService(
         ),
       };
     });
-    const output = presentedTransactions.flatMap(splitRecurringTransferOccurrence).flatMap((item) =>
-      projectTransactionAllocations({
-        id: item.id,
-        amount: item.amount,
-        splitShares: item.splitShares,
-      }).map((projection) => ({
-        ...item,
-        ...projection,
-      })),
-    );
+    // Account statements show the full movement once, regardless of its responsibility split.
+    const output = presentedTransactions
+      .flatMap(splitRecurringTransferOccurrence)
+      .flatMap((item) =>
+        accountStatement
+          ? [item]
+          : projectTransactionAllocations({
+              id: item.id,
+              amount: item.amount,
+              splitShares: item.splitShares,
+            }).map((projection) => ({
+              ...item,
+              ...projection,
+            })),
+      );
 
     const filtered = output
       .filter((item) => {
@@ -2162,6 +2167,7 @@ export function createTransactionsService(
         )
           return false;
         if (!accountStatement) return true;
+        if (item.origin === "personSettlement") return false;
         if (item.isSettled !== true) {
           if (!query.includePending || item.isSettled !== false) return false;
           const pendingDate = item.dueDate ?? item.purchaseDate;

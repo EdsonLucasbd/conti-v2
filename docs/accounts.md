@@ -22,13 +22,16 @@ A lógica pura vive em `packages/domain/src/accounts.ts`:
     rendimentos e ajustes de saldo), preservando o histórico para leitura.
 - **Resumo do período (`summary`):** retornado em `GET /accounts` e `GET /accounts/{id}` para o
   `period` informado (padrão = mês atual no Brasil):
-  - Considera apenas movimentos **efetivados** (`isSettled = true`) de responsabilidade da pessoa
-    **administradora** (ou sua fatia em rateios), excluindo `origin = "personSettlement"`.
+  - Considera apenas movimentos **efetivados** (`isSettled = true`) vinculados à conta, de qualquer
+    pessoa, excluindo `origin = "personSettlement"`. Em rateios, usa o valor integral efetivado
+    uma única vez. A responsabilidade de cada pessoa continua registrada nas parcelas.
   - A data contábil segue `settledDate`, depois `boletoPaymentDate`, depois `dueDate` (boletos) e,
     por fim, `purchaseDate`.
   - `openingBalance` soma todos os movimentos anteriores ao mês; `balance` soma até o fim do mês;
     `income`, `expenses` e `netAmount` somam apenas os movimentos do mês com
     `includeInSummary !== false` (ajustes de saldo alteram `balance` sem inflar receitas/despesas).
+  - O extrato mostra cada movimento da conta uma vez, inclusive os pendentes, identificados pelo
+    status. Os pendentes ainda não alteram os saldos nem os indicadores de movimentos efetivados.
 
 ## Rendimentos
 
