@@ -999,7 +999,11 @@ app.route(
 app.route("/reports/category-trends", categoryTrendsRoute);
 app.route(
   "/reports/commitments",
-  createCommitmentsRoute(createCommitmentsService(commitmentsRepository)),
+  createCommitmentsRoute(
+    createCommitmentsService(commitmentsRepository, (userId, period) =>
+      accountsService.list(userId, period),
+    ),
+  ),
 );
 app.route("/reports/installments", installmentsRoute);
 app.route("/settings", settingsRoute);

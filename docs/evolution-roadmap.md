@@ -5,6 +5,16 @@
 Reduzir divergências financeiras, facilitar a manutenção e ampliar o planejamento mensal.
 Cada etapa deve ser validada isoladamente antes de avançar.
 
+## Estado da primeira rodada
+
+As etapas financeiras receberam testes de reconciliação e documentação. A manutenção isolou
+o leitor de planilhas e padronizou os finais de linha. As medições cobrem cálculos em memória e
+consultas de contas no PostgreSQL, com otimização da busca de ocorrências por série. A projeção mensal está disponível
+em Compromissos futuros, junto com links para os lançamentos do mês.
+
+Ainda falta medir a latência de ponta a ponta da Visão geral. O histórico patrimonial completo depende de definir a cobertura de bens e dívidas
+ao longo do tempo. As metas existentes continuam disponíveis para acompanhamento individual.
+
 ## 1. Consistência financeira
 
 - Documentar as diferenças entre responsabilidade da pessoa, movimentação da conta e competência.

@@ -22,6 +22,12 @@ A **receita prevista** soma receitas recorrentes ativas e receitas avulsas lanç
 Contas marcadas como **Fora do saldo total** são ignoradas em todas as camadas, inclusive parcelas
 (pela conta da transação ou, no cartão, pela conta do cartão).
 
+**Projeção de saldo** parte da soma dos saldos efetivados das contas incluídas ao fim do mês
+anterior ao intervalo. Para cada mês, acumula a folga prevista e indica o primeiro saldo negativo.
+A folga considera a responsabilidade da pessoa administradora e a competência dos compromissos.
+Pode divergir do caixa bancário por rateios, datas de baixa, faturas e movimentos de outras pessoas.
+Lançamentos futuros ainda não cadastrados ficam fora da estimativa.
+
 Para cada mês a API devolve o total comprometido, a folga (receita menos comprometido), o
 percentual da receita (`null` sem receita prevista) e a situação: `healthy` abaixo de 60%,
 `attention` de 60% a 85% e `critical` a partir de 85% ou com compromissos e sem receita. Também
@@ -30,8 +36,8 @@ parcelas e recorrentes, já que contas avulsas futuras raramente estão lançada
 que terminam no horizonte, com o valor mensal liberado.
 
 Limitações: faturas de cartão não são somadas à parte, para não duplicar as compras que já
-entram por mês de fatura; receitas parceladas não entram na receita prevista; não há saldo atual
-das contas nem projeção de liquidez.
+entram por mês de fatura; receitas parceladas não entram na receita prevista. A projeção de saldo
+é mensal e não prevê o menor saldo diário.
 
 `GET /reports/commitments` aceita `startPeriod=YYYY-MM` e `endPeriod=YYYY-MM` (faixa inclusiva de
 até 24 meses). A sessão é obrigatória e a resposta é privada, sem cache. O OpenAPI descreve o

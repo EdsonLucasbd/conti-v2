@@ -9,6 +9,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
+- Projeção mensal de saldo no relatório de compromissos, com indicação do primeiro mês negativo.
 - Plano de evolução com critérios de validação para consistência, manutenção e planejamento.
 
 ### Alterado

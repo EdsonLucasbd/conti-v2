@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { commitmentsQueryOptions } from "../commitments.queries";
 import { CommitmentsChart } from "./commitments-chart";
 import { CommitmentsHighlights } from "./commitments-highlights";
+import { CommitmentsProjection } from "./commitments-projection";
 import { CommitmentsTable } from "./commitments-table";
 
 type Props = {
@@ -65,6 +66,7 @@ export function CommitmentsPage({ filters, onChange }: Props) {
             <div className="grid min-w-0 gap-6">
               <CommitmentsHighlights report={report} />
               <CommitmentsChart report={report} isFetching={reportQuery.isFetching} />
+              <CommitmentsProjection report={report} />
               <CommitmentsTable report={report} />
             </div>
           ) : (

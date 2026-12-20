@@ -68,12 +68,25 @@ const ReliefSchema = z.object({
   percentage: z.number().positive(),
 });
 
+const CommitmentProjectionSchema = z.object({
+  openingBalance: z.number(),
+  firstNegativePeriod: periodSchema.nullable(),
+  months: z.array(
+    z.object({
+      period: periodSchema,
+      openingBalance: z.number(),
+      closingBalance: z.number(),
+    }),
+  ),
+});
+
 export const CommitmentsOutputSchema = z
   .object({
     period: periodSchema,
     months: z.array(CommitmentMonthSchema),
     endingSeries: z.array(EndingSeriesSchema),
     relief: ReliefSchema.nullable(),
+    projection: CommitmentProjectionSchema,
   })
   .openapi("Commitments");
 

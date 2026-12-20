@@ -94,6 +94,36 @@ export type CommitmentsReport = {
   relief: CommitmentRelief | null;
 };
 
+export type CommitmentProjection = {
+  openingBalance: number;
+  firstNegativePeriod: string | null;
+  months: Array<{ period: string; openingBalance: number; closingBalance: number }>;
+};
+
+/** Projects the selected months from the opening balance using the report's estimated free amounts. */
+export function calculateCommitmentProjection(
+  months: readonly CommitmentMonth[],
+  openingBalance: number,
+): CommitmentProjection {
+  let balance = Math.round(openingBalance * 100);
+  let firstNegativePeriod: string | null = null;
+  const projectedMonths = months.map((month) => {
+    const openingCents = balance;
+    balance += Math.round(month.freeAmount * 100);
+    if (balance < 0 && firstNegativePeriod === null) firstNegativePeriod = month.period;
+    return {
+      period: month.period,
+      openingBalance: openingCents / 100,
+      closingBalance: balance / 100,
+    };
+  });
+  return {
+    openingBalance: Math.round(openingBalance * 100) / 100,
+    firstNegativePeriod,
+    months: projectedMonths,
+  };
+}
+
 export function resolveCommitmentStatus(percentage: number | null, committedCents: number) {
   if (percentage === null) return committedCents > 0 ? "critical" : "healthy";
   if (percentage >= commitmentCriticalThreshold) return "critical";

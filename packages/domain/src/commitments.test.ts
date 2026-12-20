@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { CategoryTrendRecurringRule } from "./category-trends";
 import {
+  calculateCommitmentProjection,
   calculateCommitments,
   countCommitmentMonths,
   resolveCommitmentStatus,
@@ -9,6 +10,29 @@ import {
 import type { InstallmentReportRow } from "./installments";
 
 const seriesId = "10000000-0000-4000-8000-000000000001";
+
+test("projection carries cents across months and identifies the first negative balance", () => {
+  const report = calculateCommitments({
+    period: "2026-10",
+    months: 3,
+    installmentRows: [],
+    recurringRules: [],
+    singleEntries: [
+      { period: "2026-10", type: "income", origin: "regular", amount: 0.1 },
+      { period: "2026-11", type: "expense", origin: "regular", amount: -1.21 },
+      { period: "2026-12", type: "income", origin: "regular", amount: 2 },
+    ],
+  });
+  assert.deepEqual(calculateCommitmentProjection(report.months, 1), {
+    openingBalance: 1,
+    firstNegativePeriod: "2026-11",
+    months: [
+      { period: "2026-10", openingBalance: 1, closingBalance: 1.1 },
+      { period: "2026-11", openingBalance: 1.1, closingBalance: -0.11 },
+      { period: "2026-12", openingBalance: -0.11, closingBalance: 1.89 },
+    ],
+  });
+});
 
 function installmentRow(number: number, period: string, amount = 100): InstallmentReportRow {
   return {
