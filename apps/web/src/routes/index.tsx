@@ -1,10 +1,10 @@
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoginForm } from "@/components/auth/login-form";
 import { PublicOnlyRoute } from "@/components/auth/public-only-route";
 import { ContiLogo } from "@/components/conti-logo";
 import { Button } from "@/components/ui/button";
 import { authConfigQueryOptions } from "@/features/auth-config/auth-config.queries";
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Entrar · Conti" }] }),
@@ -34,10 +34,7 @@ function LoginPage() {
           {configuration.data?.signupEnabled ? (
             <p className="mt-6 text-center text-muted-foreground text-sm">
               Ainda não tem conta?{" "}
-              <Link
-                className="font-medium text-brand-strong hover:underline"
-                to="/signup"
-              >
+              <Link className="font-medium text-brand-strong hover:underline" to="/signup">
                 Criar conta
               </Link>
             </p>
@@ -47,11 +44,7 @@ function LoginPage() {
               <p className="text-muted-foreground text-sm">
                 Não foi possível verificar as opções de acesso.
               </p>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => void configuration.refetch()}
-              >
+              <Button type="button" variant="ghost" onClick={() => void configuration.refetch()}>
                 Tentar novamente
               </Button>
             </div>

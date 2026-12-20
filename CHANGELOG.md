@@ -13,6 +13,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Alterado
 
+- Leitura de planilhas isolada do serviço de transações e finais de linha padronizados em LF.
 - Ícone do aplicativo e mascote atualizados com as imagens da marca Conti.
 
 ### Corrigido

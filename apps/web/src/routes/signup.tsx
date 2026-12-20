@@ -1,10 +1,10 @@
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PublicOnlyRoute } from "@/components/auth/public-only-route";
 import { SignupForm } from "@/components/auth/signup-form";
 import { ContiLogo } from "@/components/conti-logo";
 import { Button } from "@/components/ui/button";
 import { authConfigQueryOptions } from "@/features/auth-config/auth-config.queries";
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({ meta: [{ title: "Criar conta · Conti" }] }),
@@ -25,9 +25,7 @@ function SignupPage() {
         </Link>
         <section className="w-full max-w-md rounded-card border border-border bg-background/85 p-6 backdrop-blur-md sm:p-8">
           <h1 className="mt-3 font-heading text-4xl font-normal">
-            {configuration.data?.signupEnabled === false
-              ? "Cadastro desabilitado"
-              : "Criar conta"}
+            {configuration.data?.signupEnabled === false ? "Cadastro desabilitado" : "Criar conta"}
           </h1>
           <p className="mt-3 text-muted-foreground text-sm">
             {configuration.data?.signupEnabled === false
@@ -60,10 +58,7 @@ function SignupPage() {
           </div>
           <p className="mt-6 text-center text-muted-foreground text-sm">
             Já tem conta?{" "}
-            <Link
-              className="font-medium text-brand-strong hover:underline"
-              to="/"
-            >
+            <Link className="font-medium text-brand-strong hover:underline" to="/">
               Entrar
             </Link>
           </p>
