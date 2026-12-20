@@ -7,6 +7,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+### Adicionado
+
+- Plano de evolução com critérios de validação para consistência, manutenção e planejamento.
+
 ### Alterado
 
 - Ícone do aplicativo e mascote atualizados com as imagens da marca Conti.

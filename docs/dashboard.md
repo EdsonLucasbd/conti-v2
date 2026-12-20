@@ -45,6 +45,11 @@ fundo e devolve à barra o material comum. Ela é salva em `dashboardAtmosphere`
 
 ## Regras contábeis do painel
 
+O painel pessoal usa a responsabilidade da pessoa administradora para seus indicadores de resultado.
+O extrato e o saldo de uma conta usam os movimentos efetivados naquela conta, incluindo valores
+atribuídos a outras pessoas. Em um rateio, o extrato considera o valor integral uma única vez.
+Por isso, o resultado pessoal e a movimentação de uma conta podem ser diferentes.
+
 As regras puras ficam em `packages/domain/src/dashboard.ts`:
 
 - **Pessoa considerada:** `metrics`, `accounts`, `paymentStatus`, `expenseDistribution` e

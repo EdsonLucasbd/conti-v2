@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { calculateAccountCashFlow, calculateAccountPeriodSummary } from "./accounts";
+import { toCents } from "./money";
 
 test("account cash flow reconciles daily movements and monthly balances", () => {
   const flow = calculateAccountCashFlow({
@@ -83,4 +84,28 @@ test("account period summary separates the opening balance from the month result
     netAmount: 40.3,
     balance: 570.3,
   });
+});
+
+test("account balances reconcile with daily and monthly flows including adjustments", () => {
+  const postings = Array.from({ length: 180 }, (_, index) => {
+    const period = index < 60 ? "2026-08" : "2026-09";
+    return {
+      period,
+      date: `${period}-${String((index % 28) + 1).padStart(2, "0")}`,
+      amount: ((index % 2 ? -1 : 1) * (index * 137 + 1)) / 100,
+      includeInSummary: index % 11 !== 0,
+    };
+  });
+  const summary = calculateAccountPeriodSummary({ period: "2026-09", postings });
+  const flow = calculateAccountCashFlow({
+    period: "2026-09",
+    historyEndPeriod: "2026-09",
+    postings,
+  });
+  const expectedBalance = postings.reduce((sum, posting) => sum + toCents(posting.amount), 0);
+  assert.equal(toCents(summary.balance), expectedBalance);
+  assert.equal(toCents(flow.daily.at(-1)?.balance ?? 0), expectedBalance);
+  assert.equal(toCents(flow.history.items.at(-1)?.balance ?? 0), expectedBalance);
+  assert.equal(toCents(flow.history.items.at(-1)?.income ?? 0), toCents(summary.income));
+  assert.equal(toCents(flow.history.items.at(-1)?.expenses ?? 0), toCents(summary.expenses));
 });
