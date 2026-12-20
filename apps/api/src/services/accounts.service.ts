@@ -500,18 +500,19 @@ function expandSettledRecurringPostings(
       occurrence,
     ]),
   );
+  const latestTrackedPeriodBySeries = new Map<string, string>();
+  for (const occurrence of occurrenceStates) {
+    const period = getPeriodFromDate(occurrence.purchaseDate);
+    const latest = latestTrackedPeriodBySeries.get(occurrence.recurringSeriesId);
+    if (!latest || period > latest)
+      latestTrackedPeriodBySeries.set(occurrence.recurringSeriesId, period);
+  }
 
   return rules.flatMap((rule) => {
     const postings: AccountBalancePostingRecord[] = [];
-    const latestTrackedPeriod = occurrenceStates
-      .filter((occurrence) => occurrence.recurringSeriesId === rule.seriesId)
-      .reduce(
-        (latest, occurrence) =>
-          getPeriodFromDate(occurrence.purchaseDate) > latest
-            ? getPeriodFromDate(occurrence.purchaseDate)
-            : latest,
-        throughPeriod,
-      );
+    const latestSeriesPeriod = latestTrackedPeriodBySeries.get(rule.seriesId);
+    const latestTrackedPeriod =
+      latestSeriesPeriod && latestSeriesPeriod > throughPeriod ? latestSeriesPeriod : throughPeriod;
 
     for (
       let purchasePeriod = getPeriodFromDate(rule.startDate);

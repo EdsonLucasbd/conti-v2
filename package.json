@@ -14,6 +14,7 @@
     "url": "git+https://github.com/EdsonLucasbd/conti-v2.git"
   },
   "scripts": {
+    "benchmark:accounts": "tsx scripts/benchmark-accounts.ts",
     "build": "pnpm -r build",
     "check": "pnpm lint && pnpm typecheck && pnpm db:migrations:check",
     "db:generate": "pnpm --filter @conti/db db:generate",
